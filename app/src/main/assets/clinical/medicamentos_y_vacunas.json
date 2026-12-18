@@ -1,0 +1,732 @@
+{
+  "disclaimer": "Esta base farmacológica y educativa está diseñada para informar, empoderar y facilitar la comunicación con su equipo médico, indexando cada tratamiento por su Nombre Genérico Internacional (DCI) junto con marcas frecuentes en México y América Latina. 1. Nunca automedique ni ajuste dosis por cuenta propia: La aplicación Alerta y Cuidado Falciforme no diagnostica ni receta dosis individualizadas. Cada fármaco, vacuna o analgésico requiere indicación expresa de su hematólogo o pediatra, calculada según peso real (kg), función renal/hepática, genotipo y estado clínico. 2. Los nombres comerciales varían por país: Las marcas listadas son ejemplos reales habituales en México y Latinoamérica, sujetos a disponibilidad local, cambios de laboratorio y receta médica obligatoria (especialmente antibióticos, modificadores, quelantes y analgésicos controlados). Pida siempre al farmacéutico verificar el principio activo (DCI). 3. Unidades métricas: Todas las referencias de edad, peso o medidas se expresan en unidades métricas (kg, °C). 4. Filtro contra \"curas milagro\": ningún suplemento herbolario, imán, gotas alcalinas ni \"terapia celular sin registro\" cura la drepanocitosis.",
+  "medications": [
+    {
+      "id": "prof_penicillin_v",
+      "categoryCode": "PROFILAXIS",
+      "categoryTitle": "A. Profilaxis Antibiótica Diaria y Soporte Hematológico Básico",
+      "genericNameDci": "Fenoximetilpenicilina (Penicilina V potásica)",
+      "commercialNamesLatAm": "México: Pen-Vi-K, Pota-Vi-Kin, genéricos de fenoximetilpenicilina. América Latina (Colombia, Argentina, Chile, Centroamérica): Ospen, Penilevel, fenoximetilpenicilina potásica genérica (donde la suspensión pediátrica oral escasea, el hematólogo define alternativas equivalentes seguras).",
+      "mechanismSimple": "Funciona como un \"escudo antibiótico diario\" que mantiene protegida la sangre contra la bacteria Streptococcus pneumoniae (neumococo), mientras el bazo del bebé o niño pierde su capacidad de filtrar bacterias (asplenia funcional). Los ensayos clásicos demostraron que reduce en más del 80% los episodios potencialmente mortales por neumococo en niños pequeños.",
+      "indicativeAges": "Se inicia habitualmente desde los 2 a 3 meses de vida y se mantiene de forma continua al menos hasta los 5 años de edad (o por más tiempo —incluso de por vida en países/protocolos como NHS o tras infección neumocócica grave previa o esplenectomía quirúrgica—, según criterio del hematólogo).",
+      "monitoringAndPrecautions": [
+        "Verificar cumplimiento diario sin interrupciones.",
+        "Si es suspensión líquida reconstituida, respetar estrictamente la refrigeración y los días de caducidad tras mezclarla (habitualmente 7–14 días según fabricante).",
+        "Vigilar signos de alergia (ronchas, hinchazón de labios, dificultad para respirar)."
+      ],
+      "criticalWarning": "Tomar penicilina NO reemplaza acudir de inmediato a Urgencias si aparece fiebre ≥ 38.3 °C.",
+      "regulatoryStatus": "Disponible bajo prescripción médica en México y América Latina.",
+      "source": "NHLBI, ASH, OMS, CDPH/UCSF 2024, COFEPRIS"
+    },
+    {
+      "id": "prof_erythromycin",
+      "categoryCode": "PROFILAXIS",
+      "categoryTitle": "A. Profilaxis Antibiótica Diaria y Soporte Hematológico Básico",
+      "genericNameDci": "Eritromicina (Alternativa en alergia confirmada a penicilina)",
+      "commercialNamesLatAm": "Ilosone, Pantomicina, eritromicina genérica (en tabletas o suspensión).",
+      "mechanismSimple": "Antibiótico del grupo de los macrólidos que cumple la misma función protectora diaria frente a bacterias encapsuladas cuando el paciente es alérgico a la penicilina.",
+      "indicativeAges": "Mismas edades de profilaxis (2–3 meses a ≥ 5 años) únicamente cuando existe alergia confirmada a penicilina y bajo prescripción pediátrica/hematológica.",
+      "monitoringAndPrecautions": [
+        "Vigilar tolerancia digestiva (puede causar cólicos o náusea leve).",
+        "Revisar siempre con el médico posibles interacciones con otros fármacos.",
+        "Requiere receta médica en México y LatAm."
+      ],
+      "criticalWarning": "No sustituye la evaluación urgente en Urgencias ante fiebre ≥ 38.3 °C.",
+      "regulatoryStatus": "Disponible bajo prescripción médica en México y América Latina.",
+      "source": "NHLBI, ASH, CDPH/UCSF 2024, COFEPRIS"
+    },
+    {
+      "id": "prof_folic_acid",
+      "categoryCode": "PROFILAXIS",
+      "categoryTitle": "A. Profilaxis Antibiótica Diaria y Soporte Hematológico Básico",
+      "genericNameDci": "Ácido fólico (Vitamina B9)",
+      "commercialNamesLatAm": "Folivital, Acfol, Folacid, A.F. Valdecasas, genéricos de 0.4 mg, 1 mg y 5 mg.",
+      "mechanismSimple": "Como los glóbulos rojos falciformes se destruyen mucho más rápido que los normales, la médula ósea necesita materia prima constante para fabricar glóbulos nuevos. El ácido fólico es esencial para esa producción y evita una anemia adicional por falta de folato.",
+      "indicativeAges": "Infancia y adultez: frecuentemente prescrito en genotipos con alta hemólisis (HbSS, HbSβ⁰) o cuando la dieta no asegura folatos suficientes (dosis individualizada por el hematólogo). Embarazo (Guía OMS, junio 2025): en embarazadas con drepanocitosis que viven fuera de zonas con profilaxis antimalárica con sulfadoxina-pirimetamina, la OMS recomienda suplementación diaria de hasta 5 mg/día; si vive en zona endémica de malaria y recibe sulfadoxina-pirimetamina, la OMS recomienda 400 µg (0.4 mg) diarios, ya que dosis altas de folato contrarrestan ese antipalúdico.",
+      "monitoringAndPrecautions": [
+        "En personas que toman ácido fólico de forma crónica —especialmente adultos mayores o con dietas vegetarianas— vigilar periódicamente la Vitamina B12, porque el ácido fólico puede corregir la anemia sin evitar el daño neurológico si faltara B12.",
+        "Ajustar la dosis durante el embarazo según la Guía OMS 2025 y el contexto geográfico/antimalárico."
+      ],
+      "criticalWarning": "Nunca usar multivitamínicos con hierro salvo deficiencia comprobada por laboratorio.",
+      "regulatoryStatus": "Disponible en México y América Latina.",
+      "source": "OMS (Guía de Embarazo en Drepanocitosis, junio 2025), NIH/NHLBI, CDPH/UCSF 2024"
+    },
+    {
+      "id": "vac_nirsevimab",
+      "categoryCode": "VACUNAS",
+      "categoryTitle": "B. Vacunas e Inmunizaciones Especiales desde Lactantes hasta Adultos",
+      "genericNameDci": "Nirsevimab (Inmunización pasiva anti-VSR)",
+      "commercialNamesLatAm": "Beyfortus (Sanofi — registro COFEPRIS en México en mayo 2025; programa nacional en Chile por ISP; aprobado por ANVISA Brasil; disponible en Argentina).",
+      "mechanismSimple": "No es vacuna tradicional: es un anticuerpo monoclonal de acción prolongada que entrega defensas listas contra el Virus Sincitial Respiratorio (VSR), protegiendo pulmones frágiles de bronquiolitis, neumonía y Síndrome Torácico Agudo.",
+      "indicativeAges": "1.ª temporada VSR: Lactantes < 8 meses si la madre no recibió vacuna VSR en el embarazo. 2.ª temporada VSR: Niños de 8 a 19–24 meses con alta vulnerabilidad médica (como bebés/niños con drepanocitosis de alto riesgo pulmonar o criterio especialista).",
+      "monitoringAndPrecautions": [
+        "Inyección intramuscular única antes o durante la temporada invernal de VSR.",
+        "Presentación ajustada por peso (< 5 kg vs ≥ 5 kg)."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "Registro COFEPRIS en México (mayo 2025), ISP Chile, ANVISA Brasil y disponible en Argentina.",
+      "source": "CDC / ACIP, AAP, COFEPRIS (2025), ISP, ANVISA"
+    },
+    {
+      "id": "vac_rsv_maternal_adult",
+      "categoryCode": "VACUNAS",
+      "categoryTitle": "B. Vacunas e Inmunizaciones Especiales desde Lactantes hasta Adultos",
+      "genericNameDci": "Vacuna materna y de adultos contra VSR",
+      "commercialNamesLatAm": "Abrysvo (embarazo y adultos) · Arexvy (adultos).",
+      "mechanismSimple": "Protege contra infecciones graves por Virus Sincitial Respiratorio (VSR). En el embarazo transfiere anticuerpos al bebé a través de la placenta; en adultos mayores reduce hospitalizaciones pulmonares.",
+      "indicativeAges": "Embarazo: 1 dosis estacional de Abrysvo entre las semanas 32 y 36 de gestación. Adultos: Recomendada en adultos mayores (≥ 60–75 años o desde 50–59 años con condiciones crónicas de riesgo según regulación local).",
+      "monitoringAndPrecautions": [
+        "Si la madre recibió Abrysvo ≥ 14 días antes del parto, la mayoría de recién nacidos sanos no requieren Beyfortus, pero en bebés con drepanocitosis el pediatra/hematólogo confirma el mejor esquema."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "Aprobada por FDA y COFEPRIS según indicación y edad autorizada.",
+      "source": "CDC / ACIP (2025–2026), FDA, COFEPRIS"
+    },
+    {
+      "id": "vac_pneumococcal_conjugate",
+      "categoryCode": "VACUNAS",
+      "categoryTitle": "B. Vacunas e Inmunizaciones Especiales desde Lactantes hasta Adultos",
+      "genericNameDci": "Vacuna conjugada contra Neumococo (PCV13 / PCV15 / PCV20 / PCV21)",
+      "commercialNamesLatAm": "Prevenar 13, Vaxneuvance (PCV15), Prevenar 20 (PCV20), Capvaxive (PCV21, adultos).",
+      "mechanismSimple": "Entrena al sistema inmune contra los serotipos más agresivos de Streptococcus pneumoniae (principal causa de sepsis y meningitis fulminante en personas con asplenia funcional).",
+      "indicativeAges": "Niños: desde los 2 meses (PCV15 o PCV20; si solo recibió PCV13, completar esquema con PCV20 o PPSV23). Adultos con asplenia/SCD: 1 dosis de PCV20 o PCV21 (o PCV15 seguida de PPSV23).",
+      "monitoringAndPrecautions": [
+        "En cartillas públicas de LatAm suele haber PCV13; consulte al hematólogo sobre refuerzos con PCV15, PCV20 o PCV21.",
+        "Confirmar esquemas exactos por edad y número de refuerzos con pediatra/hematólogo según disponibilidad local."
+      ],
+      "criticalWarning": "Las vacunas reducen el riesgo de sepsis, pero no reemplazan acudir a Urgencias ante fiebre ≥ 38.3 °C ni la penicilina diaria.",
+      "regulatoryStatus": "PCV13 en cartillas públicas de LatAm; PCV15/PCV20/PCV21 según disponibilidad y registro nacional.",
+      "source": "CDC / ACIP (2025–2026), OMS, CDPH/UCSF 2024"
+    },
+    {
+      "id": "vac_ppsv23",
+      "categoryCode": "VACUNAS",
+      "categoryTitle": "B. Vacunas e Inmunizaciones Especiales desde Lactantes hasta Adultos",
+      "genericNameDci": "Vacuna polisacárida contra Neumococo (PPSV23)",
+      "commercialNamesLatAm": "Pneumovax 23, Pulmovax.",
+      "mechanismSimple": "Amplía la defensa a 23 serotipos de neumococo complementando las vacunas conjugadas PCV13/PCV15.",
+      "indicativeAges": "A partir de los 2 años de edad (al menos 8 semanas después de PCV13/PCV15), con posible refuerzo único a los 5 años según protocolo (generalmente innecesaria si se completó esquema específico con PCV20/PCV21).",
+      "monitoringAndPrecautions": [
+        "No sustituye a la vacuna conjugada ni a la penicilina diaria.",
+        "Revisar con el hematólogo si ya se administró PCV20 o PCV21."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "Disponible en México y América Latina.",
+      "source": "CDC / ACIP, ASH, CDPH/UCSF 2024"
+    },
+    {
+      "id": "vac_meningococcal",
+      "categoryCode": "VACUNAS",
+      "categoryTitle": "B. Vacunas e Inmunizaciones Especiales desde Lactantes hasta Adultos",
+      "genericNameDci": "Vacunas contra Meningococo (MenACWY, MenB y pentavalente MenABCWY)",
+      "commercialNamesLatAm": "MenACWY: Menactra, Menveo, Nimenrix. MenB: Bexsero, Trumenba. MenABCWY: Penbraya (según país).",
+      "mechanismSimple": "Protege contra Neisseria meningitidis (meningitis y meningococcemia fulminante de muy alto riesgo cuando falla el bazo).",
+      "indicativeAges": "MenACWY: desde 2 meses (según marca) con serie infantil y refuerzos cada 5 años de por vida. MenB: desde ≥ 10 años en personas con asplenia funcional (o desde lactantes según registro local), con refuerzo al año y cada 2–3 años si persiste riesgo.",
+      "monitoringAndPrecautions": [
+        "En México y varios países de LatAm no siempre está en la cartilla pública universal; suele requerir gestión especial o aplicación privada prioritaria.",
+        "Mantener los refuerzos periódicos de por vida por la asplenia funcional."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "Disponibilidad variable entre sector público y privado en LatAm (COFEPRIS y agencias locales).",
+      "source": "CDC / ACIP (2025–2026), CDPH/UCSF 2024, COFEPRIS"
+    },
+    {
+      "id": "vac_hib",
+      "categoryCode": "VACUNAS",
+      "categoryTitle": "B. Vacunas e Inmunizaciones Especiales desde Lactantes hasta Adultos",
+      "genericNameDci": "Vacuna contra Haemophilus influenzae tipo b (Hib)",
+      "commercialNamesLatAm": "Act-HIB, Hiberix; en combinadas Hexacima, Pentaxim.",
+      "mechanismSimple": "Previene meningitis, epiglotitis y neumonía invasiva por Haemophilus influenzae tipo b.",
+      "indicativeAges": "Desde los 2 meses (esquema infantil regular) y dosis única en niños > 5 años o adultos con asplenia que nunca la recibieron.",
+      "monitoringAndPrecautions": [
+        "Revisar cartilla nacional de vacunación para confirmar esquema completo y aplicar rescate si nunca se recibió."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "Incluida en cartillas nacionales de vacunación en México y América Latina.",
+      "source": "CDC, OMS, COFEPRIS"
+    },
+    {
+      "id": "vac_influenza",
+      "categoryCode": "VACUNAS",
+      "categoryTitle": "B. Vacunas e Inmunizaciones Especiales desde Lactantes hasta Adultos",
+      "genericNameDci": "Vacuna contra Influenza estacional",
+      "commercialNamesLatAm": "Vaxigrip / Fluzone / Fluarix / Influvac (formulación trivalente actualizada 2025–2026).",
+      "mechanismSimple": "Reduce drásticamente el riesgo de gripe grave, neumonía y Síndrome Torácico Agudo durante invierno.",
+      "indicativeAges": "Todos los años desde los 6 meses de edad en adelante (y convivientes familiares).",
+      "monitoringAndPrecautions": [
+        "Vacunar anualmente tanto al paciente como a sus convivientes familiares."
+      ],
+      "criticalWarning": "Usar SIEMPRE vacuna inactivada o recombinante inyectable: evitar la vacuna nasal de virus vivos atenuados (LAIV) en drepanocitosis.",
+      "regulatoryStatus": "Campaña anual en sistemas públicos y privados de México y América Latina.",
+      "source": "CDC / ACIP (2025–2026), ASH, CDPH/UCSF 2024"
+    },
+    {
+      "id": "vac_covid19",
+      "categoryCode": "VACUNAS",
+      "categoryTitle": "B. Vacunas e Inmunizaciones Especiales desde Lactantes hasta Adultos",
+      "genericNameDci": "Vacuna contra COVID-19",
+      "commercialNamesLatAm": "Comirnaty (Pfizer-BioNTech), Spikevax (Moderna), Novavax (≥ 12 años).",
+      "mechanismSimple": "Protege frente a infección respiratoria grave por SARS-CoV-2 que detona Síndrome Torácico Agudo (STA) y trombosis.",
+      "indicativeAges": "Desde los 6 meses de edad con formulaciones estacionales actualizadas según autoridad sanitaria local.",
+      "monitoringAndPrecautions": [
+        "Altamente recomendada junto con vacunación del entorno familiar."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "Según disponibilidad y autorización de autoridad sanitaria local (COFEPRIS, agencias LatAm).",
+      "source": "CDC / ACIP (2025–2026), OMS, COFEPRIS"
+    },
+    {
+      "id": "vac_hepatitis_b",
+      "categoryCode": "VACUNAS",
+      "categoryTitle": "B. Vacunas e Inmunizaciones Especiales desde Lactantes hasta Adultos",
+      "genericNameDci": "Vacuna contra Hepatitis B",
+      "commercialNamesLatAm": "Engerix-B, Recombivax HB, combinada Hexacima.",
+      "mechanismSimple": "Protege al hígado contra infección por virus de Hepatitis B, vital en pacientes con posible exposición a transfusiones.",
+      "indicativeAges": "Desde el nacimiento (serie estándar de 3 dosis) y rescate en todos los adultos no vacunados.",
+      "monitoringAndPrecautions": [
+        "El hematólogo puede solicitar anticuerpos (anti-HBs) antes o durante programas de transfusión crónica para confirmar inmunidad."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "Incluida en esquemas nacionales de vacunación en México y América Latina.",
+      "source": "CDC, OMS, ASH, COFEPRIS"
+    },
+    {
+      "id": "vac_travel_hepa",
+      "categoryCode": "VACUNAS_VIAJE",
+      "categoryTitle": "B.1 Vacunas Especiales de Viaje y Contexto Latinoamericano",
+      "genericNameDci": "Vacuna contra Hepatitis A",
+      "commercialNamesLatAm": "Havrix, Vaqta, Avaxim (y presentaciones combinadas).",
+      "mechanismSimple": "Protege al hígado contra el virus de la Hepatitis A transmitido por agua o alimentos contaminados.",
+      "indicativeAges": "Muy recomendable en toda América Latina, especialmente niños desde 1 año de edad y adultos no vacunados.",
+      "monitoringAndPrecautions": [
+        "Una hepatitis viral aguda sobre un hígado con sobrecarga de bilirrubina o hierro puede desencadenar ictericia severa y descompensación."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "Disponible en México y América Latina.",
+      "source": "CDC / ACIP, OMS / OPS"
+    },
+    {
+      "id": "vac_travel_yellow_fever",
+      "categoryCode": "VACUNAS_VIAJE",
+      "categoryTitle": "B.1 Vacunas Especiales de Viaje y Contexto Latinoamericano",
+      "genericNameDci": "Vacuna contra Fiebre Amarilla",
+      "commercialNamesLatAm": "Stamaril y biológicos nacionales de fiebre amarilla en países endémicos.",
+      "mechanismSimple": "Vacuna de virus vivos atenuados recomendada para viajes a selva amazónica y áreas de riesgo en Colombia, Brasil, Perú, Bolivia o Panamá.",
+      "indicativeAges": "Según edad de viaje e indicación de medicina del viajero y hematología (confirmar siempre 4–6 semanas antes del viaje).",
+      "monitoringAndPrecautions": [
+        "A diferencia de pacientes con inmunosupresión severa, la asplenia funcional por drepanocitosis por sí sola NO contraindica la vacuna de fiebre amarilla en personas estables (ni siquiera con hidroxiurea en dosis habituales según guías de medicina del viajero).",
+        "Confirmar siempre con hematología 4–6 semanas antes del viaje."
+      ],
+      "criticalWarning": "SÍ está contraindicada tras trasplante de médula ósea o terapia génica reciente con inmunosupresión activa.",
+      "regulatoryStatus": "Disponible en clínicas del viajero y programas nacionales en zonas de riesgo.",
+      "source": "CDC / Medicina del Viajero, OMS / OPS"
+    },
+    {
+      "id": "vac_travel_dengue",
+      "categoryCode": "VACUNAS_VIAJE",
+      "categoryTitle": "B.1 Vacunas Especiales de Viaje y Contexto Latinoamericano",
+      "genericNameDci": "Vacuna contra Dengue (Qdenga)",
+      "commercialNamesLatAm": "Qdenga (autorizada en países de LatAm como Brasil, Argentina o Colombia).",
+      "mechanismSimple": "Inmunización frente al virus del dengue, enfermedad que puede ser especialmente riesgosa en drepanocitosis por deshidratación severa y trombocitopenia.",
+      "indicativeAges": "Según normativa nacional vigente de cada país, edad autorizada, antecedentes de dengue previo y estatus inmunológico.",
+      "monitoringAndPrecautions": [
+        "Consultar siempre con el hematólogo y revisar la normativa nacional vigente si el paciente es elegible según edad, antecedente de dengue y estado inmunológico."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "Autorizada en países seleccionados de Latinoamérica (como Brasil, Argentina y Colombia).",
+      "source": "Normativas nacionales LatAm (ANVISA, ANMAT, INVIMA), OMS / OPS"
+    },
+    {
+      "id": "mod_hydroxyurea",
+      "categoryCode": "MODIFICADORES",
+      "categoryTitle": "C. Modificadores de la Enfermedad Aprobados",
+      "genericNameDci": "Hidroxiurea (Hidroxicarbamida) — Pilar modificador fundamental",
+      "commercialNamesLatAm": "México: Hydrea (cápsulas 500 mg) y genéricos autorizados por COFEPRIS (incluida en el Compendio Nacional de Insumos para la Salud). Colombia, Argentina y Chile: Hydrea, Oxiria (Colombia), hidroxiurea/hidroxicarbamida genérica (Varifarma, Eczane, Blau, entre otros). (En Europa y EE. UU. existen tabletas dispersables pediátricas como Siklos; en México y LatAm, cuando los bebés requieren dosis bajas, hematología/farmacia hospitalaria orienta la preparación líquida segura).",
+      "mechanismSimple": "1) Reactiva la fábrica de Hemoglobina Fetal (HbF) dentro de los glóbulos rojos, actuando como amortiguador interno que impide que la HbS forme cadenas rígidas, logrando glóbulos más redondos, flexibles y duraderos. 2) Reduce ligeramente el exceso de glóbulos blancos y plaquetas pegajosas, bajando la inflamación vascular y ayudando a preservar la función esplénica temprana. Resultado clínico: menos crisis de dolor, menos hospitalizaciones, menos STA, menor riesgo de ACV en ciertos perfiles, menor necesidad de transfusiones y mayor supervivencia. Desmitificación del empaque: aunque en oncología se usa a dosis muy altas como \"antineoplásico\" o \"citostático\", en drepanocitosis se usa desde hace > 30 años en dosis mucho más bajas y vigiladas para producir HbF y proteger órganos; usarla NO significa tener cáncer.",
+      "indicativeAges": "Se recomienda ofrecer e iniciar desde los 9 meses de edad en bebés y niños con genotipos HbSS y HbSβ⁰ (incluso si todavía no han tenido crisis graves, para proteger sus órganos de forma temprana), y en todas las edades posteriores. En HbSC o HbSβ⁺ se valora de forma individualizada según síntomas.",
+      "monitoringAndPrecautions": [
+        "Manipulación segura en casa: lavarse bien las manos con agua y jabón antes y después de tocar cápsulas o frascos; guardar fuera del alcance de niños y mascotas. No abrir cápsulas en casa salvo instrucción expresa y técnica segura enseñada por farmacia hospitalaria/hematología (evitar inhalar polvo). Mujeres embarazadas que cuiden a un niño con hidroxiurea deben usar guantes desechables o evitar manipular cápsulas abiertas/soluciones derramadas.",
+        "Efectos estéticos benignos frecuentes: oscurecimiento leve de las uñas (melanoniquia), palmas o piel, o leve caída temporal de cabello; no son peligrosos, pero conviene comentarlos en consulta.",
+        "Fertilidad y embarazo (Guía OMS 2025): debe suspenderse antes de buscar un embarazo (habitualmente al menos 3 meses antes tanto en mujeres como en hombres según protocolo del hematólogo) y evitarse durante la gestación y la lactancia por riesgo potencial sobre el feto. En varones adolescentes/adultos jóvenes, conversar con el hematólogo sobre el impacto temporal en el conteo espermático y la opción de preservación de fertilidad.",
+        "Monitoreo de laboratorio: al inicio y durante ajuste de dosis, Biometría Hemática Completa con diferencial y recuento de reticulocitos cada 4 semanas; en dosis estable bien tolerada, cada 2 a 3 meses.",
+        "Parámetros clave vigilados por el hematólogo: Neutrófilos absolutos (ANC) (evitar neutropenia), plaquetas, reticulocitos, hemoglobina y Volumen Corpuscular Medio (VCM) (el aumento paulatino del VCM y la HbF muestra buena respuesta y adherencia). Si bajan demasiado neutrófilos o plaquetas, el médico suspende temporalmente hasta recuperar valores y reinicia a menor dosis."
+      ],
+      "criticalWarning": "Suspender antes de buscar embarazo (habitualmente ≥ 3 meses antes en mujeres y hombres) y evitar durante gestación y lactancia. Nunca abrir cápsulas sin técnica segura indicada por farmacia/hematología.",
+      "regulatoryStatus": "Aprobada y en Lista Modelo de Medicamentos Esenciales OMS; incluida en Compendio Nacional COFEPRIS e instituciones públicas de LatAm.",
+      "source": "NHLBI, ASH, CDPH/UCSF 2024, OMS (Lista Modelo y Guía Embarazo 2025), COFEPRIS"
+    },
+    {
+      "id": "mod_l_glutamine",
+      "categoryCode": "MODIFICADORES",
+      "categoryTitle": "C. Modificadores de la Enfermedad Aprobados",
+      "genericNameDci": "L-Glutamina de grado farmacéutico (polvo oral)",
+      "commercialNamesLatAm": "Endari (marca aprobada en EE. UU.; también existen genéricos de grado farmacéutico en EE. UU.). En México (COFEPRIS), Colombia (INVIMA) y Brasil (ANVISA) su registro y comercialización directa en farmacias son muy limitados o inexistentes de forma rutinaria, requiriendo en ciertos casos importación especial o uso institucional.",
+      "mechanismSimple": "Es un aminoácido que refuerza las defensas antioxidantes internas del glóbulo rojo, reduciendo el daño por estrés oxidativo para que se rompa menos y se atore menos en los vasos. Puede usarse sola o junto con hidroxiurea.",
+      "indicativeAges": "Aprobada por FDA a partir de los 5 años de edad (niños y adultos).",
+      "monitoringAndPrecautions": [
+        "Evaluación clínica periódica de frecuencia de crisis.",
+        "Adherencia: se mezcla en bebida o alimento frío/ambiente justo antes de tomar.",
+        "Vigilancia habitual renal y hepática en consulta de hematología."
+      ],
+      "criticalWarning": "ADVERTENCIA CONTRA PRODUCTOS DE GIMNASIO: NO sustituya este medicamento con botes comerciales de L-glutamina deportiva vendidos sin control sanitario; la pureza, dosis y seguridad no son equivalentes y el polvo no regulado puede contener contaminantes o aditivos.",
+      "regulatoryStatus": "Aprobada por FDA (≥ 5 años); disponibilidad muy limitada o vía importación especial/institucional en COFEPRIS, INVIMA y ANVISA.",
+      "source": "FDA, SCDAA, literatura ASH / COFEPRIS"
+    },
+    {
+      "id": "mod_crizanlizumab",
+      "categoryCode": "MODIFICADORES",
+      "categoryTitle": "C. Modificadores de la Enfermedad Aprobados",
+      "genericNameDci": "Crizanlizumab",
+      "commercialNamesLatAm": "Adakveo (Novartis, infusión intravenosa cada 4 semanas).",
+      "mechanismSimple": "Anticuerpo monoclonal que bloquea la proteína pegajosa P-selectina en vasos sanguíneos y plaquetas para reducir el atascamiento celular.",
+      "indicativeAges": "Aprobación inicial para pacientes de 16 años en adelante.",
+      "monitoringAndPrecautions": [
+        "Si algún paciente lo recibe en protocolo o centro autorizado: vigilar reacciones relacionadas con la infusión intravenosa durante y después de aplicarla.",
+        "Informar al laboratorio clínico que usa crizanlizumab porque puede causar aglutinación falsa en recuentos de plaquetas si no se procesa la muestra pronto o en tubo con citrato."
+      ],
+      "criticalWarning": "El estudio confirmatorio Fase 3 (STAND) no demostró reducción estadísticamente significativa de crisis de dolor frente a placebo, lo que llevó a revocación en Europa y cancelación/restricción en Latinoamérica.",
+      "regulatoryStatus": "FDA (EE. UU.): mantiene aprobación formal vigente para ≥ 16 años bajo criterios estrictos de valoración médica individualizada. EMA (Europa): autorización revocada en agosto de 2023. ANVISA (Brasil): registro sanitario cancelado en octubre de 2023. México (COFEPRIS) y LatAm: disponibilidad comercial/regulatoria interrumpida, descontinuada o restringida.",
+      "source": "FDA, EMA (2023), ANVISA (2023), Novartis / estudio STAND"
+    },
+    {
+      "id": "quel_deferasirox",
+      "categoryCode": "QUELANTES",
+      "categoryTitle": "D. Quelantes de Hierro y Vigilancia de Sobrecarga Transfusional",
+      "genericNameDci": "Deferasirox",
+      "commercialNamesLatAm": "México y LatAm: Exjade (comprimidos dispersables para disolver), Jadenu (comprimidos recubiertos que se tragan enteros); Deferade (Argentina); genéricos locales de alta especialidad.",
+      "mechanismSimple": "Oral, 1 vez al día. Atrapa el hierro libre acumulado tras transfusiones repetidas (el cuerpo humano no tiene vía natural para eliminar el hierro sobrante tras ~10–20 unidades o 1–2 años de transfusiones crónicas, dañando hígado, corazón y glándulas endocrinas) y lo expulsa principalmente por las heces.",
+      "indicativeAges": "Desde los 2 años de edad en sobrecarga crónica transfusional según formulación y criterio médico.",
+      "monitoringAndPrecautions": [
+        "Ferritina sérica cada 1–3 meses.",
+        "Creatinina sérica, tasa de filtración renal y proteínas en orina mensuales (riesgo de toxicidad renal).",
+        "Pruebas de función hepática (transaminasas) mensuales.",
+        "Revisión anual de audición y vista."
+      ],
+      "criticalWarning": "Las dosis en mg de Jadenu y Exjade NO son iguales; nunca intercambiar formulaciones sin indicación expresa del hematólogo.",
+      "regulatoryStatus": "Aprobado por FDA, COFEPRIS, INVIMA y ANVISA (alta especialidad).",
+      "source": "ASH, FDA, COFEPRIS, INVIMA, ANVISA"
+    },
+    {
+      "id": "quel_deferoxamina",
+      "categoryCode": "QUELANTES",
+      "categoryTitle": "D. Quelantes de Hierro y Vigilancia de Sobrecarga Transfusional",
+      "genericNameDci": "Deferoxamina (Desferrioxamina)",
+      "commercialNamesLatAm": "Desferal (Novartis, polvo para infusión).",
+      "mechanismSimple": "Parenteral: infusión lenta subcutánea o IV durante 8–12 horas, 5–7 días/semana mediante bomba portátil. Quelante clásico muy eficaz que elimina el exceso de hierro por orina y heces.",
+      "indicativeAges": "Niños y adultos con sobrecarga severa, intolerancia a quelantes orales o terapia combinada.",
+      "monitoringAndPrecautions": [
+        "Ferritina sérica periódica.",
+        "Función renal y hepática.",
+        "Controles periódicos de audición y oftalmología.",
+        "La orina puede verse rojiza o naranja por el hierro eliminado (hallazgo esperado)."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "Aprobada por FDA y COFEPRIS; en Lista de Medicamentos Esenciales OMS.",
+      "source": "ASH, OMS, FDA, COFEPRIS"
+    },
+    {
+      "id": "quel_deferiprona",
+      "categoryCode": "QUELANTES",
+      "categoryTitle": "D. Quelantes de Hierro y Vigilancia de Sobrecarga Transfusional",
+      "genericNameDci": "Deferiprona",
+      "commercialNamesLatAm": "Ferriprox (tabletas o solución oral, distribución de alta especialidad).",
+      "mechanismSimple": "Oral, 2 a 3 veces al día. Molécula pequeña con buena capacidad para entrar y remover hierro del corazón, sola o combinada.",
+      "indicativeAges": "Niños (habitualmente ≥ 3 años según formulación) y adultos bajo estricta especialidad hematológica.",
+      "monitoringAndPrecautions": [
+        "Biometría Hemática con recuento de neutrófilos (ANC) frecuente (semanal/estricto según esquema médico) por riesgo de neutropenia grave / agranulocitosis.",
+        "Enzimas hepáticas y ferritina periódicas."
+      ],
+      "criticalWarning": "Riesgo de neutropenia grave / agranulocitosis: suspender y avisar de inmediato al médico si hay fiebre o infección.",
+      "regulatoryStatus": "Aprobada por FDA, EMA y COFEPRIS (distribución de alta especialidad).",
+      "source": "ASH, FDA, EMA, COFEPRIS"
+    },
+    {
+      "id": "quel_iron_monitoring_mri",
+      "categoryCode": "QUELANTES",
+      "categoryTitle": "D. Quelantes de Hierro y Vigilancia de Sobrecarga Transfusional",
+      "genericNameDci": "Vigilancia de Hierro: Ferritina Sérica vs. Resonancia Magnética Hepática (LIC) y Cardíaca (T2*)",
+      "commercialNamesLatAm": "Estudios de laboratorio (Ferritina sérica) e imagen especializada (RMN R2 / R2* hepática y T2* cardíaca).",
+      "mechanismSimple": "Guía clínica ASH para medir con precisión la sobrecarga de hierro y evitar fibrosis hepática, diabetes o falla cardíaca: 1) Ferritina sérica en sangre (cada 1–3 meses): útil para seguir tendencia en el tiempo (se suele evaluar quelación cuando supera de forma sostenida 1,000 ng/mL), pero sube falsamente durante infecciones, crisis de dolor o inflamación. 2) Resonancia Magnética Hepática (LIC por R2 o R2*): método de referencia (estándar de oro) no invasivo para medir con exactitud cuánto hierro real hay acumulado en el hígado y ajustar la terapia con seguridad. 3) Resonancia Magnética Cardíaca (T2*): mide depósitos de hierro en el músculo cardíaco en pacientes con alta carga transfusional para prevenir arritmias o falla cardíaca antes de que den síntomas.",
+      "indicativeAges": "Pacientes en terapia transfusional crónica (habitualmente tras ~10–20 unidades de glóbulos rojos o 1–2 años de transfusiones periódicas).",
+      "monitoringAndPrecautions": [
+        "No ajustar quelación basándose únicamente en una ferritina aislada tomada durante una crisis dolorosa o infección.",
+        "Complementar la ferritina trimestral con RMN hepática (LIC por R2 o R2*) y RMN cardíaca (T2*) según indicación del hematólogo."
+      ],
+      "criticalWarning": "La ferritina sérica puede elevarse falsamente durante inflamación, infección o crisis vaso-oclusiva.",
+      "regulatoryStatus": "Estándar clínico internacional según guías ASH 2020.",
+      "source": "ASH (Guías de Soporte Transfusional y Quelación de Hierro, 2020)"
+    },
+    {
+      "id": "analg_paracetamol",
+      "categoryCode": "ANALGESIA",
+      "categoryTitle": "E. Analgesia Escalonada y Dolor Crónico",
+      "genericNameDci": "Paracetamol (Acetaminofén)",
+      "commercialNamesLatAm": "Tempra, Tylenol, Dolex, Panadol, genéricos.",
+      "mechanismSimple": "Bloquea señales de dolor y fiebre en el sistema nervioso central sin irritar el estómago ni dañar el riñón.",
+      "indicativeAges": "Todas las edades (desde lactantes con indicación pediátrica por kg). Primer escalón o base combinada dentro del Plan Individual de Dolor en Casa.",
+      "monitoringAndPrecautions": [
+        "Calcular siempre según peso real (kg) e indicación médica.",
+        "Nunca rebasar la dosis máxima diaria por riesgo de daño hepático grave (revisar que otros medicamentos combinados no contengan también paracetamol)."
+      ],
+      "criticalWarning": "NUNCA usarlo para \"ocultar\" una fiebre ≥ 38.3 °C y evitar ir a Urgencias.",
+      "regulatoryStatus": "Disponible en México y América Latina.",
+      "source": "OMS, ASH, CDPH/UCSF 2024, COFEPRIS"
+    },
+    {
+      "id": "analg_nsaids",
+      "categoryCode": "ANALGESIA",
+      "categoryTitle": "E. Analgesia Escalonada y Dolor Crónico",
+      "genericNameDci": "AINEs: Ibuprofeno, Naproxeno, Ketorolaco",
+      "commercialNamesLatAm": "Ibuprofeno: Motrin, Advil, Tabalon. Naproxeno: Flanax, Dafloxen, Apronax. Ketorolaco: Dolac, Supradol.",
+      "mechanismSimple": "Desinflaman tejidos y bloquean prostaglandinas del dolor óseo y muscular.",
+      "indicativeAges": "Ibuprofeno: desde los 6 meses según pediatra. Naproxeno: niños mayores/adultos según indicación. Ketorolaco: uso agudo de corto plazo (generalmente adultos/adolescentes o protocolo hospitalario pediátrico estricto).",
+      "monitoringAndPrecautions": [
+        "Las guías ASH sugieren ciclos cortos (5 a 7 días en crisis aguda) acompañados de buena hidratación.",
+        "Verificar función renal e hidratación antes y durante su uso."
+      ],
+      "criticalWarning": "ADVERTENCIA RENAL Y GÁSTRICA OBLIGATORIA: Los riñones en drepanocitosis son vulnerables. EVITAR si hay enfermedad renal conocida, deshidratación severa, gastritis/úlcera o sangrado. Ketorolaco: nunca usar más de 5 días continuos por alto riesgo de lesión renal aguda y sangrado digestivo.",
+      "regulatoryStatus": "Disponibles en México y América Latina (ketorolaco y dosis altas bajo control médico).",
+      "source": "ASH (2020), OMS, CDPH/UCSF 2024, COFEPRIS"
+    },
+    {
+      "id": "analg_topical",
+      "categoryCode": "ANALGESIA",
+      "categoryTitle": "E. Analgesia Escalonada y Dolor Crónico",
+      "genericNameDci": "Analgésicos Tópicos: Lidocaína 5%, Diclofenaco tópico",
+      "commercialNamesLatAm": "Lidocaína parche: Versatis (parche 5%), Xylocaína gel/ungüento. Diclofenaco gel: Voltaren Emulgel, Cataflam tópico.",
+      "mechanismSimple": "Alivio localizado directo sobre piel sana en puntos específicos de dolor articular o muscular con menor carga sistémica al resto del cuerpo.",
+      "indicativeAges": "Niños mayores/adolescentes y adultos según etiqueta médica.",
+      "monitoringAndPrecautions": [
+        "Aplicar solo sobre piel intacta.",
+        "No aplicar calor externo directo encima de un parche de lidocaína si el prospecto lo contraindica.",
+        "Vigilar reacciones o alergias locales."
+      ],
+      "criticalWarning": "Jamás aplicar sobre úlceras de pierna ni heridas abiertas.",
+      "regulatoryStatus": "Disponibles en México y América Latina.",
+      "source": "Vademécum / COFEPRIS, soporte multimodal"
+    },
+    {
+      "id": "analg_opioids",
+      "categoryCode": "ANALGESIA",
+      "categoryTitle": "E. Analgesia Escalonada y Dolor Crónico",
+      "genericNameDci": "Opioides bajo estricta supervisión médica: Tramadol, Morfina, Oxicodona, Fentanilo (hospital/especializado)",
+      "commercialNamesLatAm": "Tramadol: Tradol, Tramal, Tadol (Grupo II COFEPRIS). Morfina: Graten, Biogenfine (Grupo I). Oxicodona: Endocodil, OxyContin (Grupo I).",
+      "mechanismSimple": "Se unen a receptores específicos en médula espinal y cerebro para calmar dolor vaso-oclusivo severo que no cede con paracetamol o AINEs.",
+      "indicativeAges": "Indicados solo por hematólogo o urgencias en dolor moderado-severo (con ajuste estricto por peso en pediatría y control de receta especial).",
+      "monitoringAndPrecautions": [
+        "Vigilar somnolencia, frecuencia respiratoria y grado de alivio.",
+        "Prevenir estreñimiento desde el primer día con laxantes indicados por el médico y buena hidratación.",
+        "En México requieren receta especial retenida (Grupo I estupefacientes o Grupo II psicotrópicos ante COFEPRIS)."
+      ],
+      "criticalWarning": "Riesgo de somnolencia excesiva, depresión respiratoria y dependencia si se usan fuera de control médico. No combinar con alcohol ni benzodiacepinas/sedantes sin indicación.",
+      "regulatoryStatus": "Medicamentos controlados con receta especial retenida (COFEPRIS Grupo I / Grupo II y equivalentes en LatAm).",
+      "source": "ASH (2020), OMS, COFEPRIS"
+    },
+    {
+      "id": "analg_aspirin_reye_alert",
+      "categoryCode": "ANALGESIA",
+      "categoryTitle": "E. Analgesia Escalonada y Dolor Crónico",
+      "genericNameDci": "Ácido Acetilsalicílico (Aspirina) — Advertencia Roja Pediátrica",
+      "commercialNamesLatAm": "Aspirina, Cafiaspirina, Ácido acetilsalicílico genérico (y combinaciones antigripales con salicilatos).",
+      "mechanismSimple": "Salicilato antiinflamatorio/antiagregante que NO debe emplearse para fiebre o dolor habitual en menores de 18 años por el riesgo de Síndrome de Reye.",
+      "indicativeAges": "Contraindicado en niños y adolescentes (< 18 años) para fiebre o dolor viral, salvo una indicación antitrombótica o cardiológica/obstétrica muy específica prescrita por especialista.",
+      "monitoringAndPrecautions": [
+        "Revisar etiquetas de medicamentos de venta libre o antigripales para verificar que no contengan ácido acetilsalicílico ni subsalicilato oculto antes de darlos a menores."
+      ],
+      "criticalWarning": "ADVERTENCIA ROJA: NUNCA administrar aspirina (ácido acetilsalicílico) a niños o adolescentes (< 18 años) para fiebre o dolor viral (como gripe o varicela), por el riesgo grave de desencadenar Síndrome de Reye (inflamación cerebral y falla hepática potencialmente mortal), salvo indicación antitrombótica/cardiológica/obstétrica expresa del especialista.",
+      "regulatoryStatus": "Restricción clínica pediátrica internacional.",
+      "source": "CDPH / UCSF (2024), OMS, guías pediátricas"
+    },
+    {
+      "id": "analg_hospital_severe",
+      "categoryCode": "ANALGESIA",
+      "categoryTitle": "E. Analgesia Escalonada y Dolor Crónico",
+      "genericNameDci": "Manejo Hospitalario en Crisis Severas (Fentanilo Intranasal, Ketamina, Bomba PCA, Espirómetro Incentivador)",
+      "commercialNamesLatAm": "Protocolos hospitalarios en Urgencias y hospitalización (Fentanilo IN, Ketamina en dosis subanestésicas/anestesia regional, Bomba PCA, Espirómetro incentivador y soporte de efectos adversos).",
+      "mechanismSimple": "Herramientas seguras contempladas por guías internacionales cuando el dolor requiere Urgencias u hospitalización: 1) Fentanilo Intranasal (puente rápido): si cuesta trabajo canalizar una vena, se aplica en aerosol nasal para aliviar el dolor en < 10 minutos mientras se consigue acceso IV. 2) Ketamina en dosis subanestésicas (bajas) y anestesia regional: coadyuvantes hospitalarios bajo monitoreo especializado en dolor severo refractario a opioides. 3) Bomba PCA (Analgesia Controlada por el Paciente): sistema seguro programado con límites estrictos que entrega microdosis constantes al instante sin esperas largas. 4) Espirómetro Incentivador: previene el Síndrome Torácico Agudo al mantener bien expandidos los pulmones frente al dolor torácico/costal y la respiración superficial inducida por opioides.",
+      "indicativeAges": "Pacientes pediátricos y adultos atendidos en Urgencias u hospitalizados por crisis vaso-oclusiva severa.",
+      "monitoringAndPrecautions": [
+        "Espirómetro incentivador: usar p. ej. 10 inhalaciones profundas cada hora mientras esté despierto durante crisis agudas u hospitalización.",
+        "Estreñimiento por opioides: casi todos los opioides frenan el intestino; el médico suele indicar laxantes preventivos desde el primer día junto con agua (evitando confundir dolor abdominal por estreñimiento con una crisis).",
+        "Prurito (comezón intensa) y náuseas por opioides: efectos frecuentes que pueden aliviarse cambiando de opioide o con medicación de soporte indicada en hospital (sin suspender el control del dolor)."
+      ],
+      "criticalWarning": "El uso hospitalario de opioides y coadyuvantes requiere vigilancia continua de oxigenación, estado de alerta y prevención activa de Síndrome Torácico Agudo con espirómetro incentivador.",
+      "regulatoryStatus": "Protocolo estándar de manejo intrahospitalario ASH / UCSF / PECARN.",
+      "source": "ASH (2020), CDPH / UCSF (2024), PECARN / NIH"
+    },
+    {
+      "id": "analg_chronic_pain",
+      "categoryCode": "ANALGESIA",
+      "categoryTitle": "E. Analgesia Escalonada y Dolor Crónico",
+      "genericNameDci": "Manejo del Dolor Crónico y Coadyuvantes (Duloxetina, Gabapentinoides, Terapias Integrativas, Reducción de Daños Opioides)",
+      "commercialNamesLatAm": "Duloxetina (Cymbalta y genéricos); Gabapentina (Neurontin y genéricos); Pregabalina (Lyrica y genéricos); Naloxona de rescate; Terapias integrativas (TCC, TENS, acupuntura, masaje, realidad virtual).",
+      "mechanismSimple": "Abordaje multimodal para el dolor crónico (presente ≥ 15 días al mes durante al menos 6 meses, que afecta hasta 30–40% de adolescentes mayores y adultos por necrosis avascular de cadera, úlceras o sensibilización nerviosa central): 1) IRSN como Duloxetina: sugerido por guías ASH en adultos con dolor crónico asociado a necrosis avascular o sin causa estructural única identificable. 2) Gabapentinoides (Gabapentina, Pregabalina): en adultos con componente de dolor neuropático bajo vigilancia médica (evidencia aún limitada en pediatría). 3) Terapias integrativas no farmacológicas (ASH): terapia cognitivo-conductual (TCC), relajación guiada audiovisual, masaje terapéutico, acupuntura, estimulación nerviosa eléctrica transcutánea (TENS) y realidad virtual como complemento —no reemplazo— del plan analgésico.",
+      "indicativeAges": "Principalmente adolescentes mayores y adultos con dolor crónico (≥ 15 días/mes por ≥ 6 meses); en pediatría los gabapentinoides tienen evidencia aún limitada.",
+      "monitoringAndPrecautions": [
+        "Seguridad en terapia opioide crónica (reducción de daños ASH): mantener la dosis efectiva más baja.",
+        "Valorar con el médico contar con naloxona de rescate en casa cuando exista terapia crónica con dosis altas.",
+        "Las terapias no farmacológicas complementan el plan analgésico sin sustituir la atención médica."
+      ],
+      "criticalWarning": "EVITAR prescribir o combinar benzodiacepinas junto con opioides por alto riesgo de paro respiratorio.",
+      "regulatoryStatus": "Disponibles bajo prescripción médica especializada en México y América Latina.",
+      "source": "ASH (Guía de Dolor Agudo y Crónico, 2020)"
+    },
+    {
+      "id": "org_renal_acei_arb",
+      "categoryCode": "ORGANOS_BLANCO",
+      "categoryTitle": "E.1 Medicamentos Clave para Órganos Blanco y Actualización Clínica",
+      "genericNameDci": "Protección Renal y Presión Arterial: IECAs / ARA-II (Enalapril, Lisinopril, Losartán)",
+      "commercialNamesLatAm": "Enalapril (Renitec y genéricos), Lisinopril (Zestril, Prinivil y genéricos), Losartán (Cozaar y genéricos).",
+      "mechanismSimple": "Las guías ASH (2019; reporte actualizado 2025) sugieren el uso de IECAs o ARA-II en niños y adultos con albuminuria (proteína en orina) para disminuir la presión dentro de los filtros del riñón y frenar el daño renal crónico.",
+      "indicativeAges": "Niños y adultos con albuminuria detectada (con tamizaje anual recomendado desde los 10 años de edad) o hipertensión arterial.",
+      "monitoringAndPrecautions": [
+        "Tamizaje anual de albuminuria desde los 10 años de edad.",
+        "Vigilar periódicamente potasio sérico, creatinina y tensión arterial.",
+        "Meta estricta de presión arterial en adultos con drepanocitosis: ≤ 130/80 mm Hg."
+      ],
+      "criticalWarning": "Los IECAs y ARA-II están contraindicados durante el embarazo por riesgo fetal.",
+      "regulatoryStatus": "Disponibles ampliamente en México y América Latina bajo receta médica.",
+      "source": "ASH (Guías Cardiopulmonares y Renales, 2019; reporte actualizado 2025)"
+    },
+    {
+      "id": "org_ckd_epo_hu",
+      "categoryCode": "ORGANOS_BLANCO",
+      "categoryTitle": "E.1 Medicamentos Clave para Órganos Blanco y Actualización Clínica",
+      "genericNameDci": "Agentes Estimulantes de la Eritropoyesis (Eritropoyetina / EPO) + Hidroxiurea en ERC",
+      "commercialNamesLatAm": "Epoetina alfa / beta, Darbepoetina alfa (Eprex, Recormon, Aranesp y biocomparables) combinadas con Hidroxiurea.",
+      "mechanismSimple": "En pacientes con insuficiencia/enfermedad renal crónica (ERC) cuya anemia empeora, los riñones dañados producen poca eritropoyetina; combinar hidroxiurea con agentes estimulantes de la eritropoyesis estimula la producción de glóbulos rojos manteniendo la protección de HbF.",
+      "indicativeAges": "Pacientes con Enfermedad Renal Crónica y anemia progresiva bajo manejo conjunto de hematología y nefrología.",
+      "monitoringAndPrecautions": [
+        "Controles seriados de hemoglobina y hematocrito para titular dosis con seguridad.",
+        "Vigilar presión arterial y respuesta conjunta con hidroxiurea."
+      ],
+      "criticalWarning": "Respetar SIEMPRE un techo máximo de hemoglobina de 10 g/dL (hematocrito 30%) para no aumentar el riesgo de crisis vaso-oclusivas, ACV o trombosis por hiperviscosidad.",
+      "regulatoryStatus": "Disponibles en instituciones y alta especialidad en México y LatAm.",
+      "source": "ASH (Guías Cardiopulmonares y Renales, 2019; reporte actualizado 2025)"
+    },
+    {
+      "id": "org_pulmonary_htn_sildenafil",
+      "categoryCode": "ORGANOS_BLANCO",
+      "categoryTitle": "E.1 Medicamentos Clave para Órganos Blanco y Actualización Clínica",
+      "genericNameDci": "Hipertensión Pulmonar y precaución con Sildenafil / Tadalafil",
+      "commercialNamesLatAm": "Sildenafil (Revatio, Viagra y genéricos), Tadalafil (Adcirca, Cialis y genéricos).",
+      "mechanismSimple": "Vasodilatadores pulmonares inhibidores de PDE-5 cuyo uso en drepanocitosis tiene restricciones estrictas porque estudios históricos mostraron incremento de crisis de dolor cuando se usaron sin confirmación hemodinámica invasiva.",
+      "indicativeAges": "Solo en casos seleccionados de hipertensión arterial pulmonar confirmada mediante cateterismo cardíaco derecho en centros expertos.",
+      "monitoringAndPrecautions": [
+        "Optimizar primero terapias modificadoras (hidroxiurea o transfusiones crónicas).",
+        "Si el cateterismo confirma hipertensión arterial pulmonar, el manejo debe ser dirigido conjuntamente por especialista en hipertensión pulmonar y hematólogo."
+      ],
+      "criticalWarning": "Las guías ASH DESACONSEJAN usar terapias específicas de hipertensión arterial pulmonar (como sildenafil) sin haber confirmado hipertensión arterial pulmonar mediante cateterismo cardíaco derecho (en estudios históricos sin esa confirmación, sildenafil se asoció a más crisis de dolor).",
+      "regulatoryStatus": "Uso restringido a confirmación hemodinámica y manejo subespecializado.",
+      "source": "ASH (Guías Cardiopulmonares y Renales, 2019; reporte actualizado 2025)"
+    },
+    {
+      "id": "org_l_arginine_start",
+      "categoryCode": "ORGANOS_BLANCO",
+      "categoryTitle": "E.1 Medicamentos Clave para Órganos Blanco y Actualización Clínica",
+      "genericNameDci": "L-Arginina Intravenosa en Crisis Agudas (Actualización Ensayo Fase 3 STArT)",
+      "commercialNamesLatAm": "Fármaco en investigación clínica (no es tratamiento estándar aprobado para crisis agudas).",
+      "mechanismSimple": "Aminoácido precursor del óxido nítrico evaluado para intentar relajar vasos sanguíneos durante crisis vaso-oclusivas agudas. Aunque resultó segura y mostró beneficios en estudios previos con hospitalizaciones largas en África, el gran ensayo multicéntrico estadounidense Fase 3 STArT (274 niños y jóvenes, Blood 2025 y JAMA agosto 2026) se detuvo por futilidad al no acortar el tiempo de resolución de la crisis (60.8 vs. 65.8 horas) ni reducir el uso de opioides frente a placebo.",
+      "indicativeAges": "Evaluado en niños y jóvenes (ensayo STArT); actualmente NO constituye un medicamento estándar aprobado para detener crisis agudas.",
+      "monitoringAndPrecautions": [
+        "No retrasar la analgesia estándar (paracetamol, AINEs si procede, opioides) ni la hidratación segura esperando terapias experimentales."
+      ],
+      "criticalWarning": "No constituye actualmente un medicamento estándar aprobado para detener crisis vaso-oclusivas agudas.",
+      "regulatoryStatus": "Sin aprobación como tratamiento estándar de crisis aguda tras cierre por futilidad del ensayo STArT (2025–2026).",
+      "source": "NIH / PECARN — Ensayo Fase 3 STArT (Blood 2025 / JAMA agosto 2026)"
+    },
+    {
+      "id": "emg_allo_hsct",
+      "categoryCode": "EMERGENTES_CURATIVAS",
+      "categoryTitle": "F. Terapias Curativas y Fármacos Emergentes (Actualización Dic. 2026)",
+      "genericNameDci": "Trasplante de Células Madre Hematopoyéticas / Médula Ósea (Alo-TPH)",
+      "commercialNamesLatAm": "Procedimiento hospitalario altamente especializado de trasplante alogénico en centros acreditados.",
+      "mechanismSimple": "Reemplaza la médula ósea del paciente por células madre sanas de un donador compatible (idealmente un hermano HLA-idéntico que no tenga drepanocitosis; también existen protocolos en centros expertos con donadores haploidénticos o alternativos).",
+      "indicativeAges": "Es la única terapia curativa tradicional con décadas de experiencia, especialmente exitosa en niños pequeños cuando existe donador compatible.",
+      "monitoringAndPrecautions": [
+        "Requiere quimioterapia previa y seguimiento prolongado en unidad de trasplante.",
+        "Evaluar riesgos serios: infecciones graves, rechazo del injerto, enfermedad injerto contra huésped (EICH) y posible afectación de la fertilidad."
+      ],
+      "criticalWarning": "Procedimiento de alta complejidad con riesgos inmunológicos y de fertilidad; evaluar en centros expertos.",
+      "regulatoryStatus": "Terapia curativa consolidada en centros especializados de alta complejidad.",
+      "source": "ASH, literatura clínica internacional, centros de trasplante"
+    },
+    {
+      "id": "emg_casgevy",
+      "categoryCode": "EMERGENTES_CURATIVAS",
+      "categoryTitle": "F. Terapias Curativas y Fármacos Emergentes (Actualización Dic. 2026)",
+      "genericNameDci": "Casgevy (exagamglogene autotemcel) — Edición Genética CRISPR/Cas9",
+      "commercialNamesLatAm": "Casgevy (Vertex / CRISPR Therapeutics). Sin disponibilidad comercial abierta en sistemas públicos de México o Latinoamérica por su altísimo costo e infraestructura altamente especializada.",
+      "mechanismSimple": "Se extraen las propias células madre del paciente (autólogo, sin necesitar donador), se editan en laboratorio con tijeras moleculares CRISPR/Cas9 en el interruptor genético BCL11A para volver a encender de por vida la producción de Hemoglobina Fetal (HbF) protectora, y se reinfunden tras quimioterapia mieloablativa de acondicionamiento (busulfán).",
+      "indicativeAges": "Aprobada inicialmente por FDA en diciembre de 2023 para ≥ 12 años, y ampliada oficialmente por la FDA el 1 de julio de 2026 a niños a partir de los 2 años de edad (con base en datos pediátricos donde el 100% —8 de 8— de los niños evaluables de 5 a 11 años quedaron libres de crisis vaso-oclusivas severas durante al menos 12 meses consecutivos).",
+      "monitoringAndPrecautions": [
+        "Efectos adversos principales derivados del acondicionamiento (busulfán): mucositis, neutropenia febril y disminución del apetito.",
+        "Requiere seguimiento a largo plazo por riesgo potencial de falla de injerto o edición fuera de objetivo, así como consejería de preservación de fertilidad antes del acondicionamiento."
+      ],
+      "criticalWarning": "Requiere quimioterapia mieloablativa previa (busulfán) en centros altamente especializados.",
+      "regulatoryStatus": "Aprobada por FDA (dic. 2023 ≥ 12 años; ampliación oficial 1 jul. 2026 a ≥ 2 años) y EMA (2024). Sin acceso comercial abierto en sistemas públicos de México y LatAm.",
+      "source": "FDA (1 julio 2026), EMA (2024), ensayos clínicos Casgevy"
+    },
+    {
+      "id": "emg_lyfgenia",
+      "categoryCode": "EMERGENTES_CURATIVAS",
+      "categoryTitle": "F. Terapias Curativas y Fármacos Emergentes (Actualización Dic. 2026)",
+      "genericNameDci": "Lyfgenia (lovotibeglogene autotemcel) — Terapia Génica con Vector Lentiviral",
+      "commercialNamesLatAm": "Lyfgenia (bluebird bio). Sin comercialización rutinaria en Latinoamérica.",
+      "mechanismSimple": "Utiliza un vector viral seguro (lentivirus) para añadir en las propias células madre del paciente un gen modificado que fabrica una hemoglobina especial anti-falciforme (HbA^T87Q).",
+      "indicativeAges": "Aprobada por FDA en diciembre de 2023 en pacientes ≥ 12 años con antecedente de eventos vaso-oclusivos.",
+      "monitoringAndPrecautions": [
+        "Seguimiento hematológico estrecho a largo plazo posterior al acondicionamiento y reinfusión."
+      ],
+      "criticalWarning": "Lleva una advertencia destacada (recuadro negro de la FDA) sobre riesgo poco frecuente de cáncer de la sangre (neoplasia hematológica) observado en ensayos clínicos.",
+      "regulatoryStatus": "Aprobada por FDA (dic. 2023, ≥ 12 años). Su desarrollador retiró las solicitudes en Europa (EMA) en 2024; sin comercialización rutinaria en Latinoamérica.",
+      "source": "FDA (2023–2026), EMA (2024)"
+    },
+    {
+      "id": "emg_etavopivat",
+      "categoryCode": "EMERGENTES_CURATIVAS",
+      "categoryTitle": "F. Terapias Curativas y Fármacos Emergentes (Actualización Dic. 2026)",
+      "genericNameDci": "Etavopivat (Programa Fase 3 HIBISCUS — Novo Nordisk)",
+      "commercialNamesLatAm": "En evaluación regulatoria (sin comercialización aún en LatAm).",
+      "mechanismSimple": "Activador selectivo oral una vez al día (400 mg) de la enzima piruvato quinasa eritrocitaria (PKR) que incrementa el ATP celular y disminuye el 2,3-DPG, mejorando la energía y flexibilidad del glóbulo rojo.",
+      "indicativeAges": "Adolescentes (≥ 12 años) y adultos evaluados en el programa Fase 3 HIBISCUS.",
+      "monitoringAndPrecautions": [
+        "En datos presentados en el congreso ASH diciembre 2026, etavopivat cumplió sus objetivos clave en adolescentes (≥ 12 años) y adultos (reduciendo crisis vaso-oclusivas y aumentando significativamente la hemoglobina)."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "Novo Nordisk ya sometió las solicitudes formales de aprobación ante la FDA y la EMA tras resultados de ASH diciembre 2026.",
+      "source": "ASH Congreso Anual (diciembre 2026) — Programa HIBISCUS"
+    },
+    {
+      "id": "emg_mitapivat",
+      "categoryCode": "EMERGENTES_CURATIVAS",
+      "categoryTitle": "F. Terapias Curativas y Fármacos Emergentes (Actualización Dic. 2026)",
+      "genericNameDci": "Mitapivat (Programa Fase 3 RISE UP — Agios)",
+      "commercialNamesLatAm": "En revisión regulatoria para drepanocitosis (Pyrukynd en otras indicaciones en EE. UU./UE).",
+      "mechanismSimple": "Activador oral diario (100 mg dos veces al día) de la piruvato quinasa (PKR) con fuerte perfil anti-hemolítico.",
+      "indicativeAges": "Pacientes ≥ 16 años evaluados en el ensayo Fase 3 RISE UP (con o sin hidroxiurea concomitante).",
+      "monitoringAndPrecautions": [
+        "Cumplió el objetivo primario de aumento significativo de hemoglobina (≥ 1.0 g/dL), aunque no alcanzó significancia estadística en reducción de tasa anualizada de crisis dolorosas.",
+        "Nuevos análisis presentados en EHA junio 2026 demostraron una reducción relativa del 41.1% en la proporción de pacientes que requirieron transfusiones y 55.9% menos unidades de glóbulos rojos transfundidas frente a placebo."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "En mayo de 2026, Agios presentó la solicitud suplementaria (sNDA) ante la FDA para aprobación acelerada tras datos de RISE UP / EHA junio 2026.",
+      "source": "EHA (junio 2026), Agios sNDA FDA (mayo 2026) — Programa RISE UP"
+    },
+    {
+      "id": "emg_pociredir",
+      "categoryCode": "EMERGENTES_CURATIVAS",
+      "categoryTitle": "F. Terapias Curativas y Fármacos Emergentes (Actualización Dic. 2026)",
+      "genericNameDci": "Pociredir (FTX-6058 — Programa PIONEER, Fulcrum Therapeutics)",
+      "commercialNamesLatAm": "Molécula oral en investigación clínica (extensión abierta a largo plazo).",
+      "mechanismSimple": "Molécula oral una vez al día diseñada para inducir directamente la expresión de Hemoglobina Fetal (HbF) mediante modulación epigenética (inhibición de EED).",
+      "indicativeAges": "En estudio clínico en adultos/jóvenes elegibles dentro del programa PIONEER.",
+      "monitoringAndPrecautions": [
+        "Resultados Fase 1b (diciembre 2025 – marzo 2026): mostró buena tolerabilidad (sin eventos adversos graves relacionados) y aumentos absolutos de HbF dependientes de la dosis a las 12 semanas (+8.6% en cohorte de 12 mg y +12.2% en cohorte de 20 mg), acompañados de reducción marcada en bilirrubina indirecta, LDH y reticulocitos, avanzando a extensión abierta a largo plazo."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "En investigación clínica; cuenta con designaciones Fast Track y Medicamento Huérfano de la FDA.",
+      "source": "FDA, Fulcrum Therapeutics — Programa PIONEER (Fase 1b dic. 2025 – mar. 2026)"
+    },
+    {
+      "id": "emg_beam101",
+      "categoryCode": "EMERGENTES_CURATIVAS",
+      "categoryTitle": "F. Terapias Curativas y Fármacos Emergentes (Actualización Dic. 2026)",
+      "genericNameDci": "BEAM-101 (Edición de Bases — Beam Therapeutics)",
+      "commercialNamesLatAm": "Terapia experimental en ensayo clínico (sin comercialización).",
+      "mechanismSimple": "Terapia génica autóloga de nueva generación basada en edición de bases (base editing), que modifica una sola letra del ADN sin hacer cortes de doble cadena para reactivar la Hemoglobina Fetal (HbF).",
+      "indicativeAges": "En desarrollo clínico temprano/intermedio bajo protocolos de investigación.",
+      "monitoringAndPrecautions": [
+        "Disponible únicamente dentro de ensayos clínicos especializados."
+      ],
+      "criticalWarning": null,
+      "regulatoryStatus": "En investigación clínica temprana/intermedia.",
+      "source": "Beam Therapeutics / literatura clínica 2025–2026"
+    },
+    {
+      "id": "emg_inclacumab",
+      "categoryCode": "EMERGENTES_CURATIVAS",
+      "categoryTitle": "F. Terapias Curativas y Fármacos Emergentes (Actualización Dic. 2026)",
+      "genericNameDci": "Inclacumab (Programa THRIVE — Pfizer)",
+      "commercialNamesLatAm": "Desarrollo descontinuado (no disponible comercialmente).",
+      "mechanismSimple": "Anticuerpo monoclonal humano anti-P-selectina administrado cada 12 semanas. Se incluye en la app como información veraz y transparente para distinguir programas exitosos de programas detenidos.",
+      "indicativeAges": "Evaluado en ensayos clínicos del programa THRIVE (ya cerrado).",
+      "monitoringAndPrecautions": [
+        "En agosto de 2025, el estudio Fase 3 THRIVE-131 no cumplió su objetivo primario de reducir significativamente las crisis frente a placebo."
+      ],
+      "criticalWarning": "Desarrollo regulatorio descontinuado en agosto de 2025 al no cumplir el objetivo primario en el estudio THRIVE-131.",
+      "regulatoryStatus": "Desarrollo descontinuado (agosto 2025).",
+      "source": "Pfizer — Estudio Fase 3 THRIVE-131 (agosto 2025)"
+    },
+    {
+      "id": "alt_voxelotor_oxbryta",
+      "categoryCode": "ALERTA_RETIRADOS",
+      "categoryTitle": "G. Alertas Regulatorias Vigentes y Medicamentos Retirados",
+      "genericNameDci": "Voxelotor (Oxbryta) y Osivelotor — RETIRADO A NIVEL MUNDIAL",
+      "commercialNamesLatAm": "Oxbryta (voxelotor, Pfizer) — Todos los lotes retirados a nivel mundial el 25 de septiembre de 2024; desarrollo de su sucesor osivelotor pausado bajo el mismo escrutinio de seguridad.",
+      "mechanismSimple": "Medicamento oral desarrollado originalmente para aumentar la afinidad de la hemoglobina por el oxígeno y elevar la hemoglobina en sangre. El 25 de septiembre de 2024, Pfizer anunció el retiro voluntario mundial de todos los lotes y detuvo todos los estudios clínicos y programas de acceso expandido.",
+      "indicativeAges": "NO debe usarse en ninguna edad. Retirado del mercado global.",
+      "monitoringAndPrecautions": [
+        "Motivo clínico del retiro: nuevos datos de ensayos clínicos y vigilancia real revelaron un desequilibrio desfavorable en seguridad y eficacia, con mayor tasa de crisis vaso-oclusivas (dolor) y eventos fatales (muertes) frente a placebo.",
+        "Si encuentra información desactualizada en internet recomendando Oxbryta (voxelotor) o alguien intenta venderlo o importarlo de forma irregular, NO lo adquiera ni lo tome.",
+        "Si por alguna razón aún conserva frascos en casa, consulte de inmediato a su hematólogo para su suspensión segura y transición a terapias respaldadas como la hidroxiurea."
+      ],
+      "criticalWarning": "ALERTA MUNDIAL: Retirado de todo el mundo desde el 25 de septiembre de 2024 por mayor tasa de crisis vaso-oclusivas y muertes frente a placebo. Prohibida su compra o uso irregular.",
+      "regulatoryStatus": "FDA pidió suspender de inmediato su prescripción y uso; EMA recomendó suspender y revocar autorización; comercialización y acceso cancelados en todo el mundo (incluido México y Latinoamérica). Desarrollo de osivelotor frenado.",
+      "source": "Pfizer, FDA, EMA (septiembre 2024), agencias internacionales"
+    }
+  ],
+  "safeTransfusionPrinciples": [
+    {
+      "title": "Perfil antigénico extendido temprano (antes de la primera transfusión)",
+      "bullets": [
+        "Las guías ASH sugieren realizar un perfil extendido de antígenos de glóbulos rojos —idealmente por genotipificación antes de la primera transfusión— incluyendo C/c, E/e, K, Jka/Jkb, Fya/Fyb, M/N, S/s.",
+        "Guardar siempre el resultado completo del fenotipo/genotipo extendido y los aloanticuerpos conocidos en la aplicación del paciente."
+      ],
+      "source": "ASH (Guías de Soporte Transfusional, 2020)"
+    },
+    {
+      "title": "Compatibilidad mínima obligatoria y prevención de aloinmunización",
+      "bullets": [
+        "Toda transfusión debe emparejarse profilácticamente al menos para Rh (C/c, E/e) y Kell (K), además de ABO/RhD.",
+        "Utilizar siempre sangre leucorreducida y negativa para HbS, reduciendo el riesgo de formar anticuerpos (aloinmunización) y sufrir reacciones hemolíticas transfusionales tardías (DHTR)."
+      ],
+      "source": "ASH (Guías de Soporte Transfusional, 2020)"
+    },
+    {
+      "title": "Transfusión simple vs. Exanguinotransfusión / Eritrocitaféresis automatizada",
+      "bullets": [
+        "Transfusión simple: añade glóbulos rojos sanos (útil cuando la hemoglobina está muy baja).",
+        "Eritrocitaféresis automatizada (recambio de glóbulos rojos): extrae glóbulos falciformes al tiempo que infunde glóbulos sanos, reduciendo rápidamente HbS < 30%, evitando que la sangre se espese (hiperviscosidad) y disminuyendo drásticamente la sobrecarga de hierro a largo plazo."
+      ],
+      "source": "ASH (Guías de Soporte Transfusional, 2020)"
+    }
+  ],
+  "regulatoryAgenciesLatAm": [
+    {
+      "country": "México",
+      "agency": "COFEPRIS (Comisión Federal para la Protección contra Riesgos Sanitarios)",
+      "website": "gob.mx/cofepris"
+    },
+    {
+      "country": "Colombia",
+      "agency": "INVIMA (Instituto Nacional de Vigilancia de Medicamentos y Alimentos)",
+      "website": "invima.gov.co"
+    },
+    {
+      "country": "Brasil",
+      "agency": "ANVISA (Agência Nacional de Vigilância Sanitária)",
+      "website": "gov.br/anvisa"
+    },
+    {
+      "country": "Chile",
+      "agency": "ISP (Instituto de Salud Pública de Chile)",
+      "website": "ispch.cl"
+    },
+    {
+      "country": "Argentina",
+      "agency": "ANMAT (Administración Nacional de Medicamentos, Alimentos y Tecnología Médica)",
+      "website": "argentina.gob.ar/anmat"
+    }
+  ]
+}

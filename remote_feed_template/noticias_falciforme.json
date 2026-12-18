@@ -1,0 +1,125 @@
+{
+  "feedVersion": 1,
+  "updatedAtIso": "2026-12-17",
+  "antiFraudBanner": "Escudo Anti-Fraude: NINGUNA terapia natural, agua milagrosa, imán o suplemento sin receta cura la anemia de células falciformes. Nunca suspendas penicilina, hidroxiurea ni citas con tu hematólogo.",
+  "articles": [
+    {
+      "id": "news_casgevy_pediatric_2026",
+      "publishedDate": "2026-07-15",
+      "categoryCode": "TERAPIA_CURATIVA",
+      "categoryLabel": "Terapia Génica",
+      "title": "Casgevy (exagamglogene autotemcel): ampliación pediátrica y seguimiento real",
+      "summary": "La terapia genética basada en edición CRISPR/Cas9 reactiva la producción de Hemoglobina Fetal (HbF) en células madre del propio paciente, con expansión regulatoria pediátrica en 2026 para pacientes desde 2 años con crisis vaso-oclusivas recurrentes.",
+      "clinicalBullets": [
+        "No requiere donador compatible de médula ósea al usar células del propio paciente.",
+        "Exige centros altamente especializados con acondicionamiento mieloablativo (busulfán) y seguimiento prolongado.",
+        "Consulta con tu hematólogo sobre centros acreditados de referencia y criterios clínicos reales antes de considerar viajes o trámites."
+      ],
+      "source": "FDA / Vertex / ASH Clinical Updates (Julio 2026)",
+      "isVerifiedOfficial": true
+    },
+    {
+      "id": "news_who_pregnancy_2025",
+      "publishedDate": "2025-06-20",
+      "categoryCode": "GUIAS_Y_VACUNAS",
+      "categoryLabel": "Guía Oficial OMS",
+      "title": "OMS publica su primera guía mundial para embarazo, parto y posparto en drepanocitosis",
+      "summary": "En junio de 2025 la Organización Mundial de la Salud emitió recomendaciones específicas para proteger a mujeres con anemia falciforme durante el embarazo y las 6 semanas posteriores al parto.",
+      "clinicalBullets": [
+        "Seguimiento conjunto obligatorio entre hematología y obstetricia de alto riesgo desde la preconcepción o primer trimestre.",
+        "Evaluar aspirina en dosis bajas indicada por el médico desde las 12 semanas para prevención de preeclampsia y vigilar trombosis venosa en parto/posparto.",
+        "Revisar con antelación qué medicamentos están contraindicados en embarazo (por ejemplo, suspender hidroxiurea o quelantes según protocolo médico)."
+      ],
+      "source": "Organización Mundial de la Salud (OMS), Junio 2025",
+      "isVerifiedOfficial": true
+    },
+    {
+      "id": "news_oxbryta_withdrawal_2024",
+      "publishedDate": "2024-09-25",
+      "categoryCode": "ALERTA_SEGURIDAD",
+      "categoryLabel": "Alerta de Seguridad",
+      "title": "Retiro mundial de Voxelotor (Oxbryta): por qué ya no debe buscarse ni comprarse",
+      "summary": "Pfizer retiró voluntariamente Voxelotor (Oxbryta) de todos los mercados globales en septiembre de 2024 debido a un desbalance desfavorable entre crisis vaso-oclusivas/mortalidad y beneficio clínico en estudios posteriores.",
+      "clinicalBullets": [
+        "Si encuentras folletos o publicaciones antiguas recomendando Oxbryta, verifica la fecha: está descontinuado a nivel mundial.",
+        "Si alguien aún tuviera frascos antiguos en casa, NO suspender de golpe ni comprar en mercados informales; consultar de inmediato con hematología."
+      ],
+      "source": "FDA / EMA / Pfizer Retiro Global (Septiembre 2024)",
+      "isVerifiedOfficial": true
+    },
+    {
+      "id": "news_beyfortus_rsv_protection",
+      "publishedDate": "2025-11-10",
+      "categoryCode": "GUIAS_Y_VACUNAS",
+      "categoryLabel": "Inmunización VSR",
+      "title": "Beyfortus (nirsevimab): escudo poco conocido contra bronquiolitis por VSR en bebés",
+      "summary": "El Virus Sincitial Respiratorio (VSR) puede desencadenar neumonía y Síndrome Torácico Agudo grave en lactantes con células falciformes. Beyfortus es un anticuerpo monoclonal de una sola dosis por temporada invernal.",
+      "clinicalBullets": [
+        "Protege directamente sin esperar a que el sistema inmune del bebé fabrique defensas por semanas.",
+        "Preguntar al pediatra y hematólogo si aplica para tu bebé (< 8 meses en su primera temporada o hasta 19–24 meses en alto riesgo) antes del otoño-invierno."
+      ],
+      "source": "CDC / AAP / CDPH-UCSF 2024",
+      "isVerifiedOfficial": true
+    },
+    {
+      "id": "news_pk_activators_mitapivat_etavopivat",
+      "publishedDate": "2026-04-08",
+      "categoryCode": "NUEVOS_FARMACOS",
+      "categoryLabel": "Fármacos Orales",
+      "title": "Activadores orales de piruvato quinasa: Mitapivat (RISE UP) y Etavopivat (HIBISCUS)",
+      "summary": "Nueva generación de pastillas en evaluación avanzada diseñadas para aumentar la energía celular (ATP) del glóbulo rojo y disminuir el 2,3-DPG, reduciendo la falciformación desde el interior.",
+      "clinicalBullets": [
+        "Mitapivat (Aqvesme / ensayo Fase 3 RISE UP) busca mejorar tanto la hemoglobina basal como reducir crisis dolorosas.",
+        "Etavopivat (ensayo HIBISCUS) se investiga también para disminuir hemólisis crónica y carga transfusional.",
+        "Vigilar únicamente aprobaciones oficiales de FDA/COFEPRIS antes de esperar disponibilidad comercial en México y Latinoamérica."
+      ],
+      "source": "ASH Annual Meeting & Ensayos Clínicos Fase 3 (2025–2026)",
+      "isVerifiedOfficial": true
+    },
+    {
+      "id": "news_emerging_molecules_2026",
+      "publishedDate": "2026-05-18",
+      "categoryCode": "NUEVOS_FARMACOS",
+      "categoryLabel": "Terapias Emergentes",
+      "title": "Inductores orales de HbF, anti-P-selectina y edición de bases (Pociredir, Inclacumab, BEAM-101)",
+      "summary": "Avanzan alternativas sin quimioterapia intensa: inductores orales de Hemoglobina Fetal (Pociredir), anticuerpos trimestrales contra adherencia vascular (Inclacumab) y edición genética de precisión sin cortes dobles de ADN (BEAM-101).",
+      "clinicalBullets": [
+        "Pociredir busca imitar el efecto protector de la HbF con una toma oral sin mielosupresión severa.",
+        "Lyfgenia (lovo-cel) se mantiene aprobada en >= 12 años mediante terapia génica con vector lentiviral.",
+        "Estos tratamientos mantienen la esperanza viva sin sustituir el cuidado diario con hidroxiurea, hidratación y vacunas actuales."
+      ],
+      "source": "ASH / ClinicalTrials.gov / NIH NHLBI (2025–2026)",
+      "isVerifiedOfficial": true
+    },
+    {
+      "id": "news_start_larginine_er_2026",
+      "publishedDate": "2026-02-12",
+      "categoryCode": "GUIAS_Y_VACUNAS",
+      "categoryLabel": "Protocolos Urgencias",
+      "title": "Analgesia rápida en Urgencias (< 30 min) y resultado del ensayo de L-arginina (STArT)",
+      "summary": "Las guías internacionales refuerzan que el dolor vaso-oclusivo en sala de emergencias debe recibir analgésico en menos de 30 minutos del triaje (incluso fentanilo intranasal en espera de vía IV). En cambio, el gran ensayo pediátrico STArT con L-arginina intravenosa se detuvo por futilidad: no acortó la crisis ni redujo el uso de opioides frente a placebo, por lo que la L-arginina NO es un tratamiento estándar para detener crisis.",
+      "clinicalBullets": [
+        "Exige de manera respetuosa la evaluación prioritaria usando la Pantalla para el Médico incluida en esta app.",
+        "STArT (NIH/PECARN, 274 niños y jóvenes): resolución de la crisis en 60.8 vs. 65.8 horas, sin diferencia relevante frente a placebo.",
+        "No comprar ni automedicar suplementos de L-arginina u otros aminoácidos en casa esperando detener una crisis; seguir el plan de dolor indicado por el hematólogo."
+      ],
+      "source": "ASH Pain Guidelines / Ensayo STArT (NIH/PECARN, Blood 2025)",
+      "isVerifiedOfficial": true
+    },
+    {
+      "id": "news_antifraud_miracle_cures",
+      "publishedDate": "2026-01-10",
+      "categoryCode": "ANTI_FRAUDE",
+      "categoryLabel": "Protección Familiar",
+      "title": "Cómo detectar engaños y 'curas milagro' para la anemia falciforme en redes sociales",
+      "summary": "Las familias en Latinoamérica suelen recibir ofertas costosas de gotas alcalinas, suplementos con hierro, quelaciones sin análisis o infusiones secretas que prometen 'curar el gen'. Ninguna tiene respaldo y pueden provocar daños mortales.",
+      "clinicalBullets": [
+        "Desconfía de cualquier producto que pida abandonar la hidroxiurea, la penicilina preventiva o los controles médicos.",
+        "Evita suplementos con hierro sin receta (pueden agravar la sobrecarga férrica en hígado y corazón) y remedios diuréticos concentrados como exceso de agua de jamaica.",
+        "Consulta siempre la sección 'Semáforo de 30 Remedios' dentro de esta app y verifica registros oficiales en COFEPRIS, INVIMA, ANVISA, ISP o ANMAT."
+      ],
+      "source": "Comité Educativo Alerta y Cuidado Falciforme · CDPH / ASH",
+      "isVerifiedOfficial": true
+    }
+  ]
+}

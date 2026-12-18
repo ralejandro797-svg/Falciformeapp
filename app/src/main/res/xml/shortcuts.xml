@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_sos"
+        android:shortcutId="sos_alerta"
+        android:shortcutLongLabel="@string/shortcut_sos_long"
+        android:shortcutShortLabel="@string/shortcut_sos_short">
+        <intent
+            android:action="org.alertaycuidado.falciforme.ACTION_SOS"
+            android:targetClass="org.alertaycuidado.falciforme.MainActivity"
+            android:targetPackage="org.alertaycuidado.falciforme" />
+    </shortcut>
+</shortcuts>

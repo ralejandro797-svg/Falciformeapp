@@ -1,0 +1,687 @@
+{
+  "disclaimer": "Esta guía clínica tiene un propósito estrictamente educativo, informativo y de orientación rápida para pacientes, padres, cuidadores, familiares y personal escolar. 1. No diagnostica ni prescribe: La aplicación Alerta y Cuidado Falciforme no realiza diagnósticos médicos, no sustituye la valoración presencial en Urgencias ni receta dosis individualizadas de medicamentos. 2. Validación obligatoria con el equipo de salud: Cada persona con Enfermedad de Células Falciformes (Drepanocitosis) tiene características únicas según su genotipo (HbSS, HbSC, HbSβ⁰, HbSβ⁺), su hemoglobina basal sana y sus órganos comprometidos. Todo plan de manejo, umbral de temperatura especial en lactantes pequeños y ajuste de medicamentos debe validarse siempre con el hematólogo tratante o equipo médico. 3. Prioridad vital: Ante cualquier signo de alerta roja descrito en este documento, no espere a que pase solo ni intente resolverlo únicamente con remedios caseros; acuda de inmediato al servicio de Urgencias más cercano o llame al número de emergencias local (911 en México y gran parte de América Latina; ver directorio regional). 4. Unidades métricas estándar: Toda la información clínica de esta guía utiliza grados Celsius (°C), kilogramos (kg) y metros sobre el nivel del mar (m).",
+  "sosConfig": {
+    "voiceScriptTemplate": "Emergencia médica. Tengo anemia de células falciformes. No es una enfermedad contagiosa. Estoy sufriendo una crisis grave y necesito ayuda urgente. Por favor, lea la tarjeta en mi pantalla, abrígueme y llame a mi contacto de emergencia o al {SPOKEN_NUMBER}. Nunca me ponga hielo ni agua fría.",
+    "doList": [
+      "Abrigarme con chamarra o manta (el frío empeora la crisis).",
+      "Darme agua natural a sorbos SOLO si estoy completamente despierto, consciente y puedo tragar.",
+      "Ayudarme a sentar o recostar cómodo, sin apretar la zona que duele.",
+      "Llamar a mi familiar o al número de emergencias, o trasladarme de inmediato a Urgencias.",
+      "Mostrar la \"Pantalla para el Médico\" al llegar al hospital."
+    ],
+    "dontList": [
+      "NUNCA aplicar hielo, compresas frías ni agua fría en la zona de dolor (el frío contrae los vasos sanguíneos y agrava gravemente el taponamiento).",
+      "NO dar bebidas con cafeína o alcohol, ni líquidos por la boca si estoy somnoliento, confundido o vomitando.",
+      "NO ignorar mi dolor aunque no vea sangre ni heridas externas.",
+      "NO dar aspirina a niños o adolescentes."
+    ],
+    "lockScreenTip": "Registre también su diagnóstico, genotipo, hemoglobina basal y contacto de emergencia en la Ficha Médica / Datos de Emergencia del sistema operativo (iOS Health Medical ID / Android Información de emergencia), para que los paramédicos puedan leerlos incluso si el teléfono permanece bloqueado. Activación anti-accidentes: mantener presionado 2 segundos el botón \"SOS — EMERGENCIA\" (o deslizar de izquierda a derecha en modo accesible). Al activarse, la pantalla sube al 100% de brillo y dispone del botón \"Ya me están ayudando (Silenciar sonido)\" para reducir el estrés auditivo que libera adrenalina y empeora el dolor."
+  },
+  "countries": [
+    {
+      "code": "MX",
+      "name": "México",
+      "flag": "🇲🇽",
+      "primaryNumber": "911",
+      "spokenNumber": "nueve uno uno",
+      "alternateInfo": "Cruz Roja: 065 / 911"
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "flag": "🇨🇴",
+      "primaryNumber": "123",
+      "spokenNumber": "uno dos tres",
+      "alternateInfo": "Línea Única de Emergencias · Cruz Roja: 132"
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "flag": "🇨🇱",
+      "primaryNumber": "131",
+      "spokenNumber": "uno tres uno",
+      "alternateInfo": "SAMU (Ambulancias) · Bomberos: 132 · Carabineros: 133"
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "flag": "🇦🇷",
+      "primaryNumber": "107",
+      "spokenNumber": "uno cero siete",
+      "alternateInfo": "SAME (Emergencias Médicas) · Emergencias generales: 911"
+    },
+    {
+      "code": "PE",
+      "name": "Perú",
+      "flag": "🇵🇪",
+      "primaryNumber": "106",
+      "spokenNumber": "uno cero seis",
+      "alternateInfo": "SAMU (Atención Médica Móvil) · Bomberos / Ambulancia: 116"
+    },
+    {
+      "code": "BR",
+      "name": "Brasil",
+      "flag": "🇧🇷",
+      "primaryNumber": "192",
+      "spokenNumber": "uno nueve dos",
+      "alternateInfo": "SAMU (Urgencias Médicas) · Bomberos: 193"
+    },
+    {
+      "code": "LATAM_911",
+      "name": "Costa Rica, Ecuador, El Salvador, Honduras, Panamá, Rep. Dominicana, Uruguay, Paraguay",
+      "flag": "🌎",
+      "primaryNumber": "911",
+      "spokenNumber": "nueve uno uno",
+      "alternateInfo": "Verificar servicio local de ambulancia en zonas rurales"
+    },
+    {
+      "code": "GT",
+      "name": "Guatemala",
+      "flag": "🇬🇹",
+      "primaryNumber": "122",
+      "spokenNumber": "uno dos dos",
+      "alternateInfo": "Bomberos Voluntarios: 122 · Bomberos Municipales: 123 · Cruz Roja: 125"
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
+      "flag": "🇧🇴",
+      "primaryNumber": "165",
+      "spokenNumber": "uno seis cinco",
+      "alternateInfo": "Ambulancias / Emergencias médicas: 165 · Policía / Emergencias: 110 / 911"
+    }
+  ],
+  "redAlerts": [
+    {
+      "id": "red_fever",
+      "number": 1,
+      "title": "Fiebre ≥ 38.3 °C (Emergencia Infecciosa Fulminante)",
+      "summary": "Un solo registro de temperatura de 38.3 °C o más (o ≥ 38.0 °C si el hematólogo fijó un umbral más estricto para bebés muy pequeños) es urgencia inmediata.",
+      "whyDangerous": "En la mayoría de los bebés y niños con drepanocitosis (especialmente genotipos HbSS y HbSβ⁰), los glóbulos en hoz dañan y cicatrizan el bazo desde los primeros meses de vida (asplenia funcional). El bazo es el filtro principal contra bacterias peligrosas encapsuladas como el neumococo (Streptococcus pneumoniae), Haemophilus influenzae y meningococo. Sin un bazo que funcione bien, una infección que para otro niño sería leve puede avanzar en pocas horas hacia sepsis fulminante o meningitis.",
+      "warningSigns": [
+        "Temperatura medida con termómetro confiable en axila, frente u oído de 38.3 °C o más.",
+        "Temperatura ≥ 38.0 °C si el hematólogo estableció un umbral más estricto para lactantes muy pequeños.",
+        "Escalofríos, decaimiento súbito, irritabilidad marcada o rechazo al alimento junto con elevación térmica."
+      ],
+      "immediateActions": [
+        "Medir la temperatura con termómetro confiable en axila, frente u oído según la edad.",
+        "Acudir de inmediato al servicio de Urgencias o llamar al número de emergencias local.",
+        "Avisar en triaje al llegar: tiene anemia de células falciformes y fiebre ≥ 38.3 °C (requiere hemocultivo y antibiótico IV de amplio espectro urgente)."
+      ],
+      "criticalDonts": [
+        "Nunca dar paracetamol o ibuprofeno para \"ver si se le baja en casa\" antes de llevarlo a Urgencias: bajar la fiebre no elimina la bacteria de la sangre.",
+        "Nunca confiarse porque el paciente toma penicilina diaria o tiene sus vacunas al día: la profilaxis reduce el riesgo, pero no lo elimina por completo.",
+        "Evitar termómetro rectal salvo indicación médica expresa."
+      ],
+      "source": "CDPH / UCSF Benioff Children's Hospital Oakland (2024), ASH, OMS"
+    },
+    {
+      "id": "red_acute_chest_syndrome",
+      "number": 2,
+      "title": "Gripe, tos o infección respiratoria con dificultad para respirar o dolor en el pecho — Síndrome Torácico Agudo (STA)",
+      "summary": "Principal causa de muerte y hospitalización en terapia intensiva en personas con drepanocitosis; puede iniciar como una gripe común o durante una crisis de dolor.",
+      "whyDangerous": "Una gripe común de invierno, bronquiolitis por VSR, influenza o neumonía hace que los glóbulos rojos se deformen en los vasos de los pulmones, bloqueando la entrada de oxígeno en un círculo vicioso rápido. Puede iniciar como una gripe normal o aparecer durante una crisis de dolor en casa o en el hospital.",
+      "warningSigns": [
+        "Dolor en el pecho, costillas o espalda alta (en niños pequeños: queja continua, irritabilidad al cargarlos o dolor abdominal alto).",
+        "Respiración rápida, agitada o superficial.",
+        "Hundimiento de piel entre o debajo de las costillas, o aleteo de las fosas nasales al respirar.",
+        "Tos persistente, silbidos en el pecho o fiebre acompañada de decaimiento respiratorio.",
+        "Labios, lengua, uñas o piel alrededor de la boca de color morado, azulado o grisáceo.",
+        "En quienes tienen oxímetro en casa: lectura < 95% o caída de 3 puntos porcentuales o más respecto a su valor habitual sano."
+      ],
+      "immediateActions": [
+        "Acudir de inmediato a Urgencias o llamar al número de emergencias.",
+        "Mantener al paciente sentado o semisentado para facilitar la respiración, bien abrigado sin oprimir el tórax.",
+        "Mostrar la Pantalla para el Médico al llegar para agilizar oximetría de pulso (SpO₂) y radiografía de tórax."
+      ],
+      "criticalDonts": [
+        "No esperar a ver si la falta de aire o el dolor torácico ceden con té, remedios caseros o analgésicos solos.",
+        "No aplicar compresas frías ni hielo en el pecho o espalda."
+      ],
+      "source": "ASH Cardiopulmonary & Acute Pain Guidelines, CDPH / UCSF (2024)"
+    },
+    {
+      "id": "red_dactylitis",
+      "number": 3,
+      "title": "Dactilitis (\"Dedito, mano o pie hinchado y doloroso\" en bebés y niños pequeños)",
+      "summary": "También llamado síndrome mano-pie; suele ser la primera crisis dolorosa visible entre los 6 meses y los 2–3 años cuando baja la Hemoglobina Fetal protectora.",
+      "whyDangerous": "Ocurre cuando glóbulos en hoz taponan los diminutos vasos de los huesos pequeños de los dedos, el dorso de la mano o del pie. Puede acompañarse de fiebre y requiere evaluación médica pronta para hidratación cuidada, control del dolor seguro para su edad y descartar infección ósea grave (osteomielitis) o una crisis mayor en curso.",
+      "warningSigns": [
+        "Hinchazón repentina, enrojecimiento, calor local o sensibilidad intensa en uno o varios dedos, una mano o un pie.",
+        "El bebé llora al mover la extremidad, no quiere gatear ni caminar.",
+        "Rechaza que le pongan el zapato o el calcetín."
+      ],
+      "immediateActions": [
+        "Acudir a Urgencias para valoración médica pronta, hidratación cuidada y control seguro del dolor acorde con su edad y peso.",
+        "Medir la temperatura para descartar fiebre concomitante.",
+        "Mantener la extremidad abrigada y en posición cómoda sin presionar."
+      ],
+      "criticalDonts": [
+        "Nunca aplicar hielo ni agua fría para desinflamarlo.",
+        "No forzar al bebé a apoyar el pie ni colocar calzado apretado."
+      ],
+      "source": "CDPH / UCSF (2024), NHLBI, OMS"
+    },
+    {
+      "id": "red_splenic_sequestration",
+      "number": 4,
+      "title": "Secuestro Esplénico (Atrapamiento súbito de sangre en el bazo)",
+      "summary": "Emergencia de altísima gravedad en la que grandes cantidades de sangre quedan atrapadas de golpe en el bazo, causando choque hipovolémico en cuestión de horas.",
+      "whyDangerous": "Es más común en bebés y niños pequeños (< 5 años), aunque puede ocurrir en pacientes mayores con HbSC o HbSβ⁺ que aún conservan bazo. Grandes cantidades de sangre quedan atrapadas de golpe dentro del bazo, haciéndolo crecer rápidamente mientras el resto del cuerpo se queda sin glóbulos rojos ni presión arterial (choque hipovolémico), poniendo en riesgo la vida en cuestión de horas.",
+      "warningSigns": [
+        "Palidez extrema y súbita (revisar labios, lengua, encías, palmas de manos, plantas de pies y parte interna del párpado inferior: se ven pálidos, blancos o grisáceos).",
+        "Debilidad extrema, flacidez, sueño inusual o dificultad para despertar, o irritabilidad inconsolable.",
+        "Abdomen súbitamente abultado, duro o doloroso, especialmente en la parte superior izquierda (debajo de las costillas izquierdas).",
+        "Corazón muy acelerado (taquicardia) y respiración rápida incluso en reposo."
+      ],
+      "immediateActions": [
+        "Ir de inmediato a Urgencias o llamar al número de emergencias avisando: \"Tiene anemia falciforme y sospecha de secuestro esplénico\".",
+        "Si nota palidez, bazo agrandado o dolor al palpar suavemente, detener de inmediato la palpación y trasladar sin demora."
+      ],
+      "criticalDonts": [
+        "Nunca presionar con fuerza ni \"escarbar\" el abdomen al palpar: un bazo agrandado e hinchado es frágil y apretarlo con fuerza puede lastimarlo o romperlo.",
+        "No esperar a que el niño \"duerma para reponerse\" ante palidez extrema o flacidez."
+      ],
+      "source": "CDPH / UCSF (2024), ASH Transfusion Support Guidelines (2020)"
+    },
+    {
+      "id": "red_aplastic_crisis",
+      "number": 5,
+      "title": "Crisis Aplásica (Infección por Parvovirus B19)",
+      "summary": "Apagón temporal de la fábrica de glóbulos rojos en la médula ósea durante 7 a 10 días con caída rápida y severa de la hemoglobina.",
+      "whyDangerous": "Infección causada con frecuencia por el virus Parvovirus B19 (el mismo que en otros niños causa el \"eritema infeccioso\", mejillas rojas o quinta enfermedad, a veces con fiebre leve o sin sarpullido visible en piel oscura). Este virus apaga temporalmente la fábrica de glóbulos rojos en la médula ósea durante unos 7 a 10 días. Como los glóbulos falciformes viven muy pocos días (10–20 días frente a 120 de un glóbulos normal), la hemoglobina cae en picada sin que el cuerpo pueda reponerlos. Puede requerir transfusión sanguínea controlada y aislamiento hospitalario temporal.",
+      "warningSigns": [
+        "Palidez extrema progresiva.",
+        "Cansancio aplastante (el niño no quiere levantarse, jugar ni comer).",
+        "Latidos muy rápidos, mareo o falta de aire al mínimo esfuerzo.",
+        "Antecedente de fiebre leve o contacto con niños con \"mejillas rojas\" (quinta enfermedad), aunque puede cursar sin sarpullido visible."
+      ],
+      "immediateActions": [
+        "Acudir de inmediato a Urgencias para biometría hemática con recuento absoluto de reticulocitos y posible transfusión sanguínea controlada.",
+        "Informar en Urgencias la sospecha para medidas de aislamiento hospitalario temporal (es contagiosa para otros pacientes falciformes o mujeres embarazadas que no hayan tenido el virus)."
+      ],
+      "criticalDonts": [
+        "No esperar en casa pensando que el agotamiento extremo es solo cansancio o gripe común.",
+        "No exponer al paciente ni a su entorno con otros pacientes con drepanocitosis o mujeres embarazadas sin avisar al equipo médico."
+      ],
+      "source": "CDPH / UCSF (2024), CDC, ASH"
+    },
+    {
+      "id": "red_stroke",
+      "number": 6,
+      "title": "Derrame Cerebral (ACV) e Infartos Cerebrales Silenciosos",
+      "summary": "Código ACV / Código Cerebro: actuar en minutos ante signos neurológicos súbitos; además, vigilar infartos silenciosos con Doppler Transcraneal anual.",
+      "whyDangerous": "El Derrame Cerebral Agudo (ACV) ocurre cuando glóbulos en hoz o el estrechamiento progresivo de las arterias cerebrales bloquean el flujo de sangre al cerebro; puede presentarse en niños (pico clásico entre los 2 y 16 años) y en adultos. Por su parte, los Infartos Cerebrales Silenciosos son pequeñas áreas de lesión isquémica visibles en resonancia magnética que ocurren sin parálisis repentina evidente, afectan hasta a un 30–40% de niños y adultos con drepanocitosis si no se vigilan, provocan deterioro gradual en atención, memoria, velocidad de procesamiento y rendimiento escolar, y multiplican el riesgo de sufrir un ACV mayor.",
+      "warningSigns": [
+        "Cara caída o asimétrica de un solo lado al intentar sonreír.",
+        "Debilidad, pesadez o adormecimiento súbito en un brazo, una pierna o un lado completo del cuerpo (deja caer objetos, cojea de golpe o no puede levantar un brazo).",
+        "Dificultad súbita para hablar, arrastrar palabras, decir cosas sin sentido o no entender lo que le dicen.",
+        "Pérdida repentina de visión en uno o ambos ojos, o visión doble.",
+        "Pérdida brusca de equilibrio, tropiezos repentinos o mareo intenso.",
+        "Dolor de cabeza súbito, explosivo y diferente al habitual.",
+        "Convulsiones (sacudidas, mirada fija con desconexión, pérdida del conocimiento)."
+      ],
+      "immediateActions": [
+        "Llamar de inmediato a Emergencias o trasladar en minutos activando Código ACV / Código Cerebro.",
+        "Anotar la hora exacta en que comenzaron los síntomas o la última vez que se vio al paciente sin alteraciones.",
+        "En seguimiento preventivo: cumplir con Doppler Transcraneal (DTC) anual de los 2 a los 16 años (en HbSS y HbSβ⁰) y solicitar evaluación neuropsicológica/escolar si hay dificultades de aprendizaje (guías ASH y CDPH/UCSF)."
+      ],
+      "criticalDonts": [
+        "No esperar a ver si la debilidad, la dificultad para hablar o el dolor de cabeza explosivo mejoran descansando.",
+        "No dar alimentos ni líquidos por boca si hay alteración del habla, somnolencia o debilidad facial por riesgo de asfixia."
+      ],
+      "source": "ASH Cerebrovascular Disease Guidelines (2020), CDPH / UCSF (2024)"
+    },
+    {
+      "id": "red_priapism",
+      "number": 7,
+      "title": "Priapismo (> 2 horas y diferencia con episodios breves / \"tartamudos\")",
+      "summary": "Erección involuntaria, dolorosa y persistente del pene; si supera las 2 horas continuas es urgencia urológica y hematológica inmediata.",
+      "whyDangerous": "Es una erección involuntaria, dolorosa y persistente causada por atrapamiento de glóbulos en hoz que impide la salida de sangre venosa de los cuerpos cavernosos. No tiene relación con deseo sexual y puede ocurrir desde niños pequeños hasta adultos, muchas veces de madrugada o tras deshidratación. Si supera las 2 horas y se retrasa el manejo más allá de 4 horas, la falta de oxígeno causa cicatrización irreversible y disfunción eréctil permanente.",
+      "warningSigns": [
+        "URGENCIA ROJA: Erección dolorosa e involuntaria que dura más de 2 horas continuas (acudir de inmediato sin esperar a cumplir 4 horas).",
+        "Episodios breves o \"tartamudos\" (stuttering priapism): episodios repetitivos de minutos hasta menos de 2 horas que ceden solos pero avisan riesgo de un episodio mayor."
+      ],
+      "immediateActions": [
+        "Si dura > 2 horas continuas: acudir DE INMEDIATO a Urgencias para intervención temprana de Urgencias y Urología/Hematología.",
+        "En episodios breves (< 2 horas) mientras se contacta al hematólogo: orinar (vaciar la vejiga), tomar agua abundante, caminar suavemente y tomar una ducha o aplicar compresa tibia.",
+        "Reportar siempre al hematólogo incluso los episodios breves que cedieron solos, pues existen tratamientos preventivos."
+      ],
+      "criticalDonts": [
+        "NUNCA aplicar hielo ni agua fría (la vasoconstricción atrapa aún más la sangre).",
+        "No esperar a cumplir 4 horas para ir a Urgencias.",
+        "No sentir vergüenza ni ocultar el síntoma: es una emergencia vascular médica sin relación con deseo sexual."
+      ],
+      "source": "CDPH / UCSF (2024), ASH, NHS"
+    },
+    {
+      "id": "red_hematuria_jaundice",
+      "number": 8,
+      "title": "Hematuria (Sangre en Orina) e Ictericia Aguda Intensa (Secuestro Hepático / SCIC / Colecistitis)",
+      "summary": "Orina roja, rosada o color té/cola, o amarillo súbito e intenso en ojos y piel con orina muy oscura, heces pálidas o dolor en hipocondrio derecho.",
+      "whyDangerous": "La médula renal tiene poco oxígeno y mucha concentración de sales, por lo que los glóbulos falciformes se deforman allí; la hematuria visible puede indicar necrosis papilar renal, infección urinaria, cálculos o hemólisis masiva. A su vez, aunque una ictericia leve estable es común por la bilirrubina crónica, un amarillo intenso y súbito con dolor superior derecho abdominal o deterioro clínico alerta sobre secuestro hepático agudo (atrapamiento de sangre en el hígado con caída súbita de hemoglobina), Colestasis Intrahepática Falciforme (SCIC: complicación rara y grave con bilirrubina directa muy elevada, alteración de coagulación y falla hepática aguda que requiere manejo intensivo y frecuentemente exanguinotransfusión urgente) o colecistitis aguda / obstrucción por cálculos biliares pigmentarios.",
+      "warningSigns": [
+        "Orina roja, rosada o color té / refresco de cola (hematuria o hemoglobinuria).",
+        "Color amarillo intenso y súbito en ojos o piel muy por encima de su basal habitual.",
+        "Orina muy oscura acompañada de heces pálidas.",
+        "Dolor agudo en la parte superior derecha del abdomen, fiebre o vómito."
+      ],
+      "immediateActions": [
+        "Acudir a valoración médica urgente en Urgencias (y seguimiento urológico/renal o hepatobiliar según hallazgos).",
+        "Informar si existe antecedente de cálculos biliares o transfusiones recientes."
+      ],
+      "criticalDonts": [
+        "No asumir que la orina roja o el amarillo intenso con dolor abdominal o vómito son \"normales\" de la enfermedad.",
+        "No automedicar AINEs ante hematuria o sospecha de daño renal."
+      ],
+      "source": "ASH Cardiopulmonary & Renal Guidelines, NHS, CDPH / UCSF (2024)"
+    },
+    {
+      "id": "red_thrombosis_pe",
+      "number": 9,
+      "title": "Sospecha de Coágulo Venoso (TVP) o Embolia Pulmonar (EP)",
+      "summary": "Hinchazón, dolor o calor en una sola pierna o brazo, o falta de aire súbita, dolor punzante al respirar profundo o desmayo.",
+      "whyDangerous": "La drepanocitosis mantiene un estado crónico de hipercoagulabilidad (hemólisis que consume óxido nítrico y activa plaquetas, endotelio inflamado con P-selectina, aumento de Factor VIII/vWF y baja de proteínas C y S), generando un riesgo significativamente mayor de Trombosis Venosa Profunda (TVP) y Embolia Pulmonar (EP). Tomar agua o analgésicos NO disuelve un coágulo real y retrasar el estudio puede ser fatal.",
+      "warningSigns": [
+        "TVP: hinchazón, dolor, pesadez, calor o cambio de color/enrojecimiento en UNA SOLA pierna (pantorrilla/muslo) o un solo brazo (asimetría marcada).",
+        "EP: falta de aire súbita o dolor punzante en el pecho al inspirar profundo.",
+        "Pulso muy rápido sin fiebre proporcional, mareo, desmayo o tos con sangre."
+      ],
+      "immediateActions": [
+        "Acudir de inmediato a Urgencias para estudios de imagen urgentes (ultrasonido Doppler venoso o angiotomografía pulmonar) y valoración de anticoagulación por hematología.",
+        "Informar sobre viajes largos recientes, cirugías, hospitalizaciones, catéteres o uso de estrógenos."
+      ],
+      "criticalDonts": [
+        "No masajear ni apretar la pierna o brazo hinchado.",
+        "No intentar resolverlo solo con agua, calor y analgésicos."
+      ],
+      "source": "ASH Venous Thromboembolism Guidelines, CDC"
+    },
+    {
+      "id": "red_dhtr_hyperhemolysis",
+      "number": 10,
+      "title": "Reacción Hemolítica Transfusional Tardía (DHTR) y Síndrome de Hiperhemólisis (4 a 21 días tras una transfusión)",
+      "summary": "Destrucción inmunológica grave tanto de los glóbulos transfundidos como de los propios glóbulos rojos entre 4 y 21 días después de una transfusión.",
+      "whyDangerous": "Complicación inmunológica potencialmente mortal que aparece entre 4 y 21 días después de recibir una transfusión de sangre (más frecuentemente alrededor de los 7 a 10 días). El organismo destruye de golpe los glóbulos transfundidos y los propios, haciendo que la hemoglobina caiga por debajo del nivel que tenía antes de la transfusión. Aplicar otra transfusión sin valoración hematológica ni tratamiento inmunomodulador puede acelerar la destrucción sanguínea y empeorar gravemente al paciente.",
+      "warningSigns": [
+        "Reaparición de dolor intenso en huesos, espalda o piernas (que imita una crisis normal) entre 4 y 21 días después de una transfusión.",
+        "Fiebre, palidez y cansancio súbito extremo.",
+        "Orina oscura color té o refresco de cola (hemoglobinuria).",
+        "Caída de hemoglobina por debajo del nivel previo a la transfusión."
+      ],
+      "immediateActions": [
+        "Acudir de inmediato a Urgencias e informar la fecha exacta de la última transfusión sanguínea.",
+        "Pedir valoración inmediata de hematología y banco de sangre antes de transfundir de nuevo (las guías ASH 2020 sugieren inmunoglobulina intravenosa [IVIg], corticosteroides y/o rituximab en casos graves o de alto riesgo)."
+      ],
+      "criticalDonts": [
+        "No omitir ni olvidar mencionar una transfusión ocurrida en las últimas 3 semanas.",
+        "No aceptar o administrar otra transfusión rutinaria sin que hematología y banco de sangre descarten DHTR / hiperhemólisis."
+      ],
+      "source": "ASH Transfusion Support Guidelines (2020)"
+    },
+    {
+      "id": "red_ophthalmic",
+      "number": 11,
+      "title": "Emergencias Oftalmológicas Súbitas: Hifema Post-Traumático y Pérdida Brusca de Visión",
+      "summary": "Todo golpe en el ojo (incluso en portadores sanos HbAS) o pérdida súbita de visión, destellos, moscas volantes o cortina oscura es urgencia oftalmológica.",
+      "whyDangerous": "Un golpe directo en el ojo con una pelota, codo o caída puede causar hifema (sangrado interno en el ojo); los glóbulos en hoz taponan los canales microscópicos de drenaje del ojo, elevando rápidamente la presión intraocular y amenazando el nervio óptico en cuestión de horas, tanto en personas con drepanocitosis (HbSS, HbSC) como en portadores sanos del rasgo falciforme (HbAS). Asimismo, cambios visuales súbitos pueden indicar oclusión de arteria retiniana, hemorragia vítrea o desprendimiento de retina (especialmente frecuente en HbSC y adultos).",
+      "warningSigns": [
+        "Cualquier golpe directo en el ojo, aunque al principio parezca leve o no duela mucho, o sangre visible en la parte frontal del ojo (hifema).",
+        "Pérdida súbita de visión o visión borrosa brusca en uno o ambos ojos.",
+        "Aparición repentina de \"moscas volantes\", destellos luminosos o sombra como cortina."
+      ],
+      "immediateActions": [
+        "Acudir de inmediato a Urgencias oftalmológicas.",
+        "Mantener la cabeza elevada (~30°) y proteger el ojo sin presionar el globo ocular mientras llega al hospital; avisar que el paciente tiene drepanocitosis o rasgo falciforme (HbAS)."
+      ],
+      "criticalDonts": [
+        "No frotar ni presionar el ojo golpeado.",
+        "No aplicar gotas oftálmicas sin indicación ni esperar al día siguiente para revisar un trauma ocular o pérdida visual."
+      ],
+      "source": "CDC, NHS, CDPH / UCSF (2024)"
+    },
+    {
+      "id": "red_fat_embolism",
+      "number": 12,
+      "title": "Síndrome de Embolia Grasa (FES) y Necrosis de Médula Ósea (Alerta incluso en HbSC y HbSβ⁺)",
+      "summary": "Crisis de dolor óseo muy intenso que en 1 a 3 días progresa a dificultad respiratoria aguda, confusión, fiebre, petequias y caída de plaquetas y hemoglobina.",
+      "whyDangerous": "Complicación infrecuente pero de altísima gravedad, paradójicamente reportada con mayor frecuencia en genotipos que suelen tener menos crisis previas (HbSC y HbSβ⁺), a veces detonada por infección por Parvovirus B19. La obstrucción masiva necrosa la médula ósea y libera glóbulos de grasa hacia pulmones y cerebro, requiriendo atención hospitalaria intensiva inmediata.",
+      "warningSigns": [
+        "Crisis de dolor óseo muy intenso que empeora rápidamente en 1 a 3 días.",
+        "Dificultad respiratoria aguda de aparición súbita.",
+        "Confusión, desorientación, alteración neurológica o somnolencia profunda.",
+        "Fiebre y aparición de puntitos rojos o morados nuevos en la piel (petequias).",
+        "Caída brusca simultánea de plaquetas y hemoglobina."
+      ],
+      "immediateActions": [
+        "Traslado inmediato a Urgencias de alta capacidad / terapia intensiva, informando el genotipo (incluso HbSC o HbSβ⁺) y la rápida progresión multisistémica."
+      ],
+      "criticalDonts": [
+        "No asumir que una persona con HbSC o HbSβ⁺ está libre de complicaciones fatales agudas.",
+        "No esperar en casa cuando una crisis ósea se acompaña de confusión, petequias o falta de aire."
+      ],
+      "source": "NHS, literatura clínica de referencia (CDC / ASH)"
+    },
+    {
+      "id": "red_animal_bites",
+      "number": 13,
+      "title": "Mordeduras de Perro, Gato u Otros Animales (y Picaduras de Garrapata)",
+      "summary": "Aunque la mordedura parezca superficial, las personas sin función esplénica tienen alto riesgo de sepsis fulminante por Capnocytophaga canimorsus.",
+      "whyDangerous": "Las personas con asplenia funcional tienen un riesgo muy elevado de infección fulminante en sangre por bacterias presentes en la saliva animal, especialmente Capnocytophaga canimorsus en perros y gatos.",
+      "warningSigns": [
+        "Cualquier mordedura o rasguño profundo de perro, gato u otro animal, aunque parezca superficial.",
+        "Picaduras de garrapata en áreas de riesgo.",
+        "Enrojecimiento, calor, dolor creciente o fiebre tras exposición a saliva animal."
+      ],
+      "immediateActions": [
+        "Lavar la herida de inmediato con abundante agua y jabón.",
+        "Acudir a valoración médica de urgencia el mismo día para iniciar antibiótico preventivo y verificar vacuna antitetánica y antirrábica."
+      ],
+      "criticalDonts": [
+        "No minimizar una mordedura pequeña ni esperar a que aparezca fiebre o pus para consultar."
+      ],
+      "source": "NHS, CDC"
+    },
+    {
+      "id": "red_osteomyelitis",
+      "number": 14,
+      "title": "Sospecha de Infección Ósea (Osteomielitis)",
+      "summary": "Dolor concentrado en un solo hueso o articulación que empeora y se acompaña de fiebre ≥ 38.3 °C, hinchazón progresiva, enrojecimiento o calor intenso.",
+      "whyDangerous": "Las personas con drepanocitosis son especialmente susceptibles a infecciones profundas del hueso causadas por Salmonella spp. y Staphylococcus aureus, las cuales pueden confundirse al inicio con una crisis vaso-oclusiva ósea común pero requieren estudios específicos y antibióticos intravenosos prolongados.",
+      "warningSigns": [
+        "Dolor concentrado en un solo hueso o articulación que empeora en lugar de ceder.",
+        "Fiebre ≥ 38.3 °C.",
+        "Hinchazón localizada progresiva, enrojecimiento o calor intenso sobre el área afectada."
+      ],
+      "immediateActions": [
+        "Acudir a Urgencias para toma de hemocultivos, estudios de laboratorio e imagen y descartar osteomielitis antes de atribuirlo únicamente a una crisis ósea."
+      ],
+      "criticalDonts": [
+        "No asumir que todo dolor óseo focalizado con fiebre o calor local es solo una crisis vaso-oclusiva.",
+        "No iniciar antibióticos sin valoración médica ni enmascarar la fiebre antes de llegar a Urgencias."
+      ],
+      "source": "CDPH / UCSF (2024), ASH, OMS"
+    }
+  ],
+  "yellowAlerts": [
+    {
+      "id": "yellow_low_grade_fever",
+      "number": 1,
+      "title": "Temperatura entre 37.8 °C y 38.2 °C persistente",
+      "summary": "Vigilar de cerca y comunicarse hoy mismo con su hematólogo o equipo médico; si sube a ≥ 38.3 °C pasa de inmediato a Semáforo Rojo.",
+      "whyDangerous": "Puede ser el inicio de una infección bacteriana o viral que evolucione en horas hacia sepsis o Síndrome Torácico Agudo en presencia de asplenia funcional.",
+      "warningSigns": [
+        "Temperatura persistente entre 37.8 °C y 38.2 °C.",
+        "Consultar si el hematólogo fijó 38.0 °C como límite rojo en lactantes pequeños."
+      ],
+      "immediateActions": [
+        "Llamar hoy mismo al hematólogo o equipo médico para valoración y toma de conducta.",
+        "Repetir medición térmica con frecuencia; si alcanza ≥ 38.3 °C (o el límite rojo del lactante), acudir de inmediato a Urgencias."
+      ],
+      "criticalDonts": [
+        "No administrar antitérmicos para \"ocultar\" la curva térmica antes de consultar."
+      ],
+      "source": "CDPH / UCSF (2024)"
+    },
+    {
+      "id": "yellow_jaundice_increase",
+      "number": 2,
+      "title": "Aumento notorio de ictericia sin datos de alarma roja",
+      "summary": "Ojos (escleróticas) o piel visiblemente más amarillos que su nivel basal sano habitual, sin dolor abdominal agudo ni fiebre.",
+      "whyDangerous": "Indica un incremento en la destrucción de glóbulos rojos (hemólisis) o congestión biliar que debe evaluarse el mismo día para prevenir crisis más graves o complicaciones hepáticas.",
+      "warningSigns": [
+        "Escleróticas o piel más amarillas de lo habitual comparadas con su estado basal sano.",
+        "Sin dolor abdominal agudo, vómito ni fiebre (si aparecen estos, pasa a Semáforo Rojo)."
+      ],
+      "immediateActions": [
+        "Contactar hoy mismo al hematólogo para revisión clínica y estudios de control.",
+        "Vigilar color de la orina, palidez y estado general."
+      ],
+      "criticalDonts": [
+        "No ignorar un cambio evidente frente al tono amarillento basal habitual."
+      ],
+      "source": "CDPH / UCSF (2024), ASH"
+    },
+    {
+      "id": "yellow_vomiting_diarrhea",
+      "number": 3,
+      "title": "Vómito o diarrea repetida",
+      "summary": "Riesgo acelerado de deshidratación debido a la incapacidad renal para concentrar la orina (hipostenuria).",
+      "whyDangerous": "En la drepanocitosis los riñones pierden capacidad para concentrar la orina (hipostenuria), por lo que el paciente pierde agua muy rápido y puede deshidratarse en horas, disparando una crisis de dolor vaso-oclusivo.",
+      "warningSigns": [
+        "Vómitos o evacuaciones diarreicas repetidas.",
+        "Boca seca, menos orina o decaimiento."
+      ],
+      "immediateActions": [
+        "Comunicarse hoy mismo con el hematólogo o pediatra para plan de hidratación oral fraccionada o valoración intravenosa temprana si no tolera líquidos."
+      ],
+      "criticalDonts": [
+        "No esperar a que aparezcan signos de deshidratación severa o incapacidad total para beber."
+      ],
+      "source": "CDPH / UCSF (2024), OMS"
+    },
+    {
+      "id": "yellow_fluid_med_refusal",
+      "number": 4,
+      "title": "Rechazo persistente a líquidos o medicamentos diarios",
+      "summary": "El niño o adulto no logra retener agua ni tomar su penicilina, hidroxiurea o quelantes durante el día.",
+      "whyDangerous": "La falta de ingesta hídrica espesa la sangre y precipita crisis vaso-oclusivas, mientras que suspender la profilaxis antibiótica o los modificadores deja desprotegido al paciente.",
+      "warningSigns": [
+        "Rechazo continuo a beber líquidos durante el día.",
+        "Incapacidad para retener o ingerir penicilina, hidroxiurea o quelantes."
+      ],
+      "immediateActions": [
+        "Comunicar hoy mismo al equipo de hematología para recibir indicación oportuna."
+      ],
+      "criticalDonts": [
+        "No dejar pasar el día completo sin hidratación ni ajustar dosis por cuenta propia al día siguiente sin indicación."
+      ],
+      "source": "CDPH / UCSF (2024)"
+    },
+    {
+      "id": "yellow_uncontrolled_mild_pain",
+      "number": 5,
+      "title": "Dolor leve a moderado que no cede en casa",
+      "summary": "Dolor que no mejora tras aplicar medidas seguras indicadas por su médico, o dolor óseo/articular que viene empeorando.",
+      "whyDangerous": "Un dolor vaso-oclusivo que progresa sin control oportuno puede escalar a crisis severa, deshidratación o Síndrome Torácico Agudo.",
+      "warningSigns": [
+        "Dolor leve a moderado persistente tras hidratación oral, calor tibio local y analgésicos prescritos para el hogar.",
+        "Dolor óseo o articular que va en aumento."
+      ],
+      "immediateActions": [
+        "Llamar hoy mismo al hematólogo para ajustar el Plan Individual de Dolor o indicar traslado a valoración presencial."
+      ],
+      "criticalDonts": [
+        "No exceder las dosis máximas diarias de analgésicos ni usar hielo o compresas frías."
+      ],
+      "source": "ASH Acute Pain Guidelines (2020), CDPH / UCSF (2024)"
+    },
+    {
+      "id": "yellow_stuttering_priapism",
+      "number": 6,
+      "title": "Episodios breves repetidos de priapismo (\"tartamudos\") < 2 horas",
+      "summary": "Erecciones dolorosas breves (< 2 horas) que ceden en casa pero se repiten en días recientes.",
+      "whyDangerous": "Aunque ceden solos, los episodios repetitivos avisan alto riesgo de sufrir un episodio prolongado (> 2 horas) con riesgo de daño permanente; requieren ajuste preventivo con hematología.",
+      "warningSigns": [
+        "Erecciones involuntarias dolorosas que duran desde minutos hasta menos de 2 horas y se repiten en días recientes."
+      ],
+      "immediateActions": [
+        "Aplicar medidas tempranas seguras (orinar, hidratarse, caminar suavemente, ducha o compresa tibia) y llamar hoy mismo al hematólogo para valoración preventiva.",
+        "Si algún episodio supera las 2 horas continuas, acudir de inmediato a Urgencias (Semáforo Rojo)."
+      ],
+      "criticalDonts": [
+        "Nunca usar hielo ni agua fría.",
+        "No omitir el reporte al hematólogo solo porque el episodio cedió."
+      ],
+      "source": "CDPH / UCSF (2024), ASH"
+    },
+    {
+      "id": "yellow_leg_ulcer",
+      "number": 7,
+      "title": "Herida nueva o úlcera en tobillo/pierna",
+      "summary": "Lesión cutánea nueva en tobillo o pierna que tarda en cicatrizar o muestra signos iniciales de infección.",
+      "whyDangerous": "La mala microcirculación crónica en tobillos y piernas favorece úlceras dolorosas de difícil cicatrización que pueden infectarse profundamente si no se atienden temprano.",
+      "warningSigns": [
+        "Herida nueva o úlcera en tobillo o pierna que tarda en cicatrizar.",
+        "Signos iniciales de infección: enrojecimiento en expansión, secreción o aumento de dolor."
+      ],
+      "immediateActions": [
+        "Comunicarse hoy mismo con el hematólogo o clínica de heridas para evaluación temprana y curación segura."
+      ],
+      "criticalDonts": [
+        "No aplicar ungüentos tópicos irritantes, remedios caseros no estériles ni parches analgésicos sobre heridas abiertas."
+      ],
+      "source": "CDPH / UCSF (2024), ASH"
+    }
+  ],
+  "spleenIntroRule": "Regla previa indispensable: Antes de hacerlo por su cuenta, pida a su hematólogo o enfermera pediátrica que le muestre físicamente en consulta cómo se siente el abdomen sano de su hijo y cuál es el \"tamaño basal normal\" de su bazo. Practique una vez al día cuando el niño esté sano para entrenar sus manos, y repítalo si nota palidez, cansancio o dolor abdominal.",
+  "spleenPalpationSteps": [
+    {
+      "stepNumber": 1,
+      "title": "Elija un momento de calma y lávese las manos (tibia las manos antes)",
+      "detail": "Si sus manos están heladas, el niño tensará el abdomen y puede desencadenar molestia. Hágalo cuando el niño esté tranquilo, relajado y de preferencia sin acabarse de llenar de comida."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Acueste al niño boca arriba sobre una superficie plana",
+      "detail": "Colóquelo en una cama o tapete cómodo, con la cabeza apoyada en una almohada baja y las rodillas ligeramente flexionadas si eso le ayuda a aflojar la panza (distráigalo con un cuento o juguete si es bebé)."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Ubíquese siempre al lado derecho del niño",
+      "detail": "Párese o siéntese junto al costado derecho del paciente mirando hacia su cara para observar cualquier gesto de dolor."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Identifique los puntos de referencia",
+      "detail": "Ubique el ombligo del niño y siga con la vista hasta el borde inferior de las costillas del lado izquierdo (el bazo se esconde normalmente debajo de las costillas izquierdas)."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Coloque su mano derecha plana y use las yemas suaves de los dedos",
+      "detail": "Nunca clave las puntas de los dedos ni las uñas verticalmente. Apoye toda la palma y las yemas planas de sus dedos apuntando suavemente hacia las costillas izquierdas."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Comience desde abajo (cerca de la parte baja del abdomen/ombligo) y suba poco a poco",
+      "detail": "Empiece por debajo del nivel del ombligo hacia la izquierda y vaya desplazándose hacia arriba rumbo al borde costal izquierdo. Así evitará pasar por alto un bazo tan agrandado que ya llegue muy abajo."
+    },
+    {
+      "stepNumber": 7,
+      "title": "Presione con suma suavidad (\"deje que el bazo toque sus dedos\")",
+      "detail": "Haga una presión ligera, suave y progresiva, sin hundir con fuerza ni \"escarbar\". Un bazo agrandado e hinchado es frágil; apretarlo con fuerza puede lastimarlo o romperlo."
+    },
+    {
+      "stepNumber": 8,
+      "title": "Sincronice con la respiración",
+      "detail": "Si el niño tiene edad suficiente, pídale que tome aire hondo por la nariz/boca y lo suelte despacio. Al inhalar, el diafragma empuja ligeramente hacia abajo el borde del bazo, permitiendo sentir si hay un borde firme o masa que baja contra sus dedos."
+    },
+    {
+      "stepNumber": 9,
+      "title": "Compare contra su basal normal y actúe de inmediato si cambia",
+      "detail": "En muchos niños no se siente nada en absoluto debajo de las costillas, o solo una puntita blanda ya conocida por su médico. Si siente un bulto nuevo, firme o duro, si nota que el bazo creció más abajo de lo habitual, o si el niño muestra dolor, palidez o decaimiento, detenga la palpación y vaya DE INMEDIATO a Urgencias."
+    }
+  ],
+  "thrombosisGuide": {
+    "vasoOcclusionSummary": "El \"taponamiento por forma de hoz\": cuando el cuerpo sufre frío, deshidratación, infección, estrés o falta de oxígeno (por ejemplo en altura > 1,500 m), la hemoglobina S se vuelve rígida y deforma al glóbulo rojo en hoz. Estos glóbulos duros y pegajosos se atascan sobre todo en los vasos muy pequeños (capilares y vénulas) de huesos, pulmones, bazo, cerebro o pene.",
+    "realThrombosisSummary": "Coágulos de fibrina y plaquetas (hipercoagulabilidad): la drepanocitosis mantiene a la sangre en un estado crónico de hipercoagulabilidad (evidenciado por ASH y CDC). La hemólisis crónica libera hemoglobina y hemo libre que consumen óxido nítrico y activan plaquetas; el endotelio inflamado expresa P-selectina; suben Factor VIII y factor von Willebrand mientras disminuyen proteína C y proteína S. Esto eleva significativamente el riesgo de Trombosis Venosa Profunda (TVP) en piernas o brazos y Embolia Pulmonar (EP) por coágulo viajero o trombosis in situ en arterias pulmonares.",
+    "triggers": [
+      "Inmovilidad prolongada: permanecer sentado muchas horas seguidas (en escritorio, auto o autobús) sin estirar piernas ni caminar.",
+      "Viajes largos en avión: suma inmovilidad en asientos estrechos, aire muy seco que deshidrata y menor presión parcial de oxígeno en cabina, aumentando crisis falciformes y coágulos venosos.",
+      "Hospitalización por crisis de dolor o embarazo: el reposo en cama y la inflamación aguda disparan el riesgo; las guías ASH y la Guía OMS de Embarazo (2025) recomiendan ofrecer tromboprofilaxis durante hospitalizaciones en adultos y embarazadas (salvo contraindicaciones) y vigilancia estrecha en las 6 semanas posparto.",
+      "Cirugías, yesos o traumatismos recientes y catéteres venosos centrales.",
+      "Anticonceptivos o terapias hormonales con ESTRÓGENOS (pastillas, parches o anillos combinados): elevan independientemente el riesgo de trombosis (Categoría 4 CDC U.S. MEC); en drepanocitosis se evitan estrógenos y se prefieren métodos solo de progestágeno o no hormonales individualizados."
+    ],
+    "comparisonRows": [
+      {
+        "feature": "¿Qué tapona el vaso?",
+        "vasoOcclusion": "Glóbulos rojos rígidos en forma de hoz adheridos a la pared vascular.",
+        "realThrombosis": "Un coágulo verdadero de fibrina, plaquetas y células sanguíneas en venas grandes o arterias pulmonares."
+      },
+      {
+        "feature": "Zonas más frecuentes",
+        "vasoOcclusion": "Huesos (brazos, piernas, espalda, costillas), pulmones (STA), bazo, cerebro, dedos de bebés, pene.",
+        "realThrombosis": "TVP: venas profundas de una pierna (pantorrilla/muslo) o brazo. EP: arterias de los pulmones (a veces confundida con STA o neumonía)."
+      },
+      {
+        "feature": "Señales clave que ayudan a sospecharlo",
+        "vasoOcclusion": "Dolor óseo o articular típico conocido por el paciente; puede aparecer en ambos lados o cambiar de sitio.",
+        "realThrombosis": "TVP: hinchazón, dolor, pesadez, calor o enrojecimiento en UNA SOLA pierna o brazo (asimetría marcada). EP: falta de aire súbita, dolor punzante en pecho al inspirar, pulso muy rápido sin fiebre proporcional, mareo o desmayo, tos con sangre."
+      },
+      {
+        "feature": "¿Se resuelve solo con agua, calor y analgésico?",
+        "vasoOcclusion": "Crisis leves sí pueden mejorar con medidas indicadas por su médico; las graves requieren urgencias.",
+        "realThrombosis": "NO. Tomar más agua o analgésicos NO disuelve un coágulo real y retrasar el estudio puede ser fatal."
+      },
+      {
+        "feature": "Diagnóstico y tratamiento médico",
+        "vasoOcclusion": "Valoración clínica, hidratación equilibrada, analgesia, oxígeno/antibiótico si hay STA.",
+        "realThrombosis": "Requiere estudios de imagen urgentes (ultrasonido Doppler venoso o angiotomografía pulmonar) y medicamentos anticoagulantes indicados por hematología."
+      }
+    ],
+    "preventionTips": [
+      "En viajes largos en avión o carretera (> 3–4 horas): levantarse y caminar por el pasillo cada 1–2 horas cuando sea seguro; hacer flexiones de tobillo y giros de pie cada 30 minutos sentado; tomar agua constantemente; vestir ropa holgada sin resorte apretado en cintura o pantorrillas; consultar al hematólogo antes del viaje sobre medias de compresión o cuidados específicos.",
+      "Si está hospitalizado: preguntar amablemente al equipo médico si requiere movilidad temprana supervisada o prevención antitrombótica según su edad y condición.",
+      "Salud femenina: antes de iniciar cualquier método anticonceptivo o tratamiento hormonal, informar que vive con drepanocitosis para elegir opciones seguras libres de estrógenos."
+    ],
+    "ashAnticoagulationNote": "Seguimiento tras un coágulo confirmado (Guías ASH de TEV): en adultos con drepanocitosis que sufren un primer episodio provocado (por ejemplo, tras cirugía o catéter), las guías ASH sugieren un periodo definido de anticoagulación (3 a 6 meses). En cambio, ante un primer episodio no provocado o episodios recurrentes, las guías sugieren considerar anticoagulación indefinida bajo supervisión estricta del hematólogo, balanceando el riesgo de sangrado."
+  },
+  "doctorGuidelines": [
+    {
+      "number": 1,
+      "title": "Prioridad de Triaje y Evaluación Temprana",
+      "bullets": [
+        "El dolor vaso-oclusivo agudo es una urgencia médica aunque el paciente no presente heridas externas visibles ni fiebre."
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Analgesia Rápida (Meta ideal < 30–60 minutos desde llegada / triaje — Guías ASH)",
+      "bullets": [
+        "Iniciar evaluación y primera dosis analgésica sin demoras; reevaluar dolor cada 30–60 minutos y titular hasta lograr control, utilizando su plan analgésico individualizado cuando exista.",
+        "Si el acceso intravenoso se retrasa en dolor moderado a severo, las guías ASH y estudios PECARN respaldan fentanilo intranasal como puente rápido no invasivo (asociado a menor tasa de hospitalización).",
+        "Usar AINEs (como ketorolaco o ibuprofeno) únicamente en ciclos cortos (5–7 días) y con precaución estricta tras verificar función renal e hidratación."
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Ante Fiebre ≥ 38.3 °C (Meta antibiótico IV urgente < 30–60 minutos — Protocolos pediátricos y ASH/CDPH)",
+      "bullets": [
+        "Considerar asplenia funcional con riesgo de sepsis fulminante por gérmenes encapsulados (S. pneumoniae, H. influenzae, N. meningitidis) y Salmonella.",
+        "Tomar hemocultivo y administrar antibiótico intravenoso de amplio espectro de forma inmediata, sin esperar resultados de radiografía ni retrasar por biometría."
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Hidratación Cuidada (Mantener euvolemia — Evitar bolos rutinarios y sobrecarga)",
+      "bullets": [
+        "Si tolera vía oral, preferir hidratación oral.",
+        "Si requiere líquidos IV, evitar bolos rutinarios de solución salina normal salvo choque hipovolémico confirmado (p. ej., secuestro esplénico). Datos de PECARN y guías ASH advierten que los bolos rutinarios de solución salina se asocian a peor control del dolor y sobrecarga hídrica que precipita edema pulmonar y Síndrome Torácico Agudo (STA); preferir tasas de mantenimiento prudentes (¾ a 1x mantenimiento) con balance hídrico estricto."
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Oximetría de Pulso (SpO₂) y Prevención de Síndrome Torácico Agudo",
+      "bullets": [
+        "Registrar oximetría de pulso al ingreso; ante dolor torácico/costal, fiebre, tos, taquipnea o descenso de SpO₂, realizar radiografía de tórax y considerar STA/embolia pulmonar.",
+        "Fomentar espirómetro incentivador (10 respiraciones profundas cada hora mientras esté despierto), especialmente en dolor torácico/abdominal alto o uso de opioides.",
+        "Evitar compresas frías o hielo (empeoran la falciformación por vasoconstricción)."
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Comparación Obligatoria contra la Hemoglobina Basal y Fenotipado Extendido (ASH 2020)",
+      "bullets": [
+        "Solicitar Biometría Hemática con recuento absoluto de reticulocitos (clave para distinguir secuestro esplénico [reticulocitos altos + bazo crecido] de crisis aplásica por Parvovirus B19 [reticulocitopenia marcada]).",
+        "No transfundir rutinariamente por anemia crónica compensada cercana a su basal ([X.X g/dL]) sin indicación aguda; si se requiere transfusión, usar sangre compatible mínimo para antígenos Rh (C/c, E/e) y Kell (K) (idealmente con perfil extendido Jka/Jkb, Fya/Fyb, M/N, S/s) y negativa para HbS."
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Alerta de Reacción Hemolítica Transfusional Tardía (DHTR / Hiperhemólisis)",
+      "bullets": [
+        "Si el paciente recibió una transfusión en los últimos 21 días y acude con fiebre, dolor, hemoglobinuria y caída de hemoglobina por debajo de su nivel pre-transfusional, sospechar DHTR/hiperhemólisis: consultar de inmediato a hematología y banco de sangre antes de administrar otra transfusión, y evaluar inmunosupresión (IVIg, corticosteroides y/o rituximab según ASH 2020)."
+      ]
+    }
+  ]
+}

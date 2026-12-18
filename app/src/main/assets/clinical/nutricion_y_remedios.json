@@ -1,0 +1,513 @@
+{
+  "disclaimer": "AVISO MÉDICO Y ÉTICO RECTOR — Propósito estrictamente educativo: Esta guía ofrece información científica traducida a lenguaje cotidiano para orientar, educar y empoderar a las familias. No diagnostica, no sustituye la consulta médica ni prescribe dosis individualizadas de medicamentos o suplementos. Cada cuerpo y genotipo es único: las necesidades nutricionales, hídricas y de suplementación varían según el genotipo (HbSS, HbSC, HbSβ⁰, HbSβ⁺), la edad, el peso en kilogramos (kg), los valores de hemoglobina basal, la función renal y hepática, y si la persona recibe transfusiones de sangre frecuentes. Validación médica obligatoria: Consulta siempre con tu hematólogo o nutriólogo clínico antes de iniciar, suspender o combinar cualquier vitamina, suplemento comercial, té medicinal o régimen dietético. (Fuentes: UCSF Benioff Children's Hospital Oakland / CDPH 2024, NIH/NHLBI, CDC, OMS/OPS, ASH, NHS/Food Standards Agency, PECARN 2025–2026 y revisiones sistemáticas Cochrane).",
+  "metabolismCards": [
+    {
+      "title": "¿Por qué el cuerpo gasta más energía, proteínas y micronutrientes?",
+      "bullets": [
+        "Vivir con Enfermedad de Células Falciformes (drepanocitosis) significa tener un organismo que trabaja a marchas forzadas las 24 horas del día.",
+        "Recambio acelerado de glóbulos rojos (hemólisis crónica): Un glóbulo rojo sano vive alrededor de 120 días; un glóbulo rojo falciforme suele destruirse en apenas 10 a 20 días. La médula ósea debe producir células nuevas a una velocidad varias veces superior a lo normal.",
+        "Gasto energético en reposo (REE) elevado: Diversos estudios clínicos demuestran que niños y adolescentes con drepanocitosis tienen un gasto energético en reposo entre 15 % y 30 % mayor que sus pares sin la condición, incluso mientras duermen. Además, el corazón bombea más rápido para compensar la anemia basal y llevar oxígeno a los tejidos.",
+        "Recambio acelerado de proteínas y estrés oxidativo: Fabricar hemoglobina y reparar tejidos inflamados consume aminoácidos rápidamente. Al mismo tiempo, la ruptura de glóbulos rojos libera hemoglobina libre que genera radicales libres y estrés oxidativo, agotando vitaminas y minerales protectores más rápido de lo habitual."
+      ],
+      "source": "NIH / NHLBI"
+    },
+    {
+      "title": "Manejo del bajo peso infantil y retraso del crecimiento",
+      "bullets": [
+        "En la infancia, este gasto calórico adicional —sumado a episodios de dolor, infecciones o falta de apetito— puede causar bajo peso, talla baja o ganancia lenta de estatura.",
+        "Priorizar densidad nutricional, no \"calorías vacías\": En lugar de refrescos o frituras ultraprocesadas (que inflaman sin nutrir), conviene enriquecer los platillos diarios con calorías saludables y proteína: aguacate, aceite de oliva o canola, huevo bien cocido, frijoles molidos, crema natural de cacahuate o almendra, queso o yogur natural pasteurizado (si hay buena tolerancia a lácteos) y avena.",
+        "Comidas pequeñas y frecuentes: Cuando hay poco apetito o recuperación tras una crisis, ofrecer 5 a 6 tiempos de comida suaves al día funciona mejor que forzar 3 platos grandes.",
+        "Vigilancia con curvas de crecimiento: Registrar el peso (kg) y la talla (m) en cada control pediátrico permite al hematólogo o nutriólogo intervenir a tiempo antes de que se instale desnutrición."
+      ],
+      "source": "CDPH / UCSF Benioff Children's Hospital Oakland (2024)"
+    },
+    {
+      "title": "Prevención de sobrepeso y obesidad en adolescencia y adultez",
+      "bullets": [
+        "Con el acceso moderno a tratamientos protectores (como hidroxiurea) y cambios en la dieta urbana, hoy coexiste otro reto: el sobrepeso y la obesidad en adolescentes y adultos con drepanocitosis.",
+        "El riesgo de la \"obesidad sarcopénica\": Es posible tener exceso de grasa corporal pero poca masa muscular por el alto recambio proteico.",
+        "Por qué cuidar el peso sin dietas extremas: El exceso de tejido adiposo aumenta la inflamación sistémica, sobrecarga las articulaciones de la cadera y rodillas (ya vulnerables a necrosis avascular) y eleva el riesgo de apnea del sueño (que provoca pausas de oxígeno nocturnas y desencadena crisis o Síndrome Torácico Agudo).",
+        "Equilibrio seguro: Nunca se deben hacer dietas de ayuno severo o restricción extrema de proteínas. La meta con el nutriólogo clínico es moderar azúcares añadidos, harinas refinadas y frituras, manteniendo buena proteína magra, verduras, leguminosas, fibra y agua natural."
+      ],
+      "source": "NIH / CDPH / UCSF"
+    }
+  ],
+  "nutrientsAndFoods": [
+    {
+      "id": "acido_folico",
+      "name": "Ácido Fólico (Vitamina B9) y folatos naturales",
+      "whyImportant": "Es indispensable para sintetizar ADN y fabricar nuevos glóbulos rojos en una médula ósea que nunca descansa. Su deficiencia puede agravar la anemia (anemia megaloblástica superpuesta).",
+      "evidenceSummary": "Suplementación vs. dieta: El hematólogo suele indicar suplementación oral de ácido fólico según edad y esquema terapéutico (especialmente en HbSS, HbSβ⁰ y en embarazo según Guía OMS 2025). Consejo de cocina: El folato se pierde con hervidos muy largos; prefiere cocciones breves al vapor, salteados suaves o consumir parte de las verduras y frutas frescas bien lavadas y desinfectadas.",
+      "latAmFoodSources": [
+        "Leguminosas: Frijoles (negros, bayos, pintos, peruanos), lentejas, garbanzos, habas y alubias.",
+        "Hojas verdes locales: Espinacas, acelgas, quelites (quintoniles, verdolagas, huauzontle, chaya bien cocida), berros y lechuga romana/orejona.",
+        "Frutas y verduras: Aguacate, brócoli, espárragos, betabel (remolacha), naranja, toronja, papaya y cítricos."
+      ],
+      "cautionNote": "No ajustes ni dupliques la dosis de ácido fólico por cuenta propia; consulta siempre con tu hematólogo."
+    },
+    {
+      "id": "vitamina_d3_y_calcio",
+      "name": "Vitamina D3 y Calcio",
+      "whyImportant": "Protección ósea frente a osteopenia y necrosis avascular: La hiperactividad de la médula ósea adelgaza la estructura interna de los huesos largos y vértebras desde la infancia, favoreciendo osteopenia, osteoporosis temprana y fracturas, y sumando vulnerabilidad ante la necrosis avascular de cadera u hombro.",
+      "evidenceSummary": "Evidencia científica (Cochrane / NIH / UCSF): La deficiencia de Vitamina D es sumamente frecuente en personas con drepanocitosis (incluso en países soleados, especialmente en pieles más pigmentadas o cuando pasan mucho tiempo en interiores). Revisiones sistemáticas Cochrane confirman que la suplementación supervisada corrige con seguridad los niveles en sangre; diversos ensayos y estudios clínicos sugieren además beneficios sobre la densidad mineral ósea, la función inmunitaria y una posible reducción en días de dolor musculoesquelético, aunque se requieren ensayos clínicos más amplios para confirmar su efecto directo sobre las crisis agudas.",
+      "latAmFoodSources": [
+        "Calcio accesible: Tortilla de maíz nixtamalizado tradicional (excelente fuente vegetal de calcio en México y Centroamérica), leche, yogur, quesos frescos pasteurizados, sardinas o charales con espina comestible, ajonjolí (sésamo), brócoli, almendras y bebidas vegetales fortificadas.",
+        "Vitamina D: Pescados grasos bien cocidos (sardina, salmón, atún, trucha), yema de huevo bien cocida, alimentos fortificados y exposición solar moderada segura (10–15 minutos en brazos/piernas fuera de horas pico de radiación, si no hay fotosensibilidad)."
+      ],
+      "cautionNote": "Validación médica: Solicitar medición sanguínea de 25-hidroxivitamina D antes de tomar cápsulas de Vitamina D3; la dosis correcta depende de tu nivel basal."
+    },
+    {
+      "id": "zinc",
+      "name": "Zinc",
+      "whyImportant": "Las personas con drepanocitosis pierden más zinc por la orina y consumen más en la renovación celular. Además, el zinc participa activamente en la síntesis de colágeno y reparación de tejidos, utilizándose como apoyo nutricional en personas con úlceras crónicas en piernas y tobillos.",
+      "evidenceSummary": "Evidencia científica (incluyendo revisiones Cochrane): Las revisiones Cochrane y ensayos clínicos controlados muestran que corregir la deficiencia de zinc puede mejorar ligeramente los niveles de hemoglobina, apoyar la función inmunitaria, disminuir infecciones respiratorias y favorecer el crecimiento lineal infantil. Cochrane señala que la evidencia sobre cicatrización directa de úlceras y reducción universal de crisis dolorosas aún es de certeza limitada y requiere ensayos más grandes.",
+      "latAmFoodSources": [
+        "Semillas de calabaza (pepitas), frijoles, lentejas y garbanzos.",
+        "Carne magra de res o cerdo bien cocida, pollo y huevo bien cocido.",
+        "Nueces, avena y mariscos bien cocidos."
+      ],
+      "cautionNote": "Precaución: No tomar suplementos crónicos en dosis altas sin supervisión médica, ya que el exceso prolongado de zinc bloquea la absorción de cobre y puede provocar anemia secundaria o alteraciones neurológicas."
+    },
+    {
+      "id": "omega_3",
+      "name": "Ácidos grasos Omega-3 (EPA / DHA)",
+      "whyImportant": "En la drepanocitosis suele haber un desequilibrio en la membrana de los glóbulos rojos: faltan ácidos grasos Omega-3 (EPA y DHA) y sobran mediadores proinflamatorios (Omega-6).",
+      "evidenceSummary": "Evidencia científica: Ensayos clínicos aleatorizados (como el estudio de Daak et al.) observaron que la suplementación rica en DHA/EPA mejoró la fluidez de la membrana celular, redujo la adherencia de los glóbulos rojos a las paredes de los vasos sanguíneos, bajó marcadores de inflamación y redujo episodios dolorosos. Sin embargo, las revisiones Cochrane señalan que la evidencia global aún es heterogénea y se necesitan estudios multicéntricos más amplios antes de establecer guías universales de suplementación.",
+      "latAmFoodSources": [
+        "Origen marino (EPA/DHA directo): Sardina, atún, caballa (macarela), trucha y salmón (siempre bien cocidos o enlatados seguros).",
+        "Origen vegetal (ALA, precursor parcial): Semillas de chía hidratadas, linaza molida y nuez de Castilla."
+      ],
+      "cautionNote": "Precauciones: Consumir pescados azules y chía/linaza en la dieta diaria es altamente recomendable y seguro. En cambio, las cápsulas concentradas de Omega-3 pueden ejercer un efecto antiplaquetario leve (mayor facilidad para moretones o sangrado) y deben aprobarse por el hematólogo, especialmente antes de cirugías o si tomas anticoagulantes/antiinflamatorios."
+    },
+    {
+      "id": "magnesio_selenio_antioxidantes",
+      "name": "Magnesio, Selenio y Vitaminas Antioxidantes (C y E)",
+      "whyImportant": "Magnesio: Ayuda a regular los canales de agua y electrolitos en la membrana del glóbulo rojo, evitando que la célula se deshidrate y adopte forma de hoz con facilidad. Selenio: Forma parte de enzimas protectoras clave (como la glutatión peroxidasa) que defienden a los glóbulos rojos del daño oxidativo y la hemólisis. Vitamina E y Vitamina C en alimentos frescos: La Vitamina E protege las grasas de la membrana celular, y la Vitamina C natural de los alimentos frescos ayuda a regenerar antioxidantes.",
+      "evidenceSummary": "Aunque revisiones Cochrane indican que los ensayos con suplementos de magnesio aún muestran certeza limitada para reducir crisis por sí solos, asegurar magnesio, selenio, vitamina E y vitamina C a través de la alimentación fresca diaria es muy beneficioso para la protección celular.",
+      "latAmFoodSources": [
+        "Magnesio: Pepitas, almendras, cacahuates, frijoles, plátano, aguacate, avena y espinaca.",
+        "Selenio: Huevo bien cocido, pescado, pollo, semillas de girasol, frijoles y granos integrales.",
+        "Vitamina E: Aguacate, aceite de oliva o girasol, almendras y nueces.",
+        "Vitamina C natural de alimentos frescos: Guayaba, naranja, limón, papaya, fresa, pimiento morrón y jitomate (en porción moderada)."
+      ],
+      "cautionNote": "ADVERTENCIA ROJA SOBRE PASTILLAS Y MEGADOSIS DE VITAMINA C: No tomes tabletas, polvos efervescentes ni megadosis de Vitamina C por tu cuenta. A diferencia de comer una fruta fresca en porción moderada, los suplementos concentrados de ácido ascórbico aumentan drásticamente la absorción intestinal de hierro y pueden movilizar el hierro almacenado hacia formas químicas reactivas que generan radicales libres. Si el paciente tiene sobrecarga de hierro (ferritina elevada) por transfusiones previas, el exceso de Vitamina C puede agravar el daño en el corazón y el hígado. Solo el hematólogo puede indicar Vitamina C controlada si forma parte de un protocolo específico de quelación."
+    },
+    {
+      "id": "vitaminas_b12_b6_a",
+      "name": "Vitaminas B12, B6 y Vitamina A (Micronutrientes Frecuentemente Olvidados)",
+      "whyImportant": "Vitamina B12 (Cobalamina): Trabaja de la mano con el ácido fólico en la médula ósea y en el sistema nervioso. Vitamina B6 (Piridoxina): Participa directamente en la síntesis de hemoglobina y ayuda a controlar niveles de homocisteína (asociada a riesgo vascular). Vitamina A (betacarotenos): Protege las mucosas respiratorias y la inmunidad.",
+      "evidenceSummary": "Tomar ácido fólico crónico puede ocultar en la biometría una deficiencia real de Vitamina B12 mientras progresan hormigueos, debilidad o fatiga (vigilar niveles en adultos, dietas vegetarianas/veganas o cirugía gástrica). Estudios pediátricos observan deficiencia frecuente de Vitamina A en niños con drepanocitosis; obtenerla mediante alimentos ricos en betacarotenos es completamente seguro ya que el cuerpo solo convierte lo que necesita.",
+      "latAmFoodSources": [
+        "Vitamina B12: Huevo cocido, pescado, pollo, carnes magras, lácteos pasteurizados y cereales fortificados.",
+        "Vitamina B6: Plátano, garbanzo, papa, pollo, pescado y aguacate.",
+        "Betacarotenos (Vitamina A segura): Zanahoria, calabaza de Castilla, camote naranja, mango, papaya y espinaca."
+      ],
+      "cautionNote": "Evitar suplementos en dosis altas de Vitamina A preformada por riesgo de toxicidad hepática; vigilar niveles de Vitamina B12 en adultos, personas con dietas vegetarianas/veganas o antecedentes de cirugía gástrica."
+    },
+    {
+      "id": "arginina_citrulina_nitratos",
+      "name": "L-Arginina, Citrulina y Alimentos Ricos en Nitratos Naturales",
+      "whyImportant": "Contexto fisiológico: La hemólisis crónica libera arginasa y hemoglobina libre que agotan el óxido nítrico (NO), el gas encargado de mantener dilatados los vasos sanguíneos.",
+      "evidenceSummary": "Evidencia clínica actualizada (Ensayo Fase 3 STArT — NIH/PECARN, 2025–2026): Aunque la L-arginina mostró beneficios en estudios previos con hospitalizaciones largas en África, el ensayo multicéntrico estadounidense Fase 3 STArT (publicado en Blood 2025 y JAMA agosto 2026) no demostró que la L-arginina IV acortara las crisis agudas frente a placebo. Enfoque nutricional seguro: Incluir regularmente en la dieta alimentos frescos ricos en L-citrulina y nitratos vegetales naturales es seguro, refrescante y saludable para la salud vascular cotidiana.",
+      "latAmFoodSources": [
+        "Sandía, betabel (remolacha) cocida en porción normal, espinaca, arúgula, pepitas de calabaza y leguminosas."
+      ],
+      "cautionNote": "No compres polvos comerciales de L-arginina sin supervisión médica."
+    }
+  ],
+  "foodSafetyRules": [
+    {
+      "title": "1. Carnes, pollo y embutidos 100 % bien cocidos",
+      "bullets": [
+        "Por qué importa en LatAm: Las personas con drepanocitosis tienen un riesgo mucho más alto que la población general de sufrir sepsis y osteomielitis (infección grave en los huesos) causada por la bacteria Salmonella, debido a la falta de función del bazo y a zonas óseas previamente debilitadas por microinfartos. Además, cualquier diarrea o vómito por comida contaminada dispara rápidamente deshidratación y crisis de dolor.",
+        "El pollo, res, cerdo, carne molida y salchichas deben cocinarse completamente hasta que no quede ningún rastro rosado y sus jugos salgan claros.",
+        "Recalentar sobras hasta que estén bien calientes."
+      ],
+      "source": "CDC / NHS Food Standards Agency"
+    },
+    {
+      "title": "2. CERO huevo crudo o a medio cocer",
+      "bullets": [
+        "Comer el huevo siempre con clara y yema firmes.",
+        "Evitar estrictamente licuados con huevo crudo (mito peligroso en LatAm), mayonesa casera artesanal, aderezo César casero, tiramisú artesanal, masa cruda de galletas o ponches con huevo sin pasteurizar."
+      ],
+      "source": "CDC / NHS Food Standards Agency"
+    },
+    {
+      "title": "3. Solo lácteos 100 % pasteurizados",
+      "bullets": [
+        "Confirmar siempre en la etiqueta \"leche pasteurizada\" en leche, crema, yogur y quesos.",
+        "Evitar leche bronca y quesos frescos artesanales callejeros sin pasteurización por alto riesgo de Salmonella, Brucella y Listeria."
+      ],
+      "source": "CDC / NHS Food Standards Agency"
+    },
+    {
+      "title": "4. Cuidado con mariscos crudos y alimentos en vía pública",
+      "bullets": [
+        "Evitar ceviches, aguachiles, ostiones o pescados crudos de refrigeración dudosa.",
+        "Evitar frutas cortadas expuestas al sol o hielo de origen incierto en puestos callejeros."
+      ],
+      "source": "CDC / NHS Food Standards Agency"
+    },
+    {
+      "title": "5. Desinfección estricta y cero contaminación cruzada",
+      "bullets": [
+        "Lavar y desinfectar frutas y verduras antes de consumirlas (incluso melón, sandía o papaya antes de cortar su cáscara).",
+        "Usar tablas y cuchillos separados para carne cruda y alimentos listos para comer.",
+        "Lavarse las manos con agua y jabón después de tocar carnes crudas, huevos, basura o ir al baño."
+      ],
+      "source": "CDC / NHS Food Standards Agency"
+    },
+    {
+      "title": "6. Precaución con mascotas reptiles",
+      "bullets": [
+        "Guías CDC y NHS advierten evitar tener tortugas, iguanas, lagartijas o serpientes como mascotas en casa de niños con drepanocitosis (o evitar contacto directo y lavarse exhaustivamente), ya que portan Salmonella de forma habitual en su piel y hábitat."
+      ],
+      "source": "CDC / NHS Food Standards Agency"
+    }
+  ],
+  "complicationDiets": [
+    {
+      "title": "Cálculos en la vesícula biliar (colelitiasis pigmentaria)",
+      "bullets": [
+        "Muy común en la drepanocitosis por exceso crónico de bilirrubina.",
+        "Si ya se detectaron piedras o hubo cólico biliar, reducir grasas saturadas y frituras (carnitas, chicharrón, capeados, manteca, cremas espesas, comida rápida).",
+        "Preferir preparaciones asadas, hervidas, al vapor o en caldo desgrasado."
+      ],
+      "source": "CDPH / UCSF / NIH"
+    },
+    {
+      "title": "Nefropatía falciforme (proteína en orina / daño renal)",
+      "bullets": [
+        "Reducir el consumo de sodio/sal desde temprano (evitar sopas instantáneas, cubos de consomé, embutidos, botanas saladas y salsas embotelladas).",
+        "No restringir potasio ni proteínas por cuenta propia; el nefrólogo y nutriólogo indicarán ajustes exactos solo si bajan los parámetros de filtración renal."
+      ],
+      "source": "ASH / NIH"
+    },
+    {
+      "title": "Sobrecarga de hierro (ferritina alta por transfusiones)",
+      "bullets": [
+        "Evitar suplementos con hierro y cereales altamente fortificados con hierro.",
+        "Evitar el consumo frecuente de vísceras (hígado, moronga/morcilla/sangrecita).",
+        "Moderar cítricos concentrados acompañando carnes rojas, ya que la Vitamina C potencia la absorción del hierro alimentario."
+      ],
+      "source": "CDPH / UCSF / NIH"
+    }
+  ],
+  "sampleMenusLatAm": [
+    {
+      "mealTime": "Desayuno",
+      "highDensityOption": "Huevos bien cocidos con espinaca y queso panela pasteurizado + 2 tortillas de maíz nixtamalizado + 1/2 aguacate + avena cocida con leche pasteurizada y plátano.",
+      "balancedOption": "Omelette de claras y 1 huevo bien cocido con nopales y jitomate + 2 tortillas de maíz + frijoles de la olla + 1 taza de papaya fresca + agua natural."
+    },
+    {
+      "mealTime": "Colación escolar / mochila",
+      "highDensityOption": "Sándwich integral de crema de cacahuate natural con plátano o pollo deshebrado + puñado de pepitas de calabaza + botella de agua natural.",
+      "balancedOption": "Yogur natural pasteurizado sin azúcar añadida con chía hidratada, fresa o guayaba + almendras o nueces + agua natural."
+    },
+    {
+      "mealTime": "Comida principal",
+      "highDensityOption": "Caldo de pollo con verduras (zanahoria, calabaza, chayote) + arroz + frijoles molidos con queso + aguacate + agua fresca de limón poco dulce.",
+      "balancedOption": "Filete de sardina, trucha o pechuga asada + ensalada fresca bien desinfectada (espinaca, jitomate, pepino, aguacate y aceite de oliva) + lentejas guisadas + 2 tortillas de maíz."
+    },
+    {
+      "mealTime": "Cena ligera",
+      "highDensityOption": "Quesadillas de tortilla de maíz con queso pasteurizado y champiñones o flor de calabaza + licuado casero de avena con manzana y canela (leche pasteurizada).",
+      "balancedOption": "Sopa tibia de verduras o lentejas + tostadas horneadas con atún cocido o pollo, aguacate y pico de gallo + infusión tibia suave de manzanilla (o agua natural)."
+    }
+  ],
+  "hydrationGuide": {
+    "hyposthenuriaExplanation": "En la drepanocitosis, el paso de glóbulos rígidos por la zona profunda del riñón (médula renal) daña progresivamente los vasos encargados de concentrar la orina. A esto se le llama hipostenuria. La trampa silenciosa: el riñón pierde capacidad para retener agua y, como resultado, la persona con drepanocitosis sigue orinando en gran volumen y de color claro incluso cuando su cuerpo ya está deshidratado. Consecuencia: cuando falta agua en la sangre, el plasma se vuelve más espeso, la hemoglobina S se concentra dentro del glóbulo rojo y las células se deforman en hoz con mucha mayor rapidez, disparando crisis vaso-oclusivas. Por ello, no basta con esperar a tener sed.\n\nMetas prácticas diarias por peso (referencia educativa CDPH/UCSF, CHOP, NIH en mL y vasos de 240 mL; Día Normal vs. Día Especial por calor, deporte, viaje o fiebre leve con buena tolerancia):\n• Menos de 6 meses (~5–7 kg): Solo leche materna o fórmula a libre demanda (no dar agua simple sin indicación pediátrica por riesgo de dilución de sodio); aumentar frecuencia de tomas en día especial y acudir a valoración médica si hay fiebre o rechazo.\n• 10 kg: 1,000–1,400 mL (4–6 vasos) -> Día Especial: 1,400–1,680 mL (6–7 vasos).\n• 15 kg: 1,200–1,800 mL (5–7.5 vasos) -> Día Especial: 1,800–2,160 mL (7.5–9 vasos).\n• 20 kg: 1,440–2,160 mL (6–9 vasos) -> Día Especial: 2,160–2,640 mL (9–11 vasos).\n• 25 kg: 1,560–2,280 mL (6.5–9.5 vasos) -> Día Especial: 2,280–2,640 mL (9.5–11 vasos).\n• 30 kg: 1,680–2,520 mL (7–10.5 vasos) -> Día Especial: 2,520–2,880 mL (10.5–12 vasos).\n• 45 kg: 2,040–3,000 mL (8.5–12.5 vasos) -> Día Especial: 3,000–3,480 mL (12.5–14.5 vasos).\n• 55 kg: 2,280–3,360 mL (9.5–14 vasos) -> Día Especial: 3,360–3,840 mL (14–16 vasos).\n• 65 kg: 2,520–3,840 mL (10.5–16 vasos) -> Día Especial: 3,840–4,200 mL (16–17.5 vasos).\n• 75 kg o más: 2,760–4,080 mL (11.5–17 vasos) -> Día Especial: 4,080–4,440 mL (17–18.5 vasos).",
+    "safetyRules": [
+      "Distribuye en sorbos todo el día: Tomar medio litro de golpe se orina rápido; es mucho más efectivo beber pequeños tragos cada 30–45 minutos.",
+      "Cuidado con la hiperhidratación: Las guías clínicas actuales (NIH / UCSF / ASH) advierten que forzar volúmenes excesivos de líquido cuando existe dolor torácico, dificultad para respirar, hinchazón o enfermedad renal/cardíaca puede provocar sobrecarga de líquidos y edema pulmonar. Si tienes nefropatía o cardiopatía, pide al hematólogo y nefrólogo tu techo máximo diario en mL.",
+      "Vómito o diarrea repetida: Si la persona vomita los líquidos o tiene diarrea abundante y fiebre ≥ 38.3 °C, no intentes compensar solo en casa; requiere suero oral y evaluación en Urgencias para hidratación controlada."
+    ],
+    "recommendedDrinks": [
+      {
+        "name": "Agua natural",
+        "reason": "A temperatura ambiente o fresca, nunca helada; es la base diaria más segura para mantener hidratado el plasma."
+      },
+      {
+        "name": "Suero de Rehidratación Oral (Vida Suero Oral / fórmula OMS)",
+        "reason": "Ideal ante sudoración intensa, calor extremo, diarrea o ejercicio prolongado gracias a su proporción exacta de glucosa y sodio."
+      },
+      {
+        "name": "Caldos y sopas tibias caseras (de pollo o verduras, bajos en grasa)",
+        "reason": "Aportan agua y sales minerales suaves sin enfriar el cuerpo."
+      },
+      {
+        "name": "Agua de coco natural y leche pasteurizada o bebidas fortificadas",
+        "reason": "El agua de coco hidrata con moderación (salvo restricción renal de potasio), y la leche pasteurizada o bebidas fortificadas cuentan dentro del total diario."
+      },
+      {
+        "name": "Aguas frescas caseras suaves",
+        "reason": "De limón, naranja suave, pepino, sandía o melón preparadas con poca azúcar."
+      }
+    ],
+    "dehydratingDrinks": [
+      {
+        "name": "Refrescos / gaseosas (regulares o de cola)",
+        "reason": "Carga alta de azúcar/fósforo y cafeína que promueven pérdida de agua."
+      },
+      {
+        "name": "Bebidas energéticas",
+        "reason": "Alto contenido de cafeína, taurina y estimulantes que provocan taquicardia, vasoconstricción y diuresis."
+      },
+      {
+        "name": "Café, espresso y tés concentrados con cafeína (té negro o té verde concentrado)",
+        "reason": "Efecto diurético que empeora la pérdida renal de agua."
+      },
+      {
+        "name": "Bebidas alcohólicas (cerveza, destilados, cocteles, vinos tónicos)",
+        "reason": "Inhiben la hormona antidiurética, deshidratan velozmente y favorecen crisis vaso-oclusivas."
+      },
+      {
+        "name": "Jugos industriales y néctares azucarados",
+        "reason": "Su exceso de azúcar atrae agua hacia el intestino y empeora el riesgo metabólico."
+      }
+    ]
+  },
+  "remediesTrafficLight": [
+    {
+      "id": "remedio_01_calor_tibio",
+      "number": 1,
+      "level": "VERDE",
+      "name": "Calor tibio local (almohadilla eléctrica tibia, bolsa de semillas o toalla húmeda tibia)",
+      "explanationAndWhy": "El calor suave dilata los vasos sanguíneos locales y mejora la circulación en zonas con molestia muscular u ósea leve.",
+      "safeUseOrDanger": "Nunca aplicar demasiado caliente ni directamente sobre piel dormida o con úlceras abiertas; revisa siempre la temperatura con tu muñeca antes de ponerla en bebés o niños."
+    },
+    {
+      "id": "remedio_02_banos_tibios",
+      "number": 2,
+      "level": "VERDE",
+      "name": "Baños o duchas con agua tibia",
+      "explanationAndWhy": "Relajan la tensión muscular, mantienen el flujo periférico y alivian molestias leves sin choques térmicos.",
+      "safeUseOrDanger": "Mantener el baño sin corrientes de aire frío, secar completamente de inmediato y abrigar al salir."
+    },
+    {
+      "id": "remedio_03_masaje_suave",
+      "number": 3,
+      "level": "VERDE",
+      "name": "Masaje suave con crema o aceite corporal tibio",
+      "explanationAndWhy": "Reduce la tensión muscular reactiva al dolor y brinda contención emocional, especialmente en niños.",
+      "safeUseOrDanger": "Presión suave y reconfortante; evita frotar con fuerza zonas inflamadas de forma aguda, articulaciones muy calientes o áreas cercanas a úlceras."
+    },
+    {
+      "id": "remedio_04_respiracion_relajacion",
+      "number": 4,
+      "level": "VERDE",
+      "name": "Respiración profunda, distracción positiva y relajación guiada (infantil y adulta)",
+      "explanationAndWhy": "El miedo y el estrés liberan adrenalina y cortisol, hormonas que contraen los vasos sanguíneos y amplifican la percepción del dolor. Respirar lento, escuchar música, leer o aplicar juegos tranquilos interrumpe ese círculo.",
+      "safeUseOrDanger": "Apoyo seguro complementario en casa; no sustituye analgesia médica ni valoración de urgencias si el dolor escala o hay signos de alarma."
+    },
+    {
+      "id": "remedio_05_caldos_sopas",
+      "number": 5,
+      "level": "VERDE",
+      "name": "Caldos y sopas tibias caseras (pollo, res magra o verduras)",
+      "explanationAndWhy": "Hidratan, reponen sodio y minerales de manera fisiológica, aportan energía ligera cuando hay poco apetito y conservan la temperatura corporal estable.",
+      "safeUseOrDanger": "Preparar con carnes bien cocidas, bajo en grasa saturada y sin cubos excesivos de consomé salado si hay riesgo renal."
+    },
+    {
+      "id": "remedio_06_paletas_hielitos",
+      "number": 6,
+      "level": "VERDE",
+      "name": "Paletas o \"hielitos\" caseros de agua natural o fruta suave ante boca seca o falta de apetito",
+      "explanationAndWhy": "Facilitan el aporte de líquidos poco a poco en niños con irritabilidad o inapetencia.",
+      "safeUseOrDanger": "Tomar en mordidas/sorbos lentos a temperatura llevadera para no enfriar la garganta ni el cuerpo; jamás usar hielo por fuera sobre la piel."
+    },
+    {
+      "id": "remedio_07_folatos_antioxidantes_locales",
+      "number": 7,
+      "level": "VERDE",
+      "name": "Alimentación cotidiana rica en folatos y antioxidantes naturales locales",
+      "explanationAndWhy": "Frijoles, lentejas, espinaca, quelites, aguacate, pepitas de calabaza, chía, sardina y fruta fresca en porciones normales nutren la médula ósea sin los riesgos de las megadosis en pastilla.",
+      "safeUseOrDanger": "Lavar y desinfectar bien frutas y verduras y mantener cocción completa de pescados/carnes."
+    },
+    {
+      "id": "remedio_08_vida_suero_oral",
+      "number": 8,
+      "level": "VERDE",
+      "name": "Suero de Rehidratación Oral (Vida Suero Oral / estándar OMS)",
+      "explanationAndWhy": "Contiene la proporción exacta de glucosa y sodio que el intestino absorbe con máxima rapidez ante calor extremo, sudoración, fiebre leve o diarrea inicial.",
+      "safeUseOrDanger": "Si hay vómito persistente, diarrea abundante o fiebre ≥ 38.3 °C, acudir de inmediato a Urgencias."
+    },
+    {
+      "id": "remedio_09_licuados_nutritivos",
+      "number": 9,
+      "level": "VERDE",
+      "name": "Licuados caseros nutritivos seguros (avena, plátano, fruta fresca lavada, leche pasteurizada y crema natural de cacahuate/almendra)",
+      "explanationAndWhy": "Excelente estrategia calórica y proteica segura para niños con bajo peso o poco apetito.",
+      "safeUseOrDanger": "Siempre SIN huevo crudo, SIN alcohol y SIN suplementos con hierro; usar únicamente lácteos 100 % pasteurizados."
+    },
+    {
+      "id": "remedio_10_jugo_betabel_zanahoria",
+      "number": 10,
+      "level": "VERDE",
+      "name": "Agua o jugo moderado de betabel (remolacha), zanahoria o alfalfa bien desinfectada",
+      "explanationAndWhy": "Muy popular en México y LatAm \"para la anemia\". Aclaración honesta: No cura la drepanocitosis ni sustituye medicamentos, pero en porción alimentaria normal (sin mezclar con tónicos de hierro ni vino) aporta folatos, antioxidantes y nitratos vegetales seguros.",
+      "safeUseOrDanger": "Lavar y desinfectar rigurosamente antes de preparar. Nota: el betabel puede teñir temporalmente la orina o heces de color rojizo inofensivo — no confundirlo con sangre; si hay duda, consultar al médico."
+    },
+    {
+      "id": "remedio_11_l_glutamina_otc",
+      "number": 11,
+      "level": "AMARILLO",
+      "name": "L-glutamina de venta libre (suplementos deportivos o de gimnasio)",
+      "explanationAndWhy": "Existe una L-glutamina de grado farmacéutico aprobada por agencias regulatorias (como Endari) que ayuda a reducir el estrés oxidativo eritrocitario en mayores de 5 años. Sin embargo, los polvos de L-glutamina vendidos en tiendas naturistas o de suplementación deportiva no tienen control farmacéutico estricto y presentan variabilidad en pureza, dosis o contaminantes.",
+      "safeUseOrDanger": "No sustituyen al medicamento recetado sin autorización expresa del hematólogo."
+    },
+    {
+      "id": "remedio_12_multivitaminicos_sin_hierro",
+      "number": 12,
+      "level": "AMARILLO",
+      "name": "Multivitamínicos comerciales (estrictamente SIN HIERRO)",
+      "explanationAndWhy": "Muchos multivitamínicos generales, gomitas y jarabes \"para dar energía\" contienen hierro agregado, lo cual puede ser dañino si el paciente no tiene deficiencia real de hierro o recibe transfusiones.",
+      "safeUseOrDanger": "Antes de comprar cualquiera, lee la tabla nutricional completa con tu médico para confirmar \"0 mg de hierro / Libre de hierro\"."
+    },
+    {
+      "id": "remedio_13_infusiones_suaves",
+      "number": 13,
+      "level": "AMARILLO",
+      "name": "Infusiones suaves no diuréticas (manzanilla ligera, tila o yerbabuena suave)",
+      "explanationAndWhy": "Una taza tibia ocasional puede reconfortar o calmar cólicos leves en niños mayores y adultos.",
+      "safeUseOrDanger": "No debe sustituir el agua simple ni los medicamentos, no prepararse concentrada, no tener efecto diurético y no darse en menores de 6 meses (quienes solo toman leche materna o fórmula)."
+    },
+    {
+      "id": "remedio_14_capsulas_curcuma_jengibre_ajo_omega",
+      "number": 14,
+      "level": "AMARILLO",
+      "name": "Suplementos concentrados en cápsulas de cúrcuma (curcumina), jengibre, ajo o dosis altas de Omega-3",
+      "explanationAndWhy": "Usarlos como condimento normal en la comida mexicana o latinoamericana es seguro. Pero en cápsulas concentradas o extractos poseen efecto antiplaquetario leve (riesgo de sangrado o hematomas), pueden irritar el estómago o interferir con medicamentos.",
+      "safeUseOrDanger": "Consultar siempre al hematólogo antes de tomarlos, especialmente antes de cirugías, procedimientos dentales o si tomas anticoagulantes/antiinflamatorios."
+    },
+    {
+      "id": "remedio_15_niprisan_ciklavit",
+      "number": 15,
+      "level": "AMARILLO",
+      "name": "Fitomedicamentos estudiados clínicamente para drepanocitosis (Niprisan / Nicosan y Ciklavit)",
+      "explanationAndWhy": "Contexto real basado en Cochrane: Ambos son preparados botánicos estudiados principalmente en África Occidental (Niprisan a partir de cuatro extractos vegetales; Ciklavit a partir de semilla de guandú / Cajanus cajan). Ensayos pequeños mostraron cierta reducción en crisis dolorosas, pero las revisiones Cochrane califican la evidencia como de calidad baja a muy baja, con dudas sobre estandarización, efectos a largo plazo y falta de aprobación regulatoria homogénea en América Latina.",
+      "safeUseOrDanger": "Nunca deben comprarse por internet sin aval médico ni reemplazar la hidroxiurea."
+    },
+    {
+      "id": "remedio_16_ayunos_prolongados",
+      "number": 16,
+      "level": "AMARILLO",
+      "name": "Ayunos religiosos prolongados o ayuno intermitente estricto (Cuaresma severa, Ramadán, ayunos prolongados)",
+      "explanationAndWhy": "Pasar muchas horas sin beber agua altera gravemente la hidratación en una persona con hipostenuria renal y eleva el riesgo de crisis vaso-oclusivas.",
+      "safeUseOrDanger": "Muchas tradiciones religiosas contemplan exención médica para enfermedades crónicas; si se desea practicar algún ayuno parcial, debe diseñarse junto al hematólogo y nutriólogo."
+    },
+    {
+      "id": "remedio_17_suplementos_aislados_d3_zinc_mg",
+      "number": 17,
+      "level": "AMARILLO",
+      "name": "Suplementos aislados de Vitamina D3, Zinc o Magnesio comprados por cuenta propia",
+      "explanationAndWhy": "Aunque son micronutrientes útiles cuando hay déficit, cada persona requiere dosis distintas según exámenes de laboratorio, peso y función renal. Excederse en zinc puede provocar deficiencia de cobre, y el exceso de Vitamina D puede elevar el calcio sanguíneo y dañar el riñón.",
+      "safeUseOrDanger": "Realizar estudios basales y ajustar la dosis únicamente con el hematólogo o nutriólogo."
+    },
+    {
+      "id": "remedio_18_bebidas_deportivas",
+      "number": 18,
+      "level": "AMARILLO",
+      "name": "Bebidas deportivas comerciales (p. ej., Gatorade, Powerade, sueros saborizados altos en azúcar)",
+      "explanationAndWhy": "Contienen mucha más azúcar y una proporción distinta de electrolitos que el Suero de Rehidratación Oral (OMS).",
+      "safeUseOrDanger": "En adolescentes o adultos tras sudoración deportiva intensa pueden usarse ocasionalmente alternadas con agua natural, pero no sustituyen al agua diaria ni al Vida Suero Oral en casos de diarrea, vómito o deshidratación infantil."
+    },
+    {
+      "id": "remedio_19_moringa_espirulina",
+      "number": 19,
+      "level": "AMARILLO",
+      "name": "Moringa y espirulina comerciales",
+      "explanationAndWhy": "Aunque se promocionan mucho en LatAm \"contra la anemia\", la espirulina aporta cantidades concentradas de hierro (desaconsejada si hay ferritina alta o transfusiones) y los polvos sin control sanitario pueden contener toxinas (microcistinas) o metales pesados.",
+      "safeUseOrDanger": "Consultar siempre al hematólogo antes de tomar cápsulas o polvos concentrados."
+    },
+    {
+      "id": "remedio_20_pomadas_efecto_frio",
+      "number": 20,
+      "level": "AMARILLO",
+      "name": "Pomadas de \"efecto frío\" intenso (criogeles con mentol/alcanfor concentrado)",
+      "explanationAndWhy": "Si bien algunos geles mentolados se venden para dolores musculares, el enfriamiento cutáneo brusco puede resultar molesto o favorecer vasoconstricción refleja en zonas sensibles.",
+      "safeUseOrDanger": "Preferir calor tibio suave o analgésicos tópicos neutros indicados por el médico."
+    },
+    {
+      "id": "remedio_21_hierro_sin_receta",
+      "number": 21,
+      "level": "ROJO",
+      "name": "Hierro sin receta (jarabes \"para la anemia\", tónicos ferrosos, ampolletas bebibles o multivitamínicos con hierro; abuso de vísceras/morcilla si hay ferritina alta)",
+      "explanationAndWhy": "Muchas personas confunden la \"anemia falciforme\" con la anemia común por falta de hierro. En la drepanocitosis, la anemia ocurre porque los glóbulos rojos se destruyen rápido y ese hierro se recicla dentro del cuerpo; además, quienes reciben transfusiones acumulan hierro en exceso.",
+      "safeUseOrDanger": "Peligro fisiológico: Dar hierro sin comprobar una deficiencia real mediante perfil férrico médico provoca sobrecarga tóxica de hierro que daña irreversiblemente el hígado, el corazón y el páncreas."
+    },
+    {
+      "id": "remedio_22_vino_sanson_huevo_crudo",
+      "number": 22,
+      "level": "ROJO",
+      "name": "Vinos tónicos ferrosos (\"Vino Sansón\", vinos con quinina/hierro), cerveza o remedios \"levantamuertos\" con huevo crudo",
+      "explanationAndWhy": "Muy arraigados en la tradición popular latinoamericana \"para fortalecer la sangre\", pero reúnen múltiples peligros graves a la vez.",
+      "safeUseOrDanger": "Peligro fisiológico: Combinan alcohol (deshidrata rápidamente y detona crisis), hierro no indicado (sobrecarga orgánica) y/o huevo crudo (alto riesgo de sepsis y osteomielitis por Salmonella). Evitar por completo."
+    },
+    {
+      "id": "remedio_23_jamaica_concentrada_diureticos",
+      "number": 23,
+      "level": "ROJO",
+      "name": "Agua de jamaica (Hibiscus sabdariffa) concentrada abundante, cola de caballo (Equisetum), pelos de elote, diente de león y tés diuréticos",
+      "explanationAndWhy": "En México y Latinoamérica se toman con frecuencia para \"limpiar el riñón\" o bajar de peso. Todos actúan como diuréticos que aceleran la pérdida de agua y sales.",
+      "safeUseOrDanger": "Peligro fisiológico: En combinación con la hipostenuria renal propia de la drepanocitosis, generan deshidratación silenciosa acelerada, espesan la sangre y detonan crisis vaso-oclusivas. (Si en casa se toma agua fresca de jamaica muy diluida y esporádica, no debe sustituir al agua natural ni tomarse concentrada)."
+    },
+    {
+      "id": "remedio_24_cafeina_concentrada",
+      "number": 24,
+      "level": "ROJO",
+      "name": "Té verde o té negro concentrado, café abundante, bebidas energéticas y refrescos de cola",
+      "explanationAndWhy": "Sus dosis de cafeína y metilxantinas aumentan la pérdida de agua por la orina, aceleran el pulso y favorecen el estrechamiento vascular en exceso.",
+      "safeUseOrDanger": "Peligro fisiológico: Deshidratación y estimulación cardiovascular que favorecen crisis vaso-oclusivas; evitar por completo."
+    },
+    {
+      "id": "remedio_25_hielo_compresas_frias",
+      "number": 25,
+      "level": "ROJO",
+      "name": "Compresas de hielo, geles congelados, alcohol en la piel o baños de agua fría",
+      "explanationAndWhy": "El frío directo causa vasoconstricción inmediata, reduce el flujo sanguíneo en los capilares y hace que los glóbulos rojos se traben aún más, multiplicando el dolor y el daño en el tejido.",
+      "safeUseOrDanger": "Peligro fisiológico: Nunca pongas hielo sobre un brazo, pierna o dedo hinchado."
+    },
+    {
+      "id": "remedio_26_aspirina_corteza_sauce",
+      "number": 26,
+      "level": "ROJO",
+      "name": "Aspirina (ácido acetilsalicílico) y corteza de sauce (Salix alba) en niños y adolescentes con fiebre o virus",
+      "explanationAndWhy": "La corteza de sauce contiene salicina natural, que el cuerpo transforma en ácido salicílico (similar a la aspirina).",
+      "safeUseOrDanger": "Peligro fisiológico: Su uso en menores de edad durante cuadros virales o febriles se asocia con el Síndrome de Reye, una complicación aguda y potencialmente mortal con inflamación cerebral y falla hepática aguda, además de incrementar el riesgo de sangrado."
+    },
+    {
+      "id": "remedio_27_hierba_san_juan_hepatotoxicos",
+      "number": 27,
+      "level": "ROJO",
+      "name": "Hierba de San Juan (Hipérico / Hypericum perforatum) y extractos o \"tés adelgazantes\" hepatotóxicos",
+      "explanationAndWhy": "La Hierba de San Juan induce con gran potencia las enzimas del hígado (CYP450, como CYP3A4) y la glucoproteína P, acelerando la eliminación de analgésicos, opioides, anticonceptivos y otros medicamentos vitales, dejándolos sin efecto en momentos críticos.",
+      "safeUseOrDanger": "Peligro fisiológico: Ineficacia de medicamentos críticos e intoxicación hepática directa; extractos herbales sin control (como kava, chaparral o productos milagro para bajar de peso) dañan un hígado que ya procesa sobrecarga de bilirrubina o hierro."
+    },
+    {
+      "id": "remedio_28_arnica_oral",
+      "number": 28,
+      "level": "ROJO",
+      "name": "Infusiones o tés tomados de Árnica (Arnica montana / árnica concentrada oral)",
+      "explanationAndWhy": "El árnica ingerida por vía oral es tóxica.",
+      "safeUseOrDanger": "Peligro fisiológico: Puede causar irritación gastrointestinal grave, daño hepático, alteraciones del ritmo cardíaco y mayor riesgo de sangrado; jamás debe beberse en té para \"desinflamar crisis\"."
+    },
+    {
+      "id": "remedio_29_megadosis_vitamina_c",
+      "number": 29,
+      "level": "ROJO",
+      "name": "Megadosis o tabletas de Vitamina C por cuenta propia (en pacientes con transfusiones o ferritina elevada)",
+      "explanationAndWhy": "A diferencia de la fruta fresca en porción moderada, los suplementos concentrados de ácido ascórbico potencian drásticamente la absorción de hierro de la dieta y liberan hierro libre reactivo.",
+      "safeUseOrDanger": "Peligro fisiológico: El hierro reactivo oxida tejidos cardíacos y hepáticos, agravando el daño orgánico. Solo puede usarse si el hematólogo la prescribe bajo protocolo específico de quelación."
+    },
+    {
+      "id": "remedio_30_dioxido_cloro_curas_milagro",
+      "number": 30,
+      "level": "ROJO",
+      "name": "Falsas \"curas milagro\" (dióxido de cloro / MMS, \"agua alcalina curativa\", suspender penicilina o hidroxiurea por remedios naturistas)",
+      "explanationAndWhy": "El dióxido de cloro (MMS) es un blanqueador oxidante tóxico (advertido por autoridades sanitarias como FDA, OMS/OPS y COFEPRIS) capaz de destruir masivamente glóbulos rojos en un paciente ya anémico.",
+      "safeUseOrDanger": "Peligro fisiológico: Desencadena hemólisis catastrófica, metahemoglobinemia, vómito, deshidratación severa y falla multiorgánica. Abandonar la penicilina profiláctica o la hidroxiurea expone a infecciones fulminantes por neumococo, crisis repetidas y accidente cerebrovascular."
+    }
+  ]
+}

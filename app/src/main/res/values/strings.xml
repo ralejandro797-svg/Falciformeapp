@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Alerta y Cuidado Falciforme</string>
+    <string name="shortcut_sos_short">SOS Crisis</string>
+    <string name="shortcut_sos_long">Activar alerta SOS de crisis</string>
+</resources>
