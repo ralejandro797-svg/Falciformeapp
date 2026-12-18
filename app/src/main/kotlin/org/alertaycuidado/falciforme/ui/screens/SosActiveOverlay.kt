@@ -23,6 +23,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -83,7 +84,7 @@ fun SosActiveOverlay(
             dismissButton = {
                 Button(
                     onClick = { showCloseConfirm = false },
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SosRed)
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidRedButton)
                 ) {
                     Text("Seguir con la alerta", color = Color.White)
                 }
@@ -128,7 +129,7 @@ fun SosActiveOverlay(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.background)
             .statusBarsPadding()
             .verticalScroll(rememberScrollState())
     ) {
@@ -136,7 +137,7 @@ fun SosActiveOverlay(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(AppColors.SosRed)
+                .background(AppColors.BrandTopBarRed)
                 .padding(16.dp)
         ) {
             Button(
@@ -173,12 +174,13 @@ fun SosActiveOverlay(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     color = AppColors.AmberContainer,
+                    contentColor = AppColors.OnAmberContainer,
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(
                         text = "⚠️ $warning",
                         fontSize = 13.sp,
-                        color = Color(0xFF4E2600),
+                        color = AppColors.OnAmberContainer,
                         modifier = Modifier.padding(10.dp)
                     )
                 }
@@ -209,6 +211,7 @@ fun SosActiveOverlay(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     color = AppColors.ClinicalBlueContainer,
+                    contentColor = AppColors.OnClinicalBlueContainer,
                     shape = RoundedCornerShape(12.dp),
                     border = BorderStroke(1.dp, AppColors.ClinicalBlue)
                 ) {
@@ -228,7 +231,7 @@ fun SosActiveOverlay(
                         }
                         Text(
                             text = infoParts.joinToString(" · "),
-                            color = Color(0xFF0D2E5C),
+                            color = AppColors.OnClinicalBlueContainer,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 14.sp
                         )
@@ -239,6 +242,7 @@ fun SosActiveOverlay(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 color = AppColors.SafeGreenContainer,
+                contentColor = AppColors.OnSafeGreenContainer,
                 shape = RoundedCornerShape(12.dp),
                 border = BorderStroke(1.5.dp, AppColors.SafeGreen)
             ) {
@@ -247,7 +251,8 @@ fun SosActiveOverlay(
                         heading = "✅ QUÉ HACER (SÍ)",
                         items = doList,
                         headingColor = AppColors.SafeGreen,
-                        bulletPrefix = "✓"
+                        bulletPrefix = "✓",
+                        textColor = AppColors.OnSafeGreenContainer
                     )
                 }
             }
@@ -255,6 +260,7 @@ fun SosActiveOverlay(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 color = AppColors.SosRedContainer,
+                contentColor = AppColors.OnSosRedContainer,
                 shape = RoundedCornerShape(12.dp),
                 border = BorderStroke(1.5.dp, AppColors.SosRed)
             ) {
@@ -263,7 +269,8 @@ fun SosActiveOverlay(
                         heading = "⛔ QUÉ NO HACER (NUNCA)",
                         items = dontList,
                         headingColor = AppColors.SosRed,
-                        bulletPrefix = "✕"
+                        bulletPrefix = "✕",
+                        textColor = AppColors.OnSosRedContainer
                     )
                 }
             }
@@ -278,7 +285,7 @@ fun SosActiveOverlay(
                         .fillMaxWidth()
                         .height(54.dp),
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.ClinicalBlue)
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton)
                 ) {
                     val contactLabel = buildString {
                         append("📞 Llamar a ")
@@ -294,12 +301,13 @@ fun SosActiveOverlay(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     color = AppColors.AmberContainer,
+                    contentColor = AppColors.OnAmberContainer,
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(
                         text = "Tip: Agrega el teléfono de tu familiar de emergencia en la pestaña 'Mi Ficha' para llamarlo en 1 toque desde aquí.",
                         fontSize = 12.sp,
-                        color = Color(0xFF4E2600),
+                        color = AppColors.OnAmberContainer,
                         modifier = Modifier.padding(10.dp)
                     )
                 }
@@ -317,7 +325,7 @@ fun SosActiveOverlay(
                         .weight(1f)
                         .height(54.dp),
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SosRed)
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidRedButton)
                 ) {
                     Text(
                         text = "🚑 Llamar $emergencyPhone ($countryName)",
@@ -333,7 +341,7 @@ fun SosActiveOverlay(
                     .fillMaxWidth()
                     .height(52.dp),
                 shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.TealSupport)
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidTealButton)
             ) {
                 Text(
                     text = "🩺 Abrir Pantalla para el Médico de Urgencias",
@@ -351,7 +359,7 @@ fun SosActiveOverlay(
             ) {
                 Text(
                     text = "Cerrar Tarjeta SOS y volver a la app",
-                    color = Color(0xFF1A1C1E),
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.SemiBold
                 )
             }

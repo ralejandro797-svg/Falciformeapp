@@ -27,14 +27,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.alertaycuidado.falciforme.model.MedicationEntry
 import org.alertaycuidado.falciforme.model.MedicationsCatalog
 import org.alertaycuidado.falciforme.model.NewsFeedCatalog
 import org.alertaycuidado.falciforme.ui.components.BulletListBlock
-import org.alertaycuidado.falciforme.ui.components.ClinicalDisclaimerBanner
 import org.alertaycuidado.falciforme.ui.components.ExpandableClinicalCard
 import org.alertaycuidado.falciforme.ui.components.SectionHeader
 import org.alertaycuidado.falciforme.ui.theme.AppColors
@@ -61,7 +59,7 @@ private enum class MedCategoryFilter(val label: String, val code: String?) {
 fun MedicalGuideAndNewsScreen(
     catalog: MedicationsCatalog,
     newsCatalog: NewsFeedCatalog? = null,
-    lastNewsSyncLabel: String = "Base verificada incluida offline",
+    lastNewsSyncLabel: String = "Catálogo verificado incluido",
     isNewsSyncing: Boolean = false,
     newsSyncMessage: String? = null,
     onSyncNewsNow: () -> Unit = {}
@@ -75,10 +73,6 @@ fun MedicalGuideAndNewsScreen(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        item {
-            ClinicalDisclaimerBanner(text = catalog.disclaimer)
-        }
-
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -233,6 +227,7 @@ private fun MedicationDetailCard(med: MedicationEntry) {
             if (!med.regulatoryStatus.isNullOrBlank()) {
                 Surface(
                     color = AppColors.ClinicalBlueContainer,
+                    contentColor = AppColors.OnClinicalBlueContainer,
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -240,7 +235,7 @@ private fun MedicationDetailCard(med: MedicationEntry) {
                         text = "Estatus regulatorio: ${med.regulatoryStatus}",
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Medium,
-                        color = Color(0xFF0D2E5C),
+                        color = AppColors.OnClinicalBlueContainer,
                         modifier = Modifier.padding(8.dp)
                     )
                 }
@@ -253,6 +248,7 @@ private fun MedicationDetailCard(med: MedicationEntry) {
             if (!med.criticalWarning.isNullOrBlank()) {
                 Surface(
                     color = AppColors.SosRedContainer,
+                    contentColor = AppColors.OnSosRedContainer,
                     shape = RoundedCornerShape(8.dp),
                     border = BorderStroke(1.dp, AppColors.SosRed.copy(alpha = 0.5f)),
                     modifier = Modifier.fillMaxWidth()
@@ -261,7 +257,7 @@ private fun MedicationDetailCard(med: MedicationEntry) {
                         text = "⚠️ ${med.criticalWarning}",
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF410002),
+                        color = AppColors.OnSosRedContainer,
                         modifier = Modifier.padding(8.dp)
                     )
                 }

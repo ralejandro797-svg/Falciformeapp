@@ -263,6 +263,7 @@ fun PainEpisodeEntryForm(onAddPainEpisode: (PainEpisodeRecord) -> Unit) {
 
             Surface(
                 color = if (intensity >= 7) AppColors.SosRedContainer else AppColors.AmberContainer,
+                contentColor = if (intensity >= 7) AppColors.OnSosRedContainer else AppColors.OnAmberContainer,
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -271,7 +272,7 @@ fun PainEpisodeEntryForm(onAddPainEpisode: (PainEpisodeRecord) -> Unit) {
                         text = "$faceEmoji  Intensidad: $intensity / 10 — $faceLabel",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.ExtraBold,
-                        color = if (intensity >= 7) AppColors.SosRed else Color(0xFF4E2600)
+                        color = if (intensity >= 7) AppColors.SosRed else AppColors.OnAmberContainer
                     )
                     Slider(
                         value = intensity.toFloat(),
@@ -331,6 +332,7 @@ fun PainEpisodeEntryForm(onAddPainEpisode: (PainEpisodeRecord) -> Unit) {
             if (zoneWarning != null) {
                 Surface(
                     color = AppColors.SosRedContainer,
+                    contentColor = AppColors.OnSosRedContainer,
                     shape = RoundedCornerShape(10.dp),
                     border = BorderStroke(1.5.dp, AppColors.SosRed),
                     modifier = Modifier.fillMaxWidth()
@@ -339,7 +341,7 @@ fun PainEpisodeEntryForm(onAddPainEpisode: (PainEpisodeRecord) -> Unit) {
                         text = "🚨 $zoneWarning",
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF410002),
+                        color = AppColors.OnSosRedContainer,
                         modifier = Modifier.padding(10.dp)
                     )
                 }
@@ -430,7 +432,7 @@ fun PainEpisodeEntryForm(onAddPainEpisode: (PainEpisodeRecord) -> Unit) {
                     notes = ""
                 },
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.ClinicalBlue),
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Text("Guardar episodio en bitácora", color = Color.White, fontWeight = FontWeight.Bold)
@@ -626,6 +628,7 @@ private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotificationPermission) {
             Surface(
                 color = AppColors.AmberContainer,
+                contentColor = AppColors.OnAmberContainer,
                 shape = RoundedCornerShape(12.dp),
                 border = BorderStroke(1.dp, AppColors.AmberAlert),
                 modifier = Modifier.fillMaxWidth()
@@ -638,7 +641,7 @@ private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
                         text = "🔔 Permite notificaciones en Android para escuchar y ver tus recordatorios a tiempo.",
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF4E2600)
+                        color = AppColors.OnAmberContainer
                     )
                     OutlinedButton(
                         onClick = {
@@ -654,6 +657,7 @@ private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
         if (!isIgnoringBatteryOpt) {
             Surface(
                 color = AppColors.ClinicalBlueContainer,
+                contentColor = AppColors.OnClinicalBlueContainer,
                 shape = RoundedCornerShape(12.dp),
                 border = BorderStroke(1.dp, AppColors.ClinicalBlue.copy(alpha = 0.4f)),
                 modifier = Modifier.fillMaxWidth()
@@ -666,7 +670,7 @@ private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
                         text = "🔋 Para que tus recordatorios suenen puntuales (especialmente en Samsung, Xiaomi, Motorola o Huawei), abre Ajustes de la app → Batería → selecciona 'Sin restricciones' o 'No optimizar'.",
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Medium,
-                        color = Color(0xFF0D2E5C)
+                        color = AppColors.OnClinicalBlueContainer
                     )
                     OutlinedButton(
                         onClick = {
@@ -829,7 +833,7 @@ private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
                         trySaveReminder()
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.ClinicalBlue),
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text("Programar recordatorio local", color = Color.White, fontWeight = FontWeight.Bold)
@@ -870,7 +874,7 @@ private fun CareReminderCard(
                         text = record.title,
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
-                        color = if (record.isEnabled) AppColors.ClinicalBlue else Color(0xFF5F6368)
+                        color = if (record.isEnabled) AppColors.ClinicalBlue else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
                         text = "${record.category.label} · ${record.frequency.label} · $timeLabel" +
@@ -965,6 +969,7 @@ private fun PdfExportPanel(
         statusMessage?.let { msg ->
             Surface(
                 color = AppColors.ClinicalBlueContainer,
+                contentColor = AppColors.OnClinicalBlueContainer,
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -972,7 +977,7 @@ private fun PdfExportPanel(
                     text = msg,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0D2E5C),
+                    color = AppColors.OnClinicalBlueContainer,
                     modifier = Modifier.padding(12.dp)
                 )
             }
@@ -1168,7 +1173,7 @@ private fun PdfActionButtons(
             enabled = enabled,
             modifier = Modifier.weight(1f),
             shape = RoundedCornerShape(10.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = AppColors.ClinicalBlue)
+            colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton)
         ) {
             Text("📤 Compartir PDF", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
         }

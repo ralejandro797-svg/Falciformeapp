@@ -29,12 +29,13 @@ import org.alertaycuidado.falciforme.model.WeatherAltitudeSnapshot
 import org.alertaycuidado.falciforme.reminders.ReminderScheduler
 import org.alertaycuidado.falciforme.sos.SosAlertController
 import org.alertaycuidado.falciforme.sos.SosAudioState
+import org.alertaycuidado.falciforme.ui.theme.AppThemeMode
 
 enum class AppTab(val label: String, val iconText: String) {
     SOS("SOS", "🚨"),
     PREVENTION("Escudo", "🛡️"),
     NUTRITION("Nutrición", "💧"),
-    MEDICAL_GUIDE("Guía Médica", "💊"),
+    MEDICAL_GUIDE("Guía", "💊"),
     PROFILE("Mi Ficha", "📋")
 }
 
@@ -52,9 +53,10 @@ data class MainUiState(
     val isSosActive: Boolean = false,
     val isDoctorScreenOpen: Boolean = false,
     val isDisclaimerDialogOpen: Boolean = false,
+    val themeMode: AppThemeMode = AppThemeMode.SYSTEM,
     val newsCatalog: NewsFeedCatalog? = null,
     val homeAltitudeMeters: Double? = null,
-    val lastNewsSyncLabel: String = "Base verificada incluida offline",
+    val lastNewsSyncLabel: String = "Catálogo verificado incluido",
     val isNewsSyncing: Boolean = false,
     val newsSyncMessage: String? = null,
     val weatherSnapshot: WeatherAltitudeSnapshot? = null,
@@ -106,6 +108,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 val checked = recordsRepository.getCheckedChecklistIds()
                 val newsCatalog = connectivityRepository.loadInitialNews()
                 val lastNewsSyncLabel = connectivityRepository.getLastNewsSyncLabel()
+                val themeMode = AppThemeMode.fromStorageKey(recordsRepository.getSetting("theme_mode"))
                 val homeAltitude = connectivityRepository.getHomeAltitudeMeters()
                 val cachedWeather = connectivityRepository.loadCachedWeatherSnapshot()
                 val weatherEval = cachedWeather?.let {
@@ -122,6 +125,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                         painEpisodes = painEpisodes,
                         reminders = reminders,
                         checkedChecklistIds = checked,
+                        themeMode = themeMode,
                         newsCatalog = newsCatalog,
                         homeAltitudeMeters = homeAltitude,
                         lastNewsSyncLabel = lastNewsSyncLabel,
@@ -139,7 +143,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        loadError = err.message ?: "Error al cargar la base clínica offline."
+                        loadError = err.message ?: "Error al cargar la guía clínica."
                     )
                 }
                 if (pendingSosRequest.getAndSet(false)) {
@@ -156,6 +160,13 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setDisclaimerDialogOpen(open: Boolean) {
         _uiState.update { it.copy(isDisclaimerDialogOpen = open) }
+    }
+
+    fun setThemeMode(mode: AppThemeMode) {
+        _uiState.update { it.copy(themeMode = mode) }
+        viewModelScope.launch(Dispatchers.IO) {
+            recordsRepository.setSetting("theme_mode", mode.storageKey)
+        }
     }
 
     fun selectTab(tab: AppTab) {
@@ -280,7 +291,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                     newsCatalog = merged,
                     lastNewsSyncLabel = syncLabel,
                     isNewsSyncing = false,
-                    newsSyncMessage = if (isBackgroundAuto) null else "✅ Noticias actualizadas (${merged.articles.size} artículos guardados offline)."
+                    newsSyncMessage = if (isBackgroundAuto) null else "✅ Noticias al día (${merged.articles.size} artículos)."
                 )
             }
         }.onFailure { err ->
@@ -316,7 +327,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                         weatherSnapshot = snapshot,
                         weatherEvaluation = evaluation,
                         isWeatherLoading = false,
-                        weatherStatusMessage = "✅ Lectura guardada offline (${snapshot.fetchedAtLabel})"
+                        weatherStatusMessage = "✅ Lectura guardada (${snapshot.fetchedAtLabel})"
                     )
                 }
             }.onFailure { err ->

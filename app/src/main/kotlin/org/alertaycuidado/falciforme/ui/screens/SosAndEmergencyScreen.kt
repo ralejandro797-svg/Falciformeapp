@@ -61,7 +61,6 @@ import org.alertaycuidado.falciforme.model.EmergencyCountry
 import org.alertaycuidado.falciforme.model.TrafficLightAlert
 import org.alertaycuidado.falciforme.sos.SosGpsShareSection
 import org.alertaycuidado.falciforme.ui.components.BulletListBlock
-import org.alertaycuidado.falciforme.ui.components.ClinicalDisclaimerBanner
 import org.alertaycuidado.falciforme.ui.components.ExpandableClinicalCard
 import org.alertaycuidado.falciforme.ui.components.SectionHeader
 import org.alertaycuidado.falciforme.ui.theme.AppColors
@@ -92,10 +91,6 @@ fun SosAndEmergencyScreen(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        item {
-            ClinicalDisclaimerBanner(text = catalog.disclaimer)
-        }
-
         item {
             SosControlCard(
                 profile = profile,
@@ -171,6 +166,7 @@ fun SosAndEmergencyScreen(
                 item {
                     Surface(
                         color = AppColors.AmberContainer,
+                        contentColor = AppColors.OnAmberContainer,
                         shape = RoundedCornerShape(12.dp),
                         border = BorderStroke(1.dp, AppColors.AmberAlert.copy(alpha = 0.4f)),
                         modifier = Modifier.fillMaxWidth()
@@ -179,7 +175,7 @@ fun SosAndEmergencyScreen(
                             text = "🩺 ${catalog.spleenIntroRule}",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.Medium,
-                            color = Color(0xFF4E2600),
+                            color = AppColors.OnAmberContainer,
                             modifier = Modifier.padding(12.dp)
                         )
                     }
@@ -226,7 +222,10 @@ private fun SosControlCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = AppColors.SosRedContainer),
+        colors = CardDefaults.cardColors(
+            containerColor = AppColors.SosRedContainer,
+            contentColor = AppColors.OnSosRedContainer
+        ),
         border = BorderStroke(1.5.dp, AppColors.SosRed.copy(alpha = 0.45f))
     ) {
         Column(
@@ -236,16 +235,16 @@ private fun SosControlCard(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "BOTÓN SOS DE CRISIS (100% OFFLINE)",
+                text = "BOTÓN SOS DE CRISIS",
                 fontWeight = FontWeight.ExtraBold,
                 color = AppColors.SosRed,
-                fontSize = 13.sp
+                fontSize = 14.sp
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = "Emite alarma para atraer atención, reproduce mensaje de voz en español y muestra la Tarjeta de Auxilio.",
                 style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFF410002),
+                color = AppColors.OnSosRedContainer,
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(12.dp))
@@ -271,7 +270,7 @@ private fun SosControlCard(
                 text = "País de emergencias (${selectedCountry?.primaryNumber ?: "911"}):",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF410002)
+                color = AppColors.OnSosRedContainer
             )
             Spacer(modifier = Modifier.height(6.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -288,7 +287,7 @@ private fun SosControlCard(
             Button(
                 onClick = onOpenDoctorScreen,
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.ClinicalBlue),
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Text(
@@ -314,7 +313,7 @@ private fun HoldToActivateSosButton(onConfirmed: () -> Unit) {
         modifier = Modifier
             .size(152.dp)
             .clip(CircleShape)
-            .background(if (isHolding) AppColors.SosRedDark else AppColors.SosRed)
+            .background(if (isHolding) AppColors.BrandSosRedPressed else AppColors.BrandTopBarRed)
             .pointerInput(Unit) {
                 detectTapGestures(
                     onPress = {
@@ -383,7 +382,7 @@ private fun SlideToActivateSosControl(onConfirmed: () -> Unit) {
             .fillMaxWidth()
             .height(62.dp)
             .clip(RoundedCornerShape(31.dp))
-            .background(AppColors.SosRed)
+            .background(AppColors.BrandTopBarRed)
             .onSizeChanged { trackWidthPx = it.width.toFloat() }
             .padding(4.dp),
         contentAlignment = Alignment.CenterStart
@@ -549,7 +548,10 @@ private fun ThrombosisGuideContent(catalog: EmergencyCatalog) {
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp),
-            colors = CardDefaults.cardColors(containerColor = AppColors.SafeGreenContainer)
+            colors = CardDefaults.cardColors(
+                containerColor = AppColors.SafeGreenContainer,
+                contentColor = AppColors.OnSafeGreenContainer
+            )
         ) {
             Column(
                 modifier = Modifier.padding(14.dp),
@@ -559,12 +561,13 @@ private fun ThrombosisGuideContent(catalog: EmergencyCatalog) {
                     heading = "Prevención práctica y seguimiento",
                     items = guide.preventionTips,
                     headingColor = AppColors.SafeGreen,
-                    bulletPrefix = "✓"
+                    bulletPrefix = "✓",
+                    textColor = AppColors.OnSafeGreenContainer
                 )
                 Text(
                     text = guide.ashAnticoagulationNote,
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF103A13)
+                    color = AppColors.OnSafeGreenContainer
                 )
             }
         }

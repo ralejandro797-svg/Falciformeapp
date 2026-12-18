@@ -64,6 +64,7 @@ fun LabTrendsAndGuidancePanel(
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Surface(
             color = AppColors.ClinicalBlueContainer,
+            contentColor = AppColors.OnClinicalBlueContainer,
             shape = RoundedCornerShape(12.dp),
             border = BorderStroke(1.dp, AppColors.ClinicalBlue.copy(alpha = 0.35f)),
             modifier = Modifier.fillMaxWidth()
@@ -72,7 +73,7 @@ fun LabTrendsAndGuidancePanel(
                 text = "📊 Orientación educativa de laboratorio: estas gráficas y notas preparan preguntas para tu consulta. NO diagnostican ni autorizan cambiar dosis por cuenta propia.",
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
-                color = Color(0xFF0D2E5C),
+                color = AppColors.OnClinicalBlueContainer,
                 modifier = Modifier.padding(12.dp)
             )
         }
@@ -165,6 +166,12 @@ private fun LabTrendChartCanvas(series: LabTrendSeries) {
             )
         }
 
+        val gridColor = MaterialTheme.colorScheme.outlineVariant
+        val refGreen = AppColors.SafeGreen
+        val alertRed = AppColors.SosRed
+        val lineBlue = AppColors.ClinicalBlue
+        val dotCenterBg = MaterialTheme.colorScheme.surface
+
         Canvas(
             modifier = Modifier
                 .fillMaxWidth()
@@ -184,7 +191,6 @@ private fun LabTrendChartCanvas(series: LabTrendSeries) {
             }
 
             // Rejilla sutil horizontal
-            val gridColor = Color(0xFFE0E3EB)
             listOf(0f, 0.5f, 1f).forEach { frac ->
                 val y = padY + usableH * frac
                 drawLine(
@@ -199,7 +205,7 @@ private fun LabTrendChartCanvas(series: LabTrendSeries) {
             series.primaryReferenceValue?.let { ref ->
                 val refY = yFor(ref)
                 drawLine(
-                    color = Color(0xFF1B5E20),
+                    color = refGreen,
                     start = Offset(0f, refY),
                     end = Offset(w, refY),
                     strokeWidth = 3.5f,
@@ -209,7 +215,7 @@ private fun LabTrendChartCanvas(series: LabTrendSeries) {
             series.alertThresholdValue?.let { alert ->
                 val alertY = yFor(alert)
                 drawLine(
-                    color = Color(0xFFC62828),
+                    color = alertRed,
                     start = Offset(0f, alertY),
                     end = Offset(w, alertY),
                     strokeWidth = 3.5f,
@@ -228,7 +234,7 @@ private fun LabTrendChartCanvas(series: LabTrendSeries) {
 
             for (i in 0 until coords.size - 1) {
                 drawLine(
-                    color = Color(0xFF0D47A1),
+                    color = lineBlue,
                     start = coords[i],
                     end = coords[i + 1],
                     strokeWidth = 6f,
@@ -238,12 +244,12 @@ private fun LabTrendChartCanvas(series: LabTrendSeries) {
 
             coords.forEach { pt ->
                 drawCircle(
-                    color = Color.White,
+                    color = dotCenterBg,
                     radius = 11f,
                     center = pt
                 )
                 drawCircle(
-                    color = Color(0xFF0D47A1),
+                    color = lineBlue,
                     radius = 7.5f,
                     center = pt
                 )

@@ -3,10 +3,13 @@ package org.alertaycuidado.falciforme.ui.screens
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -23,6 +26,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.alertaycuidado.falciforme.data.local.CareReminderRecord
@@ -35,12 +40,15 @@ import org.alertaycuidado.falciforme.sos.SosAudioState
 import org.alertaycuidado.falciforme.ui.AppTab
 import org.alertaycuidado.falciforme.ui.MainUiState
 import org.alertaycuidado.falciforme.ui.theme.AppColors
+import org.alertaycuidado.falciforme.ui.theme.AppThemeMode
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainAppScreen(
     uiState: MainUiState,
     sosAudioState: SosAudioState,
+    isDarkTheme: Boolean = false,
+    onSetThemeMode: (AppThemeMode) -> Unit = {},
     onAcceptDisclaimer: () -> Unit,
     onOpenDisclaimerDialog: (Boolean) -> Unit,
     onSelectTab: (AppTab) -> Unit,
@@ -75,7 +83,7 @@ fun MainAppScreen(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 CircularProgressIndicator()
                 Spacer(modifier = Modifier.height(12.dp))
-                Text("Cargando guía clínica offline...")
+                Text("Cargando guía clínica...")
             }
         }
         return
@@ -129,26 +137,48 @@ fun MainAppScreen(
                         Text(
                             text = "Alerta y Cuidado Falciforme",
                             fontWeight = FontWeight.ExtraBold,
-                            fontSize = 17.sp
+                            fontSize = 15.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = "Guía gratuita offline · México y LatAm",
+                            text = "Guía gratuita · México y LatAm",
                             fontSize = 11.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                             color = Color(0xFFFFEBEE)
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppColors.SosRed,
+                    containerColor = AppColors.BrandTopBarRed,
                     titleContentColor = Color.White,
                     actionIconContentColor = Color.White
                 ),
                 actions = {
-                    TextButton(onClick = onOpenDoctorScreen) {
-                        Text("🩺 Médico", color = Color.White, fontWeight = FontWeight.Bold)
+                    TextButton(
+                        onClick = {
+                            onSetThemeMode(if (isDarkTheme) AppThemeMode.LIGHT else AppThemeMode.DARK)
+                        },
+                        contentPadding = PaddingValues(horizontal = 6.dp)
+                    ) {
+                        Text(
+                            text = if (isDarkTheme) "☀️" else "🌙",
+                            fontSize = 16.sp,
+                            color = Color.White
+                        )
                     }
-                    TextButton(onClick = { onOpenDisclaimerDialog(true) }) {
-                        Text("ℹ️ Aviso", color = Color(0xFFFFCDD2))
+                    TextButton(
+                        onClick = onOpenDoctorScreen,
+                        contentPadding = PaddingValues(horizontal = 6.dp)
+                    ) {
+                        Text("🩺 Médico", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    }
+                    TextButton(
+                        onClick = { onOpenDisclaimerDialog(true) },
+                        contentPadding = PaddingValues(horizontal = 6.dp)
+                    ) {
+                        Text("ℹ️ Aviso", color = Color(0xFFFFEBEE), fontSize = 12.sp)
                     }
                 }
             )
@@ -219,6 +249,8 @@ fun MainAppScreen(
                     transfusions = uiState.transfusions,
                     painEpisodes = uiState.painEpisodes,
                     reminders = uiState.reminders,
+                    themeMode = uiState.themeMode,
+                    onSetThemeMode = onSetThemeMode,
                     totalUnits = uiState.totalTransfusedUnits,
                     riskWindow = uiState.latestTransfusionRiskWindow,
                     onSaveProfile = onSaveProfile,
@@ -253,8 +285,10 @@ fun MainAppScreen(
                     text = "Esta aplicación es una guía educativa y de registro personal creada sin fines de lucro para apoyar a familias y pacientes con Enfermedad de Células Falciformes.\n\n" +
                         "• NO diagnostica enfermedades ni receta dosis individualizadas.\n" +
                         "• Cada persona es distinta según su genotipo (SS, SC, Sβ⁰, Sβ⁺) y factores propios; todo tratamiento o ajuste debe validarse con su hematólogo.\n" +
-                        "• Tus datos médicos se guardan 100% dentro de este teléfono y jamás se envían a internet. La red solo se usa si consultas Noticias oficiales o el Radar de Clima/Altitud (enviando únicamente las coordenadas o ciudad elegida a Open-Meteo, nunca datos clínicos).\n" +
-                        "• Ante fiebre ≥ 38.3 °C, dificultad para respirar, dedo/mano/pie hinchado o signos de coágulo/ACV, acuda de inmediato a Urgencias."
+                        "• Tus datos médicos se guardan 100% dentro de este teléfono y funcionan sin internet (offline). La red solo se usa si consultas Noticias oficiales o el Radar de Clima/Altitud (enviando únicamente las coordenadas o ciudad elegida a Open-Meteo, nunca datos clínicos).\n" +
+                        "• Ante fiebre ≥ 38.3 °C, dificultad para respirar, dedo/mano/pie hinchado o signos de coágulo/ACV, acuda de inmediato a Urgencias.",
+                    textAlign = TextAlign.Justify,
+                    modifier = Modifier.verticalScroll(rememberScrollState())
                 )
             },
             confirmButton = {

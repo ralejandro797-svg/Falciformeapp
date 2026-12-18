@@ -49,6 +49,7 @@ import org.alertaycuidado.falciforme.domain.Phase4LabGuidanceEngine
 import org.alertaycuidado.falciforme.domain.TransfusionRiskWindow
 import org.alertaycuidado.falciforme.ui.components.SectionHeader
 import org.alertaycuidado.falciforme.ui.theme.AppColors
+import org.alertaycuidado.falciforme.ui.theme.AppThemeMode
 import java.util.Locale
 
 private enum class ProfileSubTab(val label: String) {
@@ -71,6 +72,8 @@ fun PatientProfileAndLabsScreen(
     transfusions: List<TransfusionRecord>,
     painEpisodes: List<PainEpisodeRecord> = emptyList(),
     reminders: List<CareReminderRecord> = emptyList(),
+    themeMode: AppThemeMode = AppThemeMode.SYSTEM,
+    onSetThemeMode: (AppThemeMode) -> Unit = {},
     totalUnits: Int,
     riskWindow: TransfusionRiskWindow?,
     onSaveProfile: (PatientProfile) -> Unit,
@@ -95,6 +98,7 @@ fun PatientProfileAndLabsScreen(
         item {
             Surface(
                 color = AppColors.SafeGreenContainer,
+                contentColor = AppColors.OnSafeGreenContainer,
                 shape = RoundedCornerShape(12.dp),
                 border = BorderStroke(1.dp, AppColors.SafeGreen.copy(alpha = 0.35f)),
                 modifier = Modifier.fillMaxWidth()
@@ -103,9 +107,32 @@ fun PatientProfileAndLabsScreen(
                     text = "🔒 Privacidad 100% Local: Tu ficha clínica, análisis, transfusiones y bitácora se guardan únicamente en este teléfono y jamás salen a internet. Las consultas opcionales de Noticias oficiales o Clima/Altitud nunca envían datos médicos ni personales.",
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Medium,
-                    color = Color(0xFF103A13),
+                    color = AppColors.OnSafeGreenContainer,
                     modifier = Modifier.padding(12.dp)
                 )
+            }
+        }
+
+        item {
+            LazyRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                item {
+                    Text(
+                        text = "Tema:",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                items(AppThemeMode.entries) { mode ->
+                    FilterChip(
+                        selected = themeMode == mode,
+                        onClick = { onSetThemeMode(mode) },
+                        label = { Text(mode.label) }
+                    )
+                }
             }
         }
 
@@ -200,6 +227,7 @@ fun PatientProfileAndLabsScreen(
                     item {
                         Surface(
                             color = AppColors.SosRedContainer,
+                            contentColor = AppColors.OnSosRedContainer,
                             shape = RoundedCornerShape(12.dp),
                             border = BorderStroke(1.5.dp, AppColors.SosRed),
                             modifier = Modifier.fillMaxWidth()
@@ -208,7 +236,7 @@ fun PatientProfileAndLabsScreen(
                                 text = "⚠️ Ventana de vigilancia post-transfusión (${riskWindow.daysSinceTransfusion} días desde ${riskWindow.lastDateFormatted}): si aparece fiebre, dolor agudo, palidez o orina oscura en los primeros 21 días, acudir a Urgencias e informar la fecha de transfusión.",
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF410002),
+                                color = AppColors.OnSosRedContainer,
                                 modifier = Modifier.padding(12.dp)
                             )
                         }
@@ -217,6 +245,7 @@ fun PatientProfileAndLabsScreen(
                 item {
                     Surface(
                         color = AppColors.ClinicalBlueContainer,
+                        contentColor = AppColors.OnClinicalBlueContainer,
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -224,7 +253,7 @@ fun PatientProfileAndLabsScreen(
                             text = "Resumen acumulado: ${transfusions.size} transfusiones · $totalUnits unidades registradas (útil para vigilar ferritina y quelación de hierro).",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF0D2E5C),
+                            color = AppColors.OnClinicalBlueContainer,
                             modifier = Modifier.padding(12.dp)
                         )
                     }
@@ -477,7 +506,7 @@ private fun BasalProfileEditor(
                     savedToast = true
                 },
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.SafeGreen)
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidGreenButton)
             ) {
                 Text("💾 Guardar Ficha en el Teléfono", color = Color.White, fontWeight = FontWeight.Bold)
             }
@@ -750,13 +779,14 @@ private fun LabHistoryCard(
             if (deltaText != null) {
                 Surface(
                     color = AppColors.ClinicalBlueContainer,
+                    contentColor = AppColors.OnClinicalBlueContainer,
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
                         text = deltaText,
                         style = MaterialTheme.typography.labelSmall,
-                        color = Color(0xFF0D2E5C),
+                        color = AppColors.OnClinicalBlueContainer,
                         modifier = Modifier.padding(8.dp)
                     )
                 }
@@ -899,7 +929,7 @@ private fun TransfusionEntryForm(onAddTransfusion: (TransfusionRecord) -> Unit) 
                         hadReaction = false; reactionNotes = ""; expanded = false
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SosRed)
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidRedButton)
                 ) {
                     Text("Guardar Transfusión", color = Color.White)
                 }

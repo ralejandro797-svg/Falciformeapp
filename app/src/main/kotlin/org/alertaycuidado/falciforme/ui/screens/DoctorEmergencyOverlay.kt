@@ -56,7 +56,7 @@ fun DoctorEmergencyOverlay(
     ) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            color = AppColors.ClinicalBlue
+            color = AppColors.SolidBlueButton
         ) {
             Row(
                 modifier = Modifier
@@ -98,6 +98,7 @@ fun DoctorEmergencyOverlay(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     color = AppColors.SosRedContainer,
+                    contentColor = AppColors.OnSosRedContainer,
                     shape = RoundedCornerShape(12.dp),
                     border = BorderStroke(2.dp, AppColors.SosRed)
                 ) {
@@ -111,7 +112,7 @@ fun DoctorEmergencyOverlay(
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = "Última transfusión registrada hace ${transfusionRiskWindow.daysSinceTransfusion} días (${transfusionRiskWindow.lastDateFormatted}). Si acude con dolor, fiebre, orina oscura o caída de Hb por debajo de su nivel pre-transfusional, sospechar Reacción Hemolítica Transfusional Tardía / Síndrome de Hiperhemólisis antes de volver a transfundir (ASH 2020).",
-                            color = Color(0xFF410002),
+                            color = AppColors.OnSosRedContainer,
                             fontSize = 13.sp
                         )
                     }
@@ -142,6 +143,7 @@ fun DoctorEmergencyOverlay(
                     ClinicalDataRow("Genotipo", profile.genotype.ifBlank { "No especificado" })
                     Surface(
                         color = AppColors.AmberContainer,
+                        contentColor = AppColors.OnAmberContainer,
                         shape = RoundedCornerShape(8.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -149,7 +151,7 @@ fun DoctorEmergencyOverlay(
                             text = "★ HEMOGLOBINA BASAL EN ESTADO SANO: ${profile.baselineHbGdl.ifBlank { "No registrada" }} g/dL" +
                                 if (profile.baselineHbDate.isNotBlank()) " (${profile.baselineHbDate})" else "",
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF5D2900),
+                            color = AppColors.OnAmberContainer,
                             fontSize = 13.sp,
                             modifier = Modifier.padding(8.dp)
                         )
@@ -194,7 +196,7 @@ fun DoctorEmergencyOverlay(
                     if (profile.hematologistPhone.isNotBlank()) {
                         Button(
                             onClick = { dialPhoneNumber(context, profile.hematologistPhone) },
-                            colors = ButtonDefaults.buttonColors(containerColor = AppColors.TealSupport),
+                            colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidTealButton),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text("📞 Llamar a Hematólogo Tratante", color = Color.White)

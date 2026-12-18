@@ -29,7 +29,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.alertaycuidado.falciforme.model.EnvironmentalEvaluation
@@ -37,7 +36,6 @@ import org.alertaycuidado.falciforme.model.LatAmPresetCity
 import org.alertaycuidado.falciforme.model.StagesClimateTravelCatalog
 import org.alertaycuidado.falciforme.model.WeatherAltitudeSnapshot
 import org.alertaycuidado.falciforme.ui.components.BulletListBlock
-import org.alertaycuidado.falciforme.ui.components.ClinicalDisclaimerBanner
 import org.alertaycuidado.falciforme.ui.components.ExpandableClinicalCard
 import org.alertaycuidado.falciforme.ui.components.SectionHeader
 import org.alertaycuidado.falciforme.ui.theme.AppColors
@@ -76,10 +74,6 @@ fun PreventionAndStagesScreen(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        item {
-            ClinicalDisclaimerBanner(text = catalog.disclaimer)
-        }
-
         item {
             SectionHeader(
                 title = "Escudo Preventivo Cotidiano",
@@ -186,6 +180,7 @@ fun PreventionAndStagesScreen(
                 item {
                     Surface(
                         color = AppColors.AmberContainer,
+                        contentColor = AppColors.OnAmberContainer,
                         shape = RoundedCornerShape(12.dp),
                         border = BorderStroke(1.dp, AppColors.AmberAlert.copy(alpha = 0.4f)),
                         modifier = Modifier.fillMaxWidth()
@@ -195,13 +190,13 @@ fun PreventionAndStagesScreen(
                                 text = "🌎 Tamiz Neonatal en México y América Latina",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF4E2600)
+                                color = AppColors.OnAmberContainer
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = catalog.neonatalScreeningLatAmNote,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = Color(0xFF4E2600)
+                                color = AppColors.OnAmberContainer
                             )
                         }
                     }
@@ -226,6 +221,7 @@ fun PreventionAndStagesScreen(
                 item {
                     Surface(
                         color = AppColors.AmberContainer,
+                        contentColor = AppColors.OnAmberContainer,
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -233,7 +229,7 @@ fun PreventionAndStagesScreen(
                             text = "🏔️ ${alt.intro}",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.Medium,
-                            color = Color(0xFF4E2600),
+                            color = AppColors.OnAmberContainer,
                             modifier = Modifier.padding(12.dp)
                         )
                     }
@@ -315,6 +311,7 @@ fun PreventionAndStagesScreen(
                 item {
                     Surface(
                         color = AppColors.SosRedContainer,
+                        contentColor = AppColors.OnSosRedContainer,
                         shape = RoundedCornerShape(12.dp),
                         border = BorderStroke(1.dp, AppColors.SosRed.copy(alpha = 0.4f)),
                         modifier = Modifier.fillMaxWidth()
@@ -323,7 +320,7 @@ fun PreventionAndStagesScreen(
                             text = "⚠️ ${travel.preTravelTwoWeekRule}",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF410002),
+                            color = AppColors.OnSosRedContainer,
                             modifier = Modifier.padding(12.dp)
                         )
                     }

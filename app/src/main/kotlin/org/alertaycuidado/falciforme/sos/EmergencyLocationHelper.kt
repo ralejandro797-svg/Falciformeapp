@@ -299,9 +299,14 @@ fun SosGpsShareSection(
         }
     }
 
+    val cardBg = if (compact) MaterialTheme.colorScheme.surface else AppColors.ClinicalBlueContainer
+    val cardFg = if (compact) MaterialTheme.colorScheme.onSurface else AppColors.OnClinicalBlueContainer
+    val mutedFg = if (compact) MaterialTheme.colorScheme.onSurfaceVariant else AppColors.OnClinicalBlueContainer.copy(alpha = 0.82f)
+
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = if (compact) Color.White else AppColors.ClinicalBlueContainer,
+        color = cardBg,
+        contentColor = cardFg,
         shape = RoundedCornerShape(12.dp)
     ) {
         Column(modifier = Modifier.padding(if (compact) 10.dp else 12.dp)) {
@@ -313,14 +318,14 @@ fun SosGpsShareSection(
                 },
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF0D2E5C)
+                color = cardFg
             )
             if (!compact) {
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = "Funciona incluso sin internet vía SMS. Si el GPS no responde en 3.5 s, envía la alerta clínica de inmediato.",
                     fontSize = 11.sp,
-                    color = Color(0xFF28466E)
+                    color = mutedFg
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
@@ -333,7 +338,7 @@ fun SosGpsShareSection(
                     enabled = !isFetching,
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(10.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1B5E20))
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidGreenButton)
                 ) {
                     Text(
                         text = if (isFetching) "Buscando..." else "💬 WhatsApp + GPS",
@@ -361,7 +366,7 @@ fun SosGpsShareSection(
                 Text(
                     text = note,
                     fontSize = 11.sp,
-                    color = Color(0xFF0D2E5C),
+                    color = cardFg,
                     fontWeight = FontWeight.Medium
                 )
             }

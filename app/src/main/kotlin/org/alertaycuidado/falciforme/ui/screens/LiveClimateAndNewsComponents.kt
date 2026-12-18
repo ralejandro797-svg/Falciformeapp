@@ -116,7 +116,7 @@ fun LiveWeatherAltitudeRadarPanel(
                     color = AppColors.ClinicalBlue
                 )
                 Text(
-                    text = "Consulta gratuita y sin cuenta. Detecta altitud (> 1,500 m), frío (< 16 °C), cambios bruscos y calor extremo; la última lectura queda guardada offline. Al consultar solo se envían las coordenadas o la ciudad elegida a Open-Meteo (nunca datos personales ni médicos).",
+                    text = "Consulta gratuita y sin cuenta. Detecta altitud (> 1,500 m), frío (< 16 °C), cambios bruscos y calor extremo; la última lectura queda guardada en tu teléfono. Al consultar solo se envían las coordenadas o la ciudad elegida a Open-Meteo (nunca datos personales ni médicos).",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -137,7 +137,7 @@ fun LiveWeatherAltitudeRadarPanel(
                     enabled = !isLoading,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.ClinicalBlue)
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton)
                 ) {
                     Text(
                         text = if (isLoading) "Consultando Open-Meteo..." else "📍 Revisar con mi ubicación GPS actual",
@@ -241,16 +241,38 @@ private fun WeatherSnapshotSummaryCard(
     onSetHomeAltitude: () -> Unit,
     onClearHomeAltitude: () -> Unit
 ) {
-    val (bgColor, borderColor, levelTag) = when (overallLevel) {
-        "ROJO" -> Triple(AppColors.SosRedContainer, AppColors.SosRed, "🔴 PRECAUCIÓN ALTA")
-        "AMARILLO" -> Triple(AppColors.AmberContainer, AppColors.AmberAlert, "🟡 VIGILANCIA PREVENTIVA")
-        else -> Triple(AppColors.SafeGreenContainer, AppColors.SafeGreen, "🟢 CONDICIÓN FAVORABLE")
+    val bgColor: Color
+    val onBgColor: Color
+    val borderColor: Color
+    val levelTag: String
+    when (overallLevel) {
+        "ROJO" -> {
+            bgColor = AppColors.SosRedContainer
+            onBgColor = AppColors.OnSosRedContainer
+            borderColor = AppColors.SosRed
+            levelTag = "🔴 PRECAUCIÓN ALTA"
+        }
+        "AMARILLO" -> {
+            bgColor = AppColors.AmberContainer
+            onBgColor = AppColors.OnAmberContainer
+            borderColor = AppColors.AmberAlert
+            levelTag = "🟡 VIGILANCIA PREVENTIVA"
+        }
+        else -> {
+            bgColor = AppColors.SafeGreenContainer
+            onBgColor = AppColors.OnSafeGreenContainer
+            borderColor = AppColors.SafeGreen
+            levelTag = "🟢 CONDICIÓN FAVORABLE"
+        }
     }
 
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = bgColor),
+        colors = CardDefaults.cardColors(
+            containerColor = bgColor,
+            contentColor = onBgColor
+        ),
         border = BorderStroke(1.5.dp, borderColor)
     ) {
         Column(
@@ -266,6 +288,7 @@ private fun WeatherSnapshotSummaryCard(
                     text = snapshot.locationLabel,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.ExtraBold,
+                    color = onBgColor,
                     modifier = Modifier.weight(1f)
                 )
                 Text(
@@ -278,33 +301,41 @@ private fun WeatherSnapshotSummaryCard(
             Text(
                 text = "🏔️ Altitud: ${snapshot.elevationMeters.toInt()} m s.n.m.  |  🌡️ Actual: ${snapshot.currentTempC} °C (sensación ${snapshot.apparentTempC} °C)",
                 style = MaterialTheme.typography.bodySmall,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.SemiBold,
+                color = onBgColor
             )
             Text(
                 text = "📉 Hoy: mín. ${snapshot.todayMinC} °C / máx. ${snapshot.todayMaxC} °C" +
                     if (snapshot.tomorrowMinC != null && snapshot.tomorrowMaxC != null) {
                         "  ·  Mañana: ${snapshot.tomorrowMinC}–${snapshot.tomorrowMaxC} °C"
                     } else "",
-                style = MaterialTheme.typography.bodySmall
+                style = MaterialTheme.typography.bodySmall,
+                color = onBgColor
             )
             Text(
                 text = "💨 Viento: ${snapshot.windSpeedKmh} km/h  ·  💧 Humedad: ${snapshot.humidityPct}%" +
                     if (snapshot.rainProbMaxPct != null) "  ·  🌧️ Lluvia máx: ${snapshot.rainProbMaxPct}%" else "",
-                style = MaterialTheme.typography.bodySmall
+                style = MaterialTheme.typography.bodySmall,
+                color = onBgColor
             )
             Text(
                 text = "Última lectura guardada: ${snapshot.fetchedAtLabel} (fuente: Open-Meteo)",
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = onBgColor.copy(alpha = 0.8f)
             )
             Spacer(modifier = Modifier.height(4.dp))
             val snapElevInt = snapshot.elevationMeters.toInt()
             if (homeAltitudeMeters == null) {
                 OutlinedButton(
                     onClick = onSetHomeAltitude,
+                    border = BorderStroke(1.dp, borderColor),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("🏠 Vivo aquí (ya estoy aclimatado a $snapElevInt m)")
+                    Text(
+                        text = "🏠 Vivo aquí (ya estoy aclimatado a $snapElevInt m)",
+                        color = onBgColor,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
             } else {
                 Row(
@@ -364,15 +395,6 @@ private fun EnvironmentalAlertCard(alert: EnvironmentalAlert) {
     }
 }
 
-private enum class NewsFilterCategory(val label: String, val code: String?) {
-    ALL("Todas", null),
-    ALERTS("🚨 Alertas", "ALERTA_SEGURIDAD"),
-    CURATIVE("🧬 Terapias Curativas", "TERAPIA_CURATIVA"),
-    NEW_DRUGS("💊 Nuevos Fármacos", "NUEVOS_FARMACOS"),
-    GUIDELINES("🛡️ Guías y Vacunas", "GUIAS_Y_VACUNAS"),
-    ANTI_FRAUD("🔎 Anti-Fraudes", "ANTI_FRAUDE")
-}
-
 fun LazyListScope.verifiedNewsSectionItems(
     newsCatalog: NewsFeedCatalog?,
     lastNewsSyncLabel: String,
@@ -385,6 +407,7 @@ fun LazyListScope.verifiedNewsSectionItems(
             ?: "Escudo Anti-Fraude: ninguna cura milagro reemplaza la atención médica ni las guías oficiales."
         Surface(
             color = AppColors.AmberContainer,
+            contentColor = AppColors.OnAmberContainer,
             shape = RoundedCornerShape(12.dp),
             border = BorderStroke(1.dp, AppColors.AmberAlert),
             modifier = Modifier.fillMaxWidth()
@@ -393,7 +416,7 @@ fun LazyListScope.verifiedNewsSectionItems(
                 text = "🛡️ $banner",
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.SemiBold,
-                color = Color(0xFF4E2600),
+                color = AppColors.OnAmberContainer,
                 modifier = Modifier.padding(12.dp)
             )
         }
@@ -414,8 +437,8 @@ fun LazyListScope.verifiedNewsSectionItems(
             Text("No hay artículos cargados todavía.", style = MaterialTheme.typography.bodySmall)
         }
     } else {
-        item {
-            NewsListWithFilter(articles = articles)
+        items(articles, key = { it.id }) { article ->
+            NewsArticleCard(article = article)
         }
     }
 }
@@ -439,14 +462,14 @@ private fun NewsSyncControlCard(
         ) {
             SectionHeader(
                 title = "Noticias, Avances y Esperanza",
-                subtitle = "$lastNewsSyncLabel · Disponible 100% offline con copia local."
+                subtitle = "$lastNewsSyncLabel · Guardado localmente en tu teléfono."
             )
             Button(
                 onClick = onSyncNewsNow,
                 enabled = !isNewsSyncing,
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(10.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.ClinicalBlue)
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton)
             ) {
                 Text(
                     text = if (isNewsSyncing) "Actualizando..." else "🔄 Buscar actualizaciones oficiales",
@@ -456,7 +479,7 @@ private fun NewsSyncControlCard(
             }
             Text(
                 text = "Fuente oficial verificada: github.com/ralejandro797-svg/Falciformeapp (protegida contra enlaces externos; sin envío de datos del usuario).",
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             if (!newsSyncMessage.isNullOrBlank()) {
@@ -472,71 +495,38 @@ private fun NewsSyncControlCard(
 }
 
 @Composable
-private fun NewsListWithFilter(articles: List<NewsArticle>) {
-    var selectedCategory by rememberSaveable { mutableStateOf(NewsFilterCategory.ALL) }
-    var query by rememberSaveable { mutableStateOf("") }
-
-    val q = query.trim().lowercase()
-    val filtered = articles.filter { art ->
-        val catOk = selectedCategory.code == null || art.categoryCode == selectedCategory.code
-        val qOk = q.isEmpty() ||
-            art.title.lowercase().contains(q) ||
-            art.summary.lowercase().contains(q) ||
-            art.source.lowercase().contains(q)
-        catOk && qOk
+private fun NewsArticleCard(article: NewsArticle) {
+    val accent = when (article.categoryCode) {
+        "ALERTA_SEGURIDAD", "ANTI_FRAUDE" -> AppColors.SosRed
+        "TERAPIA_CURATIVA" -> AppColors.TealSupport
+        "GUIAS_Y_VACUNAS" -> AppColors.SafeGreen
+        else -> AppColors.ClinicalBlue
     }
-
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            label = { Text("Buscar en noticias (ej. Casgevy, OMS, Beyfortus, Oxbryta)") },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true
-        )
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            items(NewsFilterCategory.entries) { cat ->
-                FilterChip(
-                    selected = selectedCategory == cat,
-                    onClick = { selectedCategory = cat },
-                    label = { Text(cat.label) }
-                )
-            }
-        }
-        filtered.forEach { article ->
-            val accent = when (article.categoryCode) {
-                "ALERTA_SEGURIDAD", "ANTI_FRAUDE" -> AppColors.SosRed
-                "TERAPIA_CURATIVA" -> AppColors.TealSupport
-                "GUIAS_Y_VACUNAS" -> AppColors.SafeGreen
-                else -> AppColors.ClinicalBlue
-            }
-            ExpandableClinicalCard(
-                title = article.title,
-                badgeText = "${article.categoryLabel.uppercase()} · ${article.publishedDate}",
-                badgeColor = accent,
-                subtitle = article.summary,
-                initiallyExpanded = article.categoryCode == "ALERTA_SEGURIDAD" || article.categoryCode == "ANTI_FRAUDE",
-                accentBorderColor = accent.copy(alpha = 0.45f)
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    BulletListBlock(
-                        heading = "Puntos clave para familias",
-                        items = article.clinicalBullets,
-                        headingColor = accent
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = if (article.isVerifiedOfficial) {
-                            "✓ Fuente verificada: ${article.source}"
-                        } else {
-                            "Fuente: ${article.source}"
-                        },
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
+    ExpandableClinicalCard(
+        title = article.title,
+        badgeText = "${article.categoryLabel.uppercase()} · ${article.publishedDate}",
+        badgeColor = accent,
+        subtitle = article.summary,
+        initiallyExpanded = article.categoryCode == "ALERTA_SEGURIDAD" || article.categoryCode == "ANTI_FRAUDE",
+        accentBorderColor = accent.copy(alpha = 0.45f)
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            BulletListBlock(
+                heading = "Puntos clave para familias",
+                items = article.clinicalBullets,
+                headingColor = accent
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = if (article.isVerifiedOfficial) {
+                    "✓ Fuente verificada: ${article.source}"
+                } else {
+                    "Fuente: ${article.source}"
+                },
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

@@ -53,7 +53,7 @@ class Phase3ConnectivityRepository(
 
     fun getLastNewsSyncLabel(): String =
         recordsRepository.getSetting(KEY_LAST_NEWS_SYNC_LABEL)
-            ?: "Base verificada incluida offline"
+            ?: "Catálogo verificado incluido"
 
     fun shouldAutoSyncNews(nowMillis: Long = System.currentTimeMillis()): Boolean {
         if (!Phase3ClinicalEvaluator.isValidHttpsFeedUrl(OFFICIAL_NEWS_FEED_URL)) return false
@@ -70,7 +70,7 @@ class Phase3ConnectivityRepository(
 
     fun syncNewsFromRemote(): Result<NewsFeedCatalog> = runCatching {
         if (!isInternetAvailable()) {
-            error("Sin conexión a internet. Se mantiene la copia local de noticias offline.")
+            error("Sin conexión a internet. Se mantiene la copia guardada en tu teléfono.")
         }
 
         val rawJson = try {
@@ -146,7 +146,7 @@ class Phase3ConnectivityRepository(
         val clean = query.trim()
         require(clean.length >= 2) { "Escribe al menos 2 letras para buscar una ciudad." }
         if (!isInternetAvailable()) {
-            error("Sin conexión a internet para buscar ciudades nuevas. Puedes elegir una ciudad rápida o consultar las guías de altitud offline.")
+            error("Sin conexión a internet para buscar ciudades nuevas. Puedes elegir una ciudad rápida o revisar la guía de altitud.")
         }
         val encoded = URLEncoder.encode(clean, "UTF-8")
         val url = "https://geocoding-api.open-meteo.com/v1/search?name=$encoded&count=6&language=es&format=json"

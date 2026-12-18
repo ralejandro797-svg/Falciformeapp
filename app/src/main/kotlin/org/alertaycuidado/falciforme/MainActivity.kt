@@ -6,11 +6,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import org.alertaycuidado.falciforme.ui.AppViewModel
 import org.alertaycuidado.falciforme.ui.screens.MainAppScreen
 import org.alertaycuidado.falciforme.ui.theme.AlertaYCuidadoFalciformeTheme
+import org.alertaycuidado.falciforme.ui.theme.AppThemeMode
 
 class MainActivity : ComponentActivity() {
 
@@ -22,12 +24,20 @@ class MainActivity : ComponentActivity() {
         // Solo al abrir desde el acceso directo (no al rotar la pantalla).
         if (savedInstanceState == null) handleSosShortcut(intent)
         setContent {
-            AlertaYCuidadoFalciformeTheme {
-                val uiState by viewModel.uiState.collectAsState()
-                val sosAudioState by viewModel.sosAudioState.collectAsState()
+            val uiState by viewModel.uiState.collectAsState()
+            val sosAudioState by viewModel.sosAudioState.collectAsState()
+            val systemDark = isSystemInDarkTheme()
+            val effectiveDark = when (uiState.themeMode) {
+                AppThemeMode.SYSTEM -> systemDark
+                AppThemeMode.LIGHT -> false
+                AppThemeMode.DARK -> true
+            }
+            AlertaYCuidadoFalciformeTheme(darkTheme = effectiveDark) {
                 MainAppScreen(
                     uiState = uiState,
                     sosAudioState = sosAudioState,
+                    isDarkTheme = effectiveDark,
+                    onSetThemeMode = viewModel::setThemeMode,
                     onAcceptDisclaimer = viewModel::acceptDisclaimer,
                     onOpenDisclaimerDialog = viewModel::setDisclaimerDialogOpen,
                     onSelectTab = viewModel::selectTab,

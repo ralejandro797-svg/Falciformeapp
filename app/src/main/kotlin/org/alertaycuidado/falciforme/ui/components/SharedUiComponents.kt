@@ -13,9 +13,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -28,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.alertaycuidado.falciforme.ui.theme.AppColors
 
@@ -39,15 +42,18 @@ fun ClinicalDisclaimerBanner(
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = AppColors.ClinicalBlueContainer,
+        contentColor = AppColors.OnClinicalBlueContainer,
         shape = RoundedCornerShape(12.dp),
         border = BorderStroke(1.dp, AppColors.ClinicalBlue.copy(alpha = 0.25f))
     ) {
         Text(
             text = "ℹ️ $text",
             style = MaterialTheme.typography.bodySmall,
-            color = Color(0xFF0D2E5C),
+            color = AppColors.OnClinicalBlueContainer,
             fontWeight = FontWeight.Medium,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 10.dp)
         )
     }
 }
@@ -63,14 +69,17 @@ fun SectionHeader(
             text = title,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.fillMaxWidth()
         )
         if (!subtitle.isNullOrBlank()) {
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Justify,
+                modifier = Modifier.fillMaxWidth()
             )
         }
     }
@@ -132,7 +141,9 @@ fun ExpandableClinicalCard(
                         Text(
                             text = subtitle,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Justify,
+                            modifier = Modifier.fillMaxWidth()
                         )
                     }
                 }
@@ -155,8 +166,9 @@ fun ExpandableClinicalCard(
 fun BulletListBlock(
     heading: String? = null,
     items: List<String>,
-    headingColor: Color = MaterialTheme.colorScheme.onSurface,
-    bulletPrefix: String = "•"
+    headingColor: Color = LocalContentColor.current,
+    bulletPrefix: String = "•",
+    textColor: Color = LocalContentColor.current
 ) {
     if (items.isEmpty()) return
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -165,7 +177,8 @@ fun BulletListBlock(
                 text = heading,
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
-                color = headingColor
+                color = headingColor,
+                modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(4.dp))
         }
@@ -173,18 +186,22 @@ fun BulletListBlock(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 2.dp)
+                    .padding(vertical = 2.dp),
+                verticalAlignment = Alignment.Top
             ) {
                 Text(
-                    text = "$bulletPrefix ",
+                    text = bulletPrefix,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Bold,
-                    color = headingColor
+                    color = headingColor,
+                    modifier = Modifier.width(18.dp)
                 )
                 Text(
                     text = item,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = textColor,
+                    textAlign = TextAlign.Justify,
+                    modifier = Modifier.weight(1f)
                 )
             }
         }

@@ -38,7 +38,6 @@ import org.alertaycuidado.falciforme.domain.ClinicalCalculators
 import org.alertaycuidado.falciforme.model.NutritionAndRemediesCatalog
 import org.alertaycuidado.falciforme.model.RemedyEntry
 import org.alertaycuidado.falciforme.ui.components.BulletListBlock
-import org.alertaycuidado.falciforme.ui.components.ClinicalDisclaimerBanner
 import org.alertaycuidado.falciforme.ui.components.ExpandableClinicalCard
 import org.alertaycuidado.falciforme.ui.components.SectionHeader
 import org.alertaycuidado.falciforme.ui.theme.AppColors
@@ -73,10 +72,6 @@ fun NutritionAndRemediesScreen(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        item {
-            ClinicalDisclaimerBanner(text = catalog.disclaimer)
-        }
-
         item {
             SectionHeader(
                 title = "Nutrición, Hidratación y Remedios",
@@ -213,6 +208,7 @@ fun NutritionAndRemediesScreen(
                             if (!nutrient.cautionNote.isNullOrBlank()) {
                                 Surface(
                                     color = AppColors.SosRedContainer,
+                                    contentColor = AppColors.OnSosRedContainer,
                                     shape = RoundedCornerShape(8.dp),
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
@@ -220,7 +216,7 @@ fun NutritionAndRemediesScreen(
                                         text = "⚠️ ${nutrient.cautionNote}",
                                         style = MaterialTheme.typography.bodySmall,
                                         fontWeight = FontWeight.SemiBold,
-                                        color = Color(0xFF410002),
+                                        color = AppColors.OnSosRedContainer,
                                         modifier = Modifier.padding(8.dp)
                                     )
                                 }
@@ -314,7 +310,10 @@ private fun HydrationCalculatorCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = AppColors.ClinicalBlueContainer),
+        colors = CardDefaults.cardColors(
+            containerColor = AppColors.ClinicalBlueContainer,
+            contentColor = AppColors.OnClinicalBlueContainer
+        ),
         border = BorderStroke(1.dp, AppColors.ClinicalBlue.copy(alpha = 0.4f))
     ) {
         Column(
@@ -337,7 +336,7 @@ private fun HydrationCalculatorCard(
                     text = "¿Bebé menor de 6 meses?",
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF0D2E5C)
+                    color = AppColors.OnClinicalBlueContainer
                 )
                 Switch(
                     checked = isUnderSixMonths,
@@ -366,7 +365,8 @@ private fun HydrationCalculatorCard(
             }
 
             if (result != null) Surface(
-                color = Color.White,
+                color = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.onSurface,
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -396,7 +396,7 @@ private fun HydrationCalculatorCard(
                             text = "${result.normalMinMl} – ${result.normalMaxMl} mL/día (${result.normalGlassesLabel})",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold,
-                            color = Color(0xFF1A1C1E)
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
@@ -409,13 +409,13 @@ private fun HydrationCalculatorCard(
                             text = "${result.specialMinMl} – ${result.specialMaxMl} mL/día (${result.specialGlassesLabel})",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold,
-                            color = Color(0xFF1A1C1E)
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                     Text(
                         text = result.safetyNote,
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF44474E)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
