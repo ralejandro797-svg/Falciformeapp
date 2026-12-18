@@ -17,11 +17,13 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -56,6 +58,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -255,7 +258,8 @@ fun PainEpisodeEntryForm(onAddPainEpisode: (PainEpisodeRecord) -> Unit) {
                 OutlinedTextField(
                     value = timeOfDay,
                     onValueChange = { timeOfDay = it },
-                    label = { Text("Hora aprox. (ej. 18:30)") },
+                    label = { Text("Hora aprox.") },
+                    placeholder = { Text("Ej. 18:30") },
                     modifier = Modifier.weight(1f),
                     singleLine = true
                 )
@@ -373,7 +377,8 @@ fun PainEpisodeEntryForm(onAddPainEpisode: (PainEpisodeRecord) -> Unit) {
             OutlinedTextField(
                 value = actionsAndRelief,
                 onValueChange = { actionsAndRelief = it },
-                label = { Text("Qué ayudó / medidas aplicadas (abrigo, hidratación, plan de su médico)") },
+                label = { Text("Qué ayudó / medidas aplicadas") },
+                placeholder = { Text("Ej. abrigo, hidratación, plan médico") },
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -435,7 +440,12 @@ fun PainEpisodeEntryForm(onAddPainEpisode: (PainEpisodeRecord) -> Unit) {
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton),
                 shape = RoundedCornerShape(12.dp)
             ) {
-                Text("Guardar episodio en bitácora", color = Color.White, fontWeight = FontWeight.Bold)
+                Text(
+                    text = "Guardar episodio en bitácora",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
+                )
             }
         }
     }
@@ -468,10 +478,17 @@ private fun PainEpisodeHistoryCard(
                     text = "$emoji ${episode.episodeDate} · Dolor ${episode.intensity}/10",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = accent
+                    color = accent,
+                    modifier = Modifier.weight(1f)
                 )
+                Spacer(modifier = Modifier.width(8.dp))
                 TextButton(onClick = onDelete) {
-                    Text("Eliminar", color = AppColors.SosRed)
+                    Text(
+                        text = "Eliminar",
+                        color = AppColors.SosRed,
+                        maxLines = 1,
+                        softWrap = false
+                    )
                 }
             }
             Text("• Escala: $label · Zona: ${episode.bodyZone}", style = MaterialTheme.typography.bodySmall)
@@ -747,12 +764,12 @@ private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
                     singleLine = true
                 )
 
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    ReminderCategory.entries.forEach { cat ->
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(ReminderCategory.entries) { cat ->
                         FilterChip(
                             selected = category == cat,
                             onClick = { category = cat },
-                            label = { Text(cat.label) }
+                            label = { Text(cat.label, maxLines = 1, softWrap = false) }
                         )
                     }
                 }
@@ -812,7 +829,8 @@ private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
                 OutlinedTextField(
                     value = note,
                     onValueChange = { note = it },
-                    label = { Text("Nota personal (ej. con comida, llevar análisis)") },
+                    label = { Text("Nota personal (opcional)") },
+                    placeholder = { Text("Ej. con comida, llevar análisis") },
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -836,7 +854,12 @@ private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Programar recordatorio local", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text(
+                        text = "Programar recordatorio local",
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center
+                    )
                 }
             }
         }
@@ -1048,7 +1071,8 @@ private fun PdfExportPanel(
                 OutlinedTextField(
                     value = destinationAltitude,
                     onValueChange = { destinationAltitude = it },
-                    label = { Text("Destino y altitud aprox. (ej. CDMX 2,240 m)") },
+                    label = { Text("Destino y altitud aproximada") },
+                    placeholder = { Text("Ej. CDMX 2,240 m") },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true
                 )
@@ -1063,7 +1087,7 @@ private fun PdfExportPanel(
                     OutlinedTextField(
                         value = airlineOrTransport,
                         onValueChange = { airlineOrTransport = it },
-                        label = { Text("Aerolínea / transporte") },
+                        label = { Text("Transporte / vuelo") },
                         modifier = Modifier.weight(1f),
                         singleLine = true
                     )
@@ -1133,7 +1157,7 @@ private fun PdfExportPanel(
                 OutlinedTextField(
                     value = schoolExtraNotes,
                     onValueChange = { schoolExtraNotes = it },
-                    label = { Text("Indicaciones particulares de la familia (opcional)") },
+                    label = { Text("Indicaciones de la familia (opcional)") },
                     modifier = Modifier.fillMaxWidth()
                 )
                 PdfActionButtons(
@@ -1173,17 +1197,34 @@ private fun PdfActionButtons(
             enabled = enabled,
             modifier = Modifier.weight(1f),
             shape = RoundedCornerShape(10.dp),
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
             colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton)
         ) {
-            Text("📤 Compartir PDF", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Text(
+                text = "📤 Compartir PDF",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                maxLines = 1,
+                softWrap = false,
+                textAlign = TextAlign.Center
+            )
         }
         OutlinedButton(
             onClick = onOpen,
             enabled = enabled,
             modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(10.dp)
+            shape = RoundedCornerShape(10.dp),
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp)
         ) {
-            Text("🖨️ Abrir / Imprimir", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(
+                text = "Ver",
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                softWrap = false,
+                textAlign = TextAlign.Center
+            )
         }
     }
 }
@@ -1199,6 +1240,7 @@ private fun EmptyPhase2Card(message: String) {
             text = message,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Start,
             modifier = Modifier.padding(14.dp)
         )
     }

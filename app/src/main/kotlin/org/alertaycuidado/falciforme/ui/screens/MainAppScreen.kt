@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -160,25 +161,42 @@ fun MainAppScreen(
                         onClick = {
                             onSetThemeMode(if (isDarkTheme) AppThemeMode.LIGHT else AppThemeMode.DARK)
                         },
-                        contentPadding = PaddingValues(horizontal = 6.dp)
+                        modifier = Modifier.defaultMinSize(minWidth = 1.dp),
+                        contentPadding = PaddingValues(horizontal = 5.dp)
                     ) {
                         Text(
                             text = if (isDarkTheme) "☀️" else "🌙",
                             fontSize = 16.sp,
-                            color = Color.White
+                            color = Color.White,
+                            maxLines = 1
                         )
                     }
                     TextButton(
                         onClick = onOpenDoctorScreen,
-                        contentPadding = PaddingValues(horizontal = 6.dp)
+                        modifier = Modifier.defaultMinSize(minWidth = 1.dp),
+                        contentPadding = PaddingValues(horizontal = 5.dp)
                     ) {
-                        Text("🩺 Médico", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        Text(
+                            text = "🩺 Médico",
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                            softWrap = false
+                        )
                     }
                     TextButton(
                         onClick = { onOpenDisclaimerDialog(true) },
-                        contentPadding = PaddingValues(horizontal = 6.dp)
+                        modifier = Modifier.defaultMinSize(minWidth = 1.dp),
+                        contentPadding = PaddingValues(horizontal = 5.dp)
                     ) {
-                        Text("ℹ️ Aviso", color = Color(0xFFFFEBEE), fontSize = 12.sp)
+                        Text(
+                            text = "ℹ️ Aviso",
+                            color = Color(0xFFFFEBEE),
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                            softWrap = false
+                        )
                     }
                 }
             )

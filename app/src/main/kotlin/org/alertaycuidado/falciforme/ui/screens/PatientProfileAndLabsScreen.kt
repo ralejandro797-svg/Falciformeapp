@@ -1,6 +1,7 @@
 package org.alertaycuidado.falciforme.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -37,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.alertaycuidado.falciforme.data.local.CareReminderRecord
 import org.alertaycuidado.falciforme.data.local.LabResultRecord
@@ -116,21 +119,29 @@ fun PatientProfileAndLabsScreen(
         item {
             LazyRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 item {
                     Text(
                         text = "Tema:",
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        softWrap = false
                     )
                 }
                 items(AppThemeMode.entries) { mode ->
                     FilterChip(
                         selected = themeMode == mode,
                         onClick = { onSetThemeMode(mode) },
-                        label = { Text(mode.label) }
+                        label = {
+                            Text(
+                                text = mode.label,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
                     )
                 }
             }
@@ -145,7 +156,13 @@ fun PatientProfileAndLabsScreen(
                     FilterChip(
                         selected = selectedTab == tab,
                         onClick = { selectedTab = tab },
-                        label = { Text(tab.label) }
+                        label = {
+                            Text(
+                                text = tab.label,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
                     )
                 }
             }
@@ -373,7 +390,7 @@ private fun BasalProfileEditor(
                 OutlinedTextField(
                     value = baseHb,
                     onValueChange = { baseHb = it; savedToast = false },
-                    label = { Text("Hb Basal Sana (g/dL)") },
+                    label = { Text("Hb Basal (g/dL)") },
                     modifier = Modifier.weight(1f),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
@@ -381,7 +398,7 @@ private fun BasalProfileEditor(
                 OutlinedTextField(
                     value = baseHbDate,
                     onValueChange = { baseHbDate = it; savedToast = false },
-                    label = { Text("Fecha basal (MM/AAAA)") },
+                    label = { Text("Fecha (MM/AAAA)") },
                     modifier = Modifier.weight(1f),
                     singleLine = true
                 )
@@ -390,7 +407,8 @@ private fun BasalProfileEditor(
             OutlinedTextField(
                 value = phenotype,
                 onValueChange = { phenotype = it; savedToast = false },
-                label = { Text("Grupo Rh y Fenotipo Extendido (C/c, E/e, K)") },
+                label = { Text("Grupo Rh y fenotipo extendido") },
+                placeholder = { Text("Ej. O+, fenotipo C/c, E/e, K") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
             )
@@ -404,13 +422,14 @@ private fun BasalProfileEditor(
             OutlinedTextField(
                 value = meds,
                 onValueChange = { meds = it; savedToast = false },
-                label = { Text("Medicamentos diarios (ej. Hidroxiurea, Penicilina V, Ácido fólico)") },
+                label = { Text("Medicamentos diarios") },
+                placeholder = { Text("Ej. Hidroxiurea, Penicilina V, Ácido fólico") },
                 modifier = Modifier.fillMaxWidth()
             )
             OutlinedTextField(
                 value = painPlan,
                 onValueChange = { painPlan = it; savedToast = false },
-                label = { Text("Plan analgésico basal indicado por su médico") },
+                label = { Text("Plan analgésico basal médico") },
                 modifier = Modifier.fillMaxWidth()
             )
             OutlinedTextField(
@@ -423,7 +442,8 @@ private fun BasalProfileEditor(
             OutlinedTextField(
                 value = riskHistory,
                 onValueChange = { riskHistory = it; savedToast = false },
-                label = { Text("Antecedentes clave (ej. STA previo, secuestro, DTC elevado)") },
+                label = { Text("Antecedentes clínicos clave") },
+                placeholder = { Text("Ej. STA previo, secuestro esplénico, DTC elevado") },
                 modifier = Modifier.fillMaxWidth()
             )
             OutlinedTextField(
@@ -508,7 +528,12 @@ private fun BasalProfileEditor(
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidGreenButton)
             ) {
-                Text("💾 Guardar Ficha en el Teléfono", color = Color.White, fontWeight = FontWeight.Bold)
+                Text(
+                    text = "💾 Guardar Ficha en el Teléfono",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
+                )
             }
 
             if (savedToast) {
@@ -524,7 +549,10 @@ private fun BasalProfileEditor(
                 onClick = onOpenDoctorScreen,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("🩺 Vista previa: Pantalla para el Médico")
+                Text(
+                    text = "🩺 Vista previa: Pantalla para el Médico",
+                    textAlign = TextAlign.Center
+                )
             }
         }
     }
@@ -558,19 +586,28 @@ private fun LabEntryForm(onAddLab: (LabResultRecord) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { expanded = !expanded }
+                    .padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = "➕ Registrar Análisis de Laboratorio",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = AppColors.ClinicalBlue
+                    color = AppColors.ClinicalBlue,
+                    modifier = Modifier.weight(1f)
                 )
-                TextButton(onClick = { expanded = !expanded }) {
-                    Text(if (expanded) "Ocultar" else "Abrir formulario")
-                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = if (expanded) "Cerrar ▲" else "Abrir ▼",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = AppColors.ClinicalBlue,
+                    maxLines = 1,
+                    softWrap = false
+                )
             }
 
             if (expanded) {
@@ -714,7 +751,7 @@ private fun LabEntryForm(onAddLab: (LabResultRecord) -> Unit) {
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Guardar Análisis")
+                    Text("Guardar Análisis", textAlign = TextAlign.Center)
                 }
             }
         }
@@ -754,10 +791,16 @@ private fun LabHistoryCard(
                     text = "📅 ${lab.testDate}",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = AppColors.ClinicalBlue
+                    color = AppColors.ClinicalBlue,
+                    modifier = Modifier.weight(1f)
                 )
                 TextButton(onClick = onDelete) {
-                    Text("Eliminar", color = AppColors.SosRed)
+                    Text(
+                        text = "Eliminar",
+                        color = AppColors.SosRed,
+                        maxLines = 1,
+                        softWrap = false
+                    )
                 }
             }
             val lines = buildList {
@@ -819,19 +862,28 @@ private fun TransfusionEntryForm(onAddTransfusion: (TransfusionRecord) -> Unit) 
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { expanded = !expanded }
+                    .padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = "➕ Registrar Transfusión de Sangre",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = AppColors.SosRed
+                    color = AppColors.SosRed,
+                    modifier = Modifier.weight(1f)
                 )
-                TextButton(onClick = { expanded = !expanded }) {
-                    Text(if (expanded) "Ocultar" else "Abrir formulario")
-                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = if (expanded) "Cerrar ▲" else "Abrir ▼",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = AppColors.SosRed,
+                    maxLines = 1,
+                    softWrap = false
+                )
             }
             if (expanded) {
                 OutlinedTextField(
@@ -891,7 +943,8 @@ private fun TransfusionEntryForm(onAddTransfusion: (TransfusionRecord) -> Unit) 
                     OutlinedTextField(
                         value = reactionNotes,
                         onValueChange = { reactionNotes = it },
-                        label = { Text("Describe la reacción (fiebre, urticaria, orina oscura)") },
+                        label = { Text("Describe la reacción") },
+                        placeholder = { Text("Ej. fiebre, urticaria, orina oscura") },
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -931,7 +984,7 @@ private fun TransfusionEntryForm(onAddTransfusion: (TransfusionRecord) -> Unit) 
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidRedButton)
                 ) {
-                    Text("Guardar Transfusión", color = Color.White)
+                    Text("Guardar Transfusión", color = Color.White, textAlign = TextAlign.Center)
                 }
             }
         }
@@ -962,10 +1015,17 @@ private fun TransfusionHistoryCard(
                     text = "🩸 ${record.transfusionDate} · ${record.transfusionType}",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = AppColors.SosRed
+                    color = AppColors.SosRed,
+                    modifier = Modifier.weight(1f)
                 )
+                Spacer(modifier = Modifier.width(8.dp))
                 TextButton(onClick = onDelete) {
-                    Text("Eliminar", color = AppColors.SosRed)
+                    Text(
+                        text = "Eliminar",
+                        color = AppColors.SosRed,
+                        maxLines = 1,
+                        softWrap = false
+                    )
                 }
             }
             Text("• Unidades: ${record.unitsCount}", style = MaterialTheme.typography.bodySmall)
@@ -1001,6 +1061,7 @@ private fun EmptyRecordCard(message: String) {
             text = message,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Start,
             modifier = Modifier.padding(14.dp)
         )
     }

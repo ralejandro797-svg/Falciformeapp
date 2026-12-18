@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 
 enum class AppThemeMode(val storageKey: String, val label: String) {
-    SYSTEM("SYSTEM", "📱 Automático"),
+    SYSTEM("SYSTEM", "📱 Auto"),
     LIGHT("LIGHT", "☀️ Claro"),
     DARK("DARK", "🌙 Oscuro");
 
@@ -169,9 +169,15 @@ private val DarkColors = darkColorScheme(
 
 private val DefaultTypography = Typography()
 private val AppTypography = DefaultTypography.copy(
-    bodyLarge = DefaultTypography.bodyLarge.copy(textAlign = TextAlign.Justify),
+    titleLarge = DefaultTypography.titleLarge.copy(textAlign = TextAlign.Start),
+    titleMedium = DefaultTypography.titleMedium.copy(textAlign = TextAlign.Start),
+    titleSmall = DefaultTypography.titleSmall.copy(textAlign = TextAlign.Start),
+    bodyLarge = DefaultTypography.bodyLarge.copy(textAlign = TextAlign.Start),
     bodyMedium = DefaultTypography.bodyMedium.copy(textAlign = TextAlign.Justify),
-    bodySmall = DefaultTypography.bodySmall.copy(textAlign = TextAlign.Justify)
+    bodySmall = DefaultTypography.bodySmall.copy(textAlign = TextAlign.Justify),
+    labelLarge = DefaultTypography.labelLarge.copy(textAlign = TextAlign.Start),
+    labelMedium = DefaultTypography.labelMedium.copy(textAlign = TextAlign.Start),
+    labelSmall = DefaultTypography.labelSmall.copy(textAlign = TextAlign.Start)
 )
 
 @Composable

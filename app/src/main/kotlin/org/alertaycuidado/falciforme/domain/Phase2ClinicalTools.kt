@@ -37,7 +37,10 @@ object Phase2ClinicalTools {
         "HN" to "504",
         "BO" to "591",
         "PY" to "595",
-        "UY" to "598"
+        "UY" to "598",
+        "NI" to "505",
+        "CU" to "53",
+        "PR" to "1"
     )
 
     fun buildSosEmergencyMessage(profile: PatientProfile, coordinates: SosCoordinates?): String {

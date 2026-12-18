@@ -2,6 +2,7 @@ package org.alertaycuidado.falciforme.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -13,9 +14,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -26,6 +29,8 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -267,21 +272,18 @@ private fun SosControlCard(
 
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = "País de emergencias (${selectedCountry?.primaryNumber ?: "911"}):",
+                text = "País y teléfono de emergencias:",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
-                color = AppColors.OnSosRedContainer
+                color = AppColors.OnSosRedContainer,
+                textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(6.dp))
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                items(countries, key = { it.code }) { country ->
-                    FilterChip(
-                        selected = country.code == selectedCountry?.code,
-                        onClick = { onSelectCountry(country.code) },
-                        label = { Text("${country.flag} ${country.name} (${country.primaryNumber})") }
-                    )
-                }
-            }
+            EmergencyCountryDropdown(
+                countries = countries,
+                selectedCountry = selectedCountry,
+                onSelectCountry = onSelectCountry
+            )
 
             Spacer(modifier = Modifier.height(10.dp))
             Button(
@@ -293,12 +295,118 @@ private fun SosControlCard(
                 Text(
                     text = "🩺 Pantalla para el Médico de Urgencias",
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = Color.White,
+                    textAlign = TextAlign.Center
                 )
             }
 
             Spacer(modifier = Modifier.height(10.dp))
             SosGpsShareSection(profile = profile, compact = true)
+        }
+    }
+}
+
+@Composable
+private fun EmergencyCountryDropdown(
+    countries: List<EmergencyCountry>,
+    selectedCountry: EmergencyCountry?,
+    onSelectCountry: (String) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val activeCountry = selectedCountry ?: countries.firstOrNull()
+
+    Box(modifier = Modifier.fillMaxWidth()) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .clickable { expanded = true },
+            shape = RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            border = BorderStroke(1.dp, AppColors.SosRed.copy(alpha = 0.45f))
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = if (activeCountry != null) {
+                            "${activeCountry.flag} ${activeCountry.name}"
+                        } else {
+                            "Seleccionar país"
+                        },
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        textAlign = TextAlign.Start
+                    )
+                    if (activeCountry != null && activeCountry.alternateInfo.isNotBlank()) {
+                        Text(
+                            text = activeCountry.alternateInfo,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Start
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Surface(
+                    color = AppColors.SosRedContainer,
+                    contentColor = AppColors.OnSosRedContainer,
+                    shape = RoundedCornerShape(8.dp)
+                ) {
+                    Text(
+                        text = "📞 ${activeCountry?.primaryNumber ?: "911"}  ▼",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = AppColors.SosRed,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                    )
+                }
+            }
+        }
+
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier
+                .fillMaxWidth(0.86f)
+                .heightIn(max = 340.dp)
+        ) {
+            countries.forEach { country ->
+                val isSelected = country.code == activeCountry?.code
+                DropdownMenuItem(
+                    text = {
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = "${country.flag} ${country.name} — 📞 ${country.primaryNumber}",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.SemiBold,
+                                color = if (isSelected) AppColors.SosRed else MaterialTheme.colorScheme.onSurface,
+                                textAlign = TextAlign.Start
+                            )
+                            if (country.alternateInfo.isNotBlank()) {
+                                Text(
+                                    text = country.alternateInfo,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    textAlign = TextAlign.Start
+                                )
+                            }
+                        }
+                    },
+                    onClick = {
+                        expanded = false
+                        onSelectCountry(country.code)
+                    }
+                )
+            }
         }
     }
 }

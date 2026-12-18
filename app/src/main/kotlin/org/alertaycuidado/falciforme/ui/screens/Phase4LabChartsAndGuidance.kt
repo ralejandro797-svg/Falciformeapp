@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.alertaycuidado.falciforme.data.local.LabResultRecord
 import org.alertaycuidado.falciforme.data.local.PatientProfile
@@ -131,6 +132,7 @@ private fun LabTrendChartCanvas(series: LabTrendSeries) {
                 text = "Aún no hay mediciones de ${series.metric.label} registradas para graficar.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Start,
                 modifier = Modifier.padding(12.dp)
             )
         }

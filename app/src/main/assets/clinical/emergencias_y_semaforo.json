@@ -24,7 +24,7 @@
       "flag": "🇲🇽",
       "primaryNumber": "911",
       "spokenNumber": "nueve uno uno",
-      "alternateInfo": "Cruz Roja: 065 / 911"
+      "alternateInfo": "Emergencias Nacionales: 911 · Cruz Roja: 065"
     },
     {
       "code": "CO",
@@ -32,15 +32,7 @@
       "flag": "🇨🇴",
       "primaryNumber": "123",
       "spokenNumber": "uno dos tres",
-      "alternateInfo": "Línea Única de Emergencias · Cruz Roja: 132"
-    },
-    {
-      "code": "CL",
-      "name": "Chile",
-      "flag": "🇨🇱",
-      "primaryNumber": "131",
-      "spokenNumber": "uno tres uno",
-      "alternateInfo": "SAMU (Ambulancias) · Bomberos: 132 · Carabineros: 133"
+      "alternateInfo": "Línea Única de Emergencias: 123 · Cruz Roja: 132"
     },
     {
       "code": "AR",
@@ -48,7 +40,15 @@
       "flag": "🇦🇷",
       "primaryNumber": "107",
       "spokenNumber": "uno cero siete",
-      "alternateInfo": "SAME (Emergencias Médicas) · Emergencias generales: 911"
+      "alternateInfo": "SAME (Emergencias Médicas): 107 · Emergencias: 911"
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "flag": "🇨🇱",
+      "primaryNumber": "131",
+      "spokenNumber": "uno tres uno",
+      "alternateInfo": "SAMU (Ambulancias): 131 · Bomberos: 132 · Carabineros: 133"
     },
     {
       "code": "PE",
@@ -56,7 +56,7 @@
       "flag": "🇵🇪",
       "primaryNumber": "106",
       "spokenNumber": "uno cero seis",
-      "alternateInfo": "SAMU (Atención Médica Móvil) · Bomberos / Ambulancia: 116"
+      "alternateInfo": "SAMU (Atención Médica Móvil): 106 · Bomberos: 116"
     },
     {
       "code": "BR",
@@ -64,15 +64,23 @@
       "flag": "🇧🇷",
       "primaryNumber": "192",
       "spokenNumber": "uno nueve dos",
-      "alternateInfo": "SAMU (Urgencias Médicas) · Bomberos: 193"
+      "alternateInfo": "SAMU (Urgencias Médicas): 192 · Bomberos: 193"
     },
     {
-      "code": "LATAM_911",
-      "name": "Costa Rica, Ecuador, El Salvador, Honduras, Panamá, Rep. Dominicana, Uruguay, Paraguay",
-      "flag": "🌎",
+      "code": "EC",
+      "name": "Ecuador",
+      "flag": "🇪🇨",
       "primaryNumber": "911",
       "spokenNumber": "nueve uno uno",
-      "alternateInfo": "Verificar servicio local de ambulancia en zonas rurales"
+      "alternateInfo": "SIS ECU 911: 911 · Cruz Roja: 131"
+    },
+    {
+      "code": "VE",
+      "name": "Venezuela",
+      "flag": "🇻🇪",
+      "primaryNumber": "911",
+      "spokenNumber": "nueve uno uno",
+      "alternateInfo": "VEN 911 (Sistema Integrado de Emergencias): 911"
     },
     {
       "code": "GT",
@@ -80,7 +88,7 @@
       "flag": "🇬🇹",
       "primaryNumber": "122",
       "spokenNumber": "uno dos dos",
-      "alternateInfo": "Bomberos Voluntarios: 122 · Bomberos Municipales: 123 · Cruz Roja: 125"
+      "alternateInfo": "Bomberos Voluntarios: 122 · Municipales: 123 · Cruz Roja: 125"
     },
     {
       "code": "BO",
@@ -88,7 +96,87 @@
       "flag": "🇧🇴",
       "primaryNumber": "165",
       "spokenNumber": "uno seis cinco",
-      "alternateInfo": "Ambulancias / Emergencias médicas: 165 · Policía / Emergencias: 110 / 911"
+      "alternateInfo": "Ambulancias / Emergencias médicas: 165 · Emergencias: 110 / 911"
+    },
+    {
+      "code": "CR",
+      "name": "Costa Rica",
+      "flag": "🇨🇷",
+      "primaryNumber": "911",
+      "spokenNumber": "nueve uno uno",
+      "alternateInfo": "Sistema de Emergencias 9-1-1 · Cruz Roja: 128"
+    },
+    {
+      "code": "DO",
+      "name": "República Dominicana",
+      "flag": "🇩🇴",
+      "primaryNumber": "911",
+      "spokenNumber": "nueve uno uno",
+      "alternateInfo": "Sistema Nacional de Atención a Emergencias: 911"
+    },
+    {
+      "code": "PA",
+      "name": "Panamá",
+      "flag": "🇵🇦",
+      "primaryNumber": "911",
+      "spokenNumber": "nueve uno uno",
+      "alternateInfo": "SUME (Sistema Único de Manejo de Emergencias): 911"
+    },
+    {
+      "code": "SV",
+      "name": "El Salvador",
+      "flag": "🇸🇻",
+      "primaryNumber": "132",
+      "spokenNumber": "uno tres dos",
+      "alternateInfo": "SEM (Emergencias Médicas): 132 · Emergencias generales: 911"
+    },
+    {
+      "code": "HN",
+      "name": "Honduras",
+      "flag": "🇭🇳",
+      "primaryNumber": "911",
+      "spokenNumber": "nueve uno uno",
+      "alternateInfo": "Sistema Nacional de Emergencias: 911 · Cruz Roja: 195"
+    },
+    {
+      "code": "NI",
+      "name": "Nicaragua",
+      "flag": "🇳🇮",
+      "primaryNumber": "128",
+      "spokenNumber": "uno dos ocho",
+      "alternateInfo": "Cruz Blanca / Ambulancias: 128 · Central de Ambulancias: 102"
+    },
+    {
+      "code": "PY",
+      "name": "Paraguay",
+      "flag": "🇵🇾",
+      "primaryNumber": "141",
+      "spokenNumber": "uno cuatro uno",
+      "alternateInfo": "SEME (Emergencias Médicas): 141 · Emergencias generales: 911"
+    },
+    {
+      "code": "UY",
+      "name": "Uruguay",
+      "flag": "🇺🇾",
+      "primaryNumber": "105",
+      "spokenNumber": "uno cero cinco",
+      "alternateInfo": "SAME (Urgencias Médicas): 105 · Emergencias generales: 911"
+    },
+    {
+      "code": "CU",
+      "name": "Cuba",
+      "flag": "🇨🇺",
+      "primaryNumber": "104",
+      "spokenNumber": "uno cero cuatro",
+      "alternateInfo": "SIUM (Urgencias Médicas / Ambulancias): 104"
+    },
+    {
+      "code": "PR",
+      "name": "Puerto Rico / EE. UU.",
+      "flag": "🇵🇷",
+      "primaryNumber": "911",
+      "spokenNumber": "nueve uno uno",
+      "alternateInfo": "Sistema de Emergencias Médicas: 911"
     }
   ],
   "redAlerts": [
