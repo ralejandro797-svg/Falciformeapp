@@ -1,6 +1,8 @@
 package org.alertaycuidado.falciforme.ui.screens
 
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -44,6 +46,7 @@ import kotlin.math.abs
 import org.alertaycuidado.falciforme.domain.Phase3ClinicalEvaluator
 import org.alertaycuidado.falciforme.model.EnvironmentalAlert
 import org.alertaycuidado.falciforme.model.EnvironmentalEvaluation
+import org.alertaycuidado.falciforme.model.GeneralNewsItem
 import org.alertaycuidado.falciforme.model.LatAmPresetCity
 import org.alertaycuidado.falciforme.model.NewsArticle
 import org.alertaycuidado.falciforme.model.NewsFeedCatalog
@@ -476,7 +479,8 @@ private fun NewsSyncControlCard(
                 Text(
                     text = if (isNewsSyncing) "Actualizando..." else "🔄 Buscar actualizaciones oficiales",
                     color = Color.White,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
                 )
             }
             Text(
@@ -529,6 +533,172 @@ private fun NewsArticleCard(article: NewsArticle) {
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+    }
+}
+
+fun LazyListScope.generalNewsSectionItems(
+    items: List<GeneralNewsItem>,
+    lastSyncLabel: String,
+    isLoading: Boolean,
+    statusMessage: String?,
+    onSyncNow: () -> Unit
+) {
+    item {
+        Surface(
+            color = AppColors.ClinicalBlueContainer,
+            contentColor = AppColors.OnClinicalBlueContainer,
+            shape = RoundedCornerShape(12.dp),
+            border = BorderStroke(1.dp, AppColors.ClinicalBlue.copy(alpha = 0.35f)),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                text = "ℹ️ Noticias Generales: titulares recientes en español sobre futuros medicamentos, tratamientos, ensayos clínicos y actualidad. Son fuentes informativas externas; valida cualquier novedad con tu hematólogo.",
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.Medium,
+                color = AppColors.OnClinicalBlueContainer,
+                modifier = Modifier.padding(12.dp)
+            )
+        }
+    }
+
+    item {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = BorderStroke(1.dp, AppColors.ClinicalBlue.copy(alpha = 0.3f))
+        ) {
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                SectionHeader(
+                    title = "Noticias Generales y Futuros Tratamientos",
+                    subtitle = "$lastSyncLabel · Copia guardada localmente en tu teléfono."
+                )
+                Button(
+                    onClick = onSyncNow,
+                    enabled = !isLoading,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(10.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton)
+                ) {
+                    Text(
+                        text = if (isLoading) "Actualizando..." else "🔄 Actualizar noticias generales",
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center
+                    )
+                }
+                Text(
+                    text = "Fuente pública: Google News en español (no se envía ningún dato personal ni médico).",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                if (!statusMessage.isNullOrBlank()) {
+                    Text(
+                        text = statusMessage,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Medium,
+                        color = AppColors.ClinicalBlue
+                    )
+                }
+            }
+        }
+    }
+
+    if (items.isEmpty()) {
+        item {
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "Aún no hay noticias generales descargadas. Toca \"Actualizar noticias generales\" cuando tengas conexión a internet.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Start,
+                    modifier = Modifier.padding(14.dp)
+                )
+            }
+        }
+    } else {
+        items(items, key = { it.id }) { newsItem ->
+            GeneralNewsCard(item = newsItem)
+        }
+    }
+}
+
+@Composable
+private fun GeneralNewsCard(item: GeneralNewsItem) {
+    val context = LocalContext.current
+    val accent = when {
+        item.topicTag.contains("Génica") -> AppColors.TealSupport
+        item.topicTag.contains("Medicamentos") -> AppColors.SafeGreen
+        else -> AppColors.ClinicalBlue
+    }
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.4f))
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Surface(
+                color = accent.copy(alpha = 0.14f),
+                shape = RoundedCornerShape(8.dp)
+            ) {
+                val badge = if (item.publishedDateIso.isNotBlank()) {
+                    "${item.topicTag} · ${item.publishedDateIso}"
+                } else {
+                    item.topicTag
+                }
+                Text(
+                    text = badge,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = accent,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                )
+            }
+            Text(
+                text = item.title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Start
+            )
+            Text(
+                text = "Medio: ${item.source}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Start
+            )
+            OutlinedButton(
+                onClick = {
+                    runCatching {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(item.linkUrl)).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        context.startActivity(intent)
+                    }
+                },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(10.dp),
+                border = BorderStroke(1.dp, accent.copy(alpha = 0.6f))
+            ) {
+                Text(
+                    text = "🌐 Leer nota completa",
+                    fontWeight = FontWeight.Bold,
+                    color = accent,
+                    textAlign = TextAlign.Center
+                )
+            }
         }
     }
 }

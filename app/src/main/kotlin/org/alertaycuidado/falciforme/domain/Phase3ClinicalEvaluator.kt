@@ -8,10 +8,20 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.alertaycuidado.falciforme.model.EnvironmentalAlert
 import org.alertaycuidado.falciforme.model.EnvironmentalEvaluation
+import org.alertaycuidado.falciforme.model.GeneralNewsItem
 import org.alertaycuidado.falciforme.model.LatAmPresetCity
 import org.alertaycuidado.falciforme.model.NewsFeedCatalog
 import org.alertaycuidado.falciforme.model.WeatherAltitudeSnapshot
+import org.w3c.dom.Element
+import org.xml.sax.InputSource
+import java.io.StringReader
 import java.net.URI
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+import javax.xml.XMLConstants
+import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.math.min
 
 /**
@@ -304,5 +314,107 @@ object Phase3ClinicalEvaluator {
             else -> "VERDE"
         }
         return EnvironmentalEvaluation(overallLevel = overall, alerts = alerts)
+    }
+
+    fun parseGoogleNewsRssXml(rawXml: String, maxItems: Int = 25): List<GeneralNewsItem> {
+        if (rawXml.isBlank() || maxItems <= 0) return emptyList()
+        val factory = DocumentBuilderFactory.newInstance().apply {
+            isNamespaceAware = false
+            isExpandEntityReferences = false
+            runCatching { setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true) }
+            runCatching { setFeature("http://apache.org/xml/features/disallow-doctype-decl", true) }
+            runCatching { setFeature("http://xml.org/sax/features/external-general-entities", false) }
+            runCatching { setFeature("http://xml.org/sax/features/external-parameter-entities", false) }
+            runCatching { setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false) }
+        }
+        val doc = factory.newDocumentBuilder().parse(InputSource(StringReader(rawXml)))
+        val itemNodes = doc.getElementsByTagName("item")
+
+        val rfcFormat = SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss zzz", Locale.US).apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+        }
+        val isoFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+        }
+
+        val parsed = mutableListOf<GeneralNewsItem>()
+        val seenTitles = mutableSetOf<String>()
+
+        for (i in 0 until itemNodes.length) {
+            val elem = itemNodes.item(i) as? Element ?: continue
+            val rawTitle = elem.firstChildText("title").trim()
+            val link = elem.firstChildText("link").trim()
+            val source = elem.firstChildText("source").trim().ifBlank { "Fuente de noticias" }
+            val pubDateRaw = elem.firstChildText("pubDate").trim()
+
+            if (rawTitle.isEmpty() || !isValidHttpsFeedUrl(link)) continue
+
+            val cleanTitle = cleanGoogleNewsTitle(rawTitle, source)
+            val normKey = cleanTitle.lowercase(Locale.US).filter { it.isLetterOrDigit() }
+            if (normKey.isEmpty() || !seenTitles.add(normKey)) continue
+
+            val parsedDate = if (pubDateRaw.isNotEmpty()) {
+                runCatching { rfcFormat.parse(pubDateRaw) }.getOrNull()
+            } else {
+                null
+            }
+            val epoch = parsedDate?.time ?: 0L
+            val isoDate = if (parsedDate != null) isoFormat.format(Date(epoch)) else ""
+            val topic = classifyGeneralNewsTopic(cleanTitle)
+            val itemId = "gnews_${normKey.hashCode().toUInt().toString(16)}"
+
+            parsed.add(
+                GeneralNewsItem(
+                    id = itemId,
+                    title = cleanTitle,
+                    source = source,
+                    publishedDateIso = isoDate,
+                    publishedEpochMillis = epoch,
+                    linkUrl = link,
+                    topicTag = topic
+                )
+            )
+        }
+
+        return parsed
+            .sortedByDescending { it.publishedEpochMillis }
+            .take(maxItems)
+    }
+
+    fun classifyGeneralNewsTopic(title: String): String {
+        val lower = title.lowercase(Locale.forLanguageTag("es-MX"))
+        val geneKeywords = listOf(
+            "génica", "genica", "crispr", "casgevy", "lyfgenia",
+            "edición", "edicion", "trasplante", "médula", "medula",
+            "células madre", "celulas madre", "cura"
+        )
+        if (geneKeywords.any { lower.contains(it) }) {
+            return "🧬 Terapia Génica / Futuro"
+        }
+        val drugKeywords = listOf(
+            "fármaco", "farmaco", "medicamento", "tratamiento", "ensayo",
+            "fase", "fda", "ema", "cofepris", "etavopivat", "mitapivat",
+            "hidroxiurea", "terapia", "molécula", "molecula", "estudio",
+            "investigación", "investigacion", "vacuna"
+        )
+        if (drugKeywords.any { lower.contains(it) }) {
+            return "💊 Futuros Medicamentos y Tratamientos"
+        }
+        return "📰 Noticias Generales"
+    }
+
+    private fun cleanGoogleNewsTitle(rawTitle: String, source: String): String {
+        val suffix = " - $source"
+        return if (source.isNotBlank() && rawTitle.endsWith(suffix, ignoreCase = true)) {
+            rawTitle.dropLast(suffix.length).trim()
+        } else {
+            rawTitle
+        }
+    }
+
+    private fun Element.firstChildText(tagName: String): String {
+        val list = getElementsByTagName(tagName)
+        if (list.length == 0) return ""
+        return list.item(0)?.textContent.orEmpty()
     }
 }

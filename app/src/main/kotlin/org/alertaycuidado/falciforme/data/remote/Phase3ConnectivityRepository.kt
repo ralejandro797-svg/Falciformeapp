@@ -7,6 +7,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.alertaycuidado.falciforme.data.repository.PatientRecordsRepository
 import org.alertaycuidado.falciforme.domain.Phase3ClinicalEvaluator
+import org.alertaycuidado.falciforme.model.GeneralNewsItem
 import org.alertaycuidado.falciforme.model.LatAmPresetCity
 import org.alertaycuidado.falciforme.model.NewsFeedCatalog
 import org.alertaycuidado.falciforme.model.WeatherAltitudeSnapshot
@@ -110,6 +111,49 @@ class Phase3ConnectivityRepository(
         Phase3ClinicalEvaluator.mergeNewsCatalogs(seed, parsed)
     }
 
+    fun getLastGeneralNewsSyncLabel(): String =
+        recordsRepository.getSetting(KEY_LAST_GENERAL_NEWS_SYNC_LABEL)
+            ?: "Sin actualizar aún"
+
+    fun shouldAutoSyncGeneralNews(nowMillis: Long = System.currentTimeMillis()): Boolean {
+        if (!Phase3ClinicalEvaluator.isValidHttpsFeedUrl(GENERAL_NEWS_RSS_URL)) return false
+        if (!isInternetAvailable()) return false
+        if (loadCachedGeneralNews().isEmpty()) return true
+        val lastEpoch = recordsRepository.getSetting(KEY_LAST_GENERAL_NEWS_SYNC_EPOCH)?.toLongOrNull() ?: 0L
+        return (nowMillis - lastEpoch) > SIX_HOURS_MS
+    }
+
+    fun loadCachedGeneralNews(): List<GeneralNewsItem> {
+        val file = cachedGeneralNewsFile()
+        if (!file.exists()) return emptyList()
+        return runCatching {
+            json.decodeFromString<List<GeneralNewsItem>>(file.readText(Charsets.UTF_8))
+        }.getOrDefault(emptyList())
+    }
+
+    fun syncGeneralNewsFromRemote(): Result<List<GeneralNewsItem>> = runCatching {
+        if (!isInternetAvailable()) {
+            error("Sin conexión a internet. Se mantiene la última copia guardada en tu teléfono.")
+        }
+        val rawXml = fetchHttpsText(
+            urlString = GENERAL_NEWS_RSS_URL,
+            acceptHeader = "application/rss+xml, application/xml, text/xml"
+        )
+        val items = Phase3ClinicalEvaluator.parseGoogleNewsRssXml(rawXml, maxItems = 25)
+        require(items.isNotEmpty()) {
+            "No se encontraron noticias recientes en este momento."
+        }
+        val cacheFile = cachedGeneralNewsFile()
+        cacheFile.parentFile?.mkdirs()
+        cacheFile.writeText(json.encodeToString(items), Charsets.UTF_8)
+
+        val now = System.currentTimeMillis()
+        val nowLabel = "Actualizado el ${formatTimestamp(now)}"
+        recordsRepository.setSetting(KEY_LAST_GENERAL_NEWS_SYNC_EPOCH, now.toString())
+        recordsRepository.setSetting(KEY_LAST_GENERAL_NEWS_SYNC_LABEL, nowLabel)
+        items
+    }
+
     fun loadCachedWeatherSnapshot(): WeatherAltitudeSnapshot? {
         val raw = recordsRepository.getSetting(KEY_LAST_WEATHER_JSON) ?: return null
         return runCatching { json.decodeFromString<WeatherAltitudeSnapshot>(raw) }.getOrNull()
@@ -172,15 +216,21 @@ class Phase3ConnectivityRepository(
     private fun cachedNewsFile(): File =
         File(File(appContext.filesDir, "clinical_cache"), "noticias_cache.json")
 
-    private fun fetchHttpsText(urlString: String): String {
+    private fun cachedGeneralNewsFile(): File =
+        File(File(appContext.filesDir, "clinical_cache"), "noticias_generales_cache.json")
+
+    private fun fetchHttpsText(
+        urlString: String,
+        acceptHeader: String = "application/json"
+    ): String {
         val conn = (URL(urlString).openConnection() as? HttpsURLConnection)
             ?: error("Solo se permiten conexiones seguras HTTPS.")
         conn.connectTimeout = 10_000
         conn.readTimeout = 10_000
         conn.requestMethod = "GET"
         conn.instanceFollowRedirects = true
-        conn.setRequestProperty("Accept", "application/json")
-        conn.setRequestProperty("User-Agent", "AlertaYCuidadoFalciforme/1.2 (Android)")
+        conn.setRequestProperty("Accept", acceptHeader)
+        conn.setRequestProperty("User-Agent", "AlertaYCuidadoFalciforme/1.3 (Android)")
 
         try {
             val code = conn.responseCode
@@ -229,11 +279,16 @@ class Phase3ConnectivityRepository(
             "https://raw.githubusercontent.com/ralejandro797-svg/Falciformeapp/main/remote_feed_template/noticias_falciforme.json"
         const val OFFICIAL_NEWS_FEED_ROOT_FALLBACK_URL =
             "https://raw.githubusercontent.com/ralejandro797-svg/Falciformeapp/main/noticias_falciforme.json"
+        const val GENERAL_NEWS_RSS_URL =
+            "https://news.google.com/rss/search?q=%22anemia+falciforme%22+OR+drepanocitosis+OR+%22c%C3%A9lulas+falciformes%22&hl=es-419&gl=MX&ceid=MX:es-419"
         private const val KEY_HOME_ALTITUDE_M = "home_altitude_m"
         private const val KEY_LAST_NEWS_SYNC_EPOCH = "last_news_sync_epoch"
         private const val KEY_LAST_NEWS_SYNC_LABEL = "last_news_sync_label"
+        private const val KEY_LAST_GENERAL_NEWS_SYNC_EPOCH = "last_general_news_sync_epoch"
+        private const val KEY_LAST_GENERAL_NEWS_SYNC_LABEL = "last_general_news_sync_label"
         private const val KEY_LAST_WEATHER_JSON = "last_weather_snapshot_json"
+        private const val SIX_HOURS_MS = 6L * 60L * 60L * 1000L
         private const val TWELVE_HOURS_MS = 12L * 60L * 60L * 1000L
-        private const val MAX_DOWNLOAD_BYTES = 512 * 1024
+        private const val MAX_DOWNLOAD_BYTES = 768 * 1024
     }
 }

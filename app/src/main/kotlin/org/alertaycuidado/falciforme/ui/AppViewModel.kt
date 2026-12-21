@@ -23,6 +23,7 @@ import org.alertaycuidado.falciforme.domain.Phase3ClinicalEvaluator
 import org.alertaycuidado.falciforme.domain.TransfusionRiskWindow
 import org.alertaycuidado.falciforme.model.EmergencyCountry
 import org.alertaycuidado.falciforme.model.EnvironmentalEvaluation
+import org.alertaycuidado.falciforme.model.GeneralNewsItem
 import org.alertaycuidado.falciforme.model.LatAmPresetCity
 import org.alertaycuidado.falciforme.model.NewsFeedCatalog
 import org.alertaycuidado.falciforme.model.WeatherAltitudeSnapshot
@@ -59,6 +60,10 @@ data class MainUiState(
     val lastNewsSyncLabel: String = "Catálogo verificado incluido",
     val isNewsSyncing: Boolean = false,
     val newsSyncMessage: String? = null,
+    val generalNews: List<GeneralNewsItem> = emptyList(),
+    val lastGeneralNewsSyncLabel: String = "Toca actualizar con internet",
+    val isGeneralNewsLoading: Boolean = false,
+    val generalNewsStatusMessage: String? = null,
     val weatherSnapshot: WeatherAltitudeSnapshot? = null,
     val weatherEvaluation: EnvironmentalEvaluation? = null,
     val isWeatherLoading: Boolean = false,
@@ -108,6 +113,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 val checked = recordsRepository.getCheckedChecklistIds()
                 val newsCatalog = connectivityRepository.loadInitialNews()
                 val lastNewsSyncLabel = connectivityRepository.getLastNewsSyncLabel()
+                val cachedGeneralNews = connectivityRepository.loadCachedGeneralNews()
+                val lastGeneralNewsSyncLabel = connectivityRepository.getLastGeneralNewsSyncLabel()
                 val themeMode = AppThemeMode.fromStorageKey(recordsRepository.getSetting("theme_mode"))
                 val homeAltitude = connectivityRepository.getHomeAltitudeMeters()
                 val cachedWeather = connectivityRepository.loadCachedWeatherSnapshot()
@@ -129,12 +136,17 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                         newsCatalog = newsCatalog,
                         homeAltitudeMeters = homeAltitude,
                         lastNewsSyncLabel = lastNewsSyncLabel,
+                        generalNews = cachedGeneralNews,
+                        lastGeneralNewsSyncLabel = lastGeneralNewsSyncLabel,
                         weatherSnapshot = cachedWeather,
                         weatherEvaluation = weatherEval
                     )
                 }
                 if (connectivityRepository.shouldAutoSyncNews()) {
                     syncNewsInternal(isBackgroundAuto = true)
+                }
+                if (connectivityRepository.shouldAutoSyncGeneralNews()) {
+                    syncGeneralNewsInternal(isBackgroundAuto = true)
                 }
                 if (pendingSosRequest.getAndSet(false)) {
                     launch(Dispatchers.Main) { activateSos() }
@@ -271,6 +283,42 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun syncNewsNow() {
         viewModelScope.launch(Dispatchers.IO) {
             syncNewsInternal(isBackgroundAuto = false)
+        }
+    }
+
+    fun syncGeneralNewsNow() {
+        viewModelScope.launch(Dispatchers.IO) {
+            syncGeneralNewsInternal(isBackgroundAuto = false)
+        }
+    }
+
+    private fun syncGeneralNewsInternal(isBackgroundAuto: Boolean) {
+        if (!isBackgroundAuto) {
+            _uiState.update {
+                it.copy(
+                    isGeneralNewsLoading = true,
+                    generalNewsStatusMessage = "Buscando noticias recientes en español..."
+                )
+            }
+        }
+        val result = connectivityRepository.syncGeneralNewsFromRemote()
+        result.onSuccess { items ->
+            val syncLabel = connectivityRepository.getLastGeneralNewsSyncLabel()
+            _uiState.update {
+                it.copy(
+                    generalNews = items,
+                    lastGeneralNewsSyncLabel = syncLabel,
+                    isGeneralNewsLoading = false,
+                    generalNewsStatusMessage = if (isBackgroundAuto) null else "✅ ${items.size} noticias recientes cargadas."
+                )
+            }
+        }.onFailure { err ->
+            _uiState.update {
+                it.copy(
+                    isGeneralNewsLoading = false,
+                    generalNewsStatusMessage = if (isBackgroundAuto) null else "⚠️ ${err.message ?: "No se pudieron actualizar las noticias"}"
+                )
+            }
         }
     }
 

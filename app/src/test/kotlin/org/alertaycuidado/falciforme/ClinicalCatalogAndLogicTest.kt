@@ -540,4 +540,61 @@ class ClinicalCatalogAndLogicTest {
         assertNull(ClinicalCalculators.normalizeValidClinicalDate("2026-12-25", false, today))
         assertEquals("2026-12-25", ClinicalCalculators.normalizeValidClinicalDate("2026-12-25", true, today))
     }
+
+    @Test
+    fun generalNewsRssParser_extractsDeduplicatesClassifiesAndSortsItems() {
+        val sampleRss = """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <rss version="2.0">
+              <channel>
+                <title>Noticias falciformes</title>
+                <item>
+                  <title>Etavopivat avanza en ensayo clínico de anemia falciforme - MedNews</title>
+                  <link>https://news.google.com/rss/articles/item-etavo</link>
+                  <pubDate>Tue, 15 Dec 2026 14:26:14 GMT</pubDate>
+                  <source url="https://mednews.example">MedNews</source>
+                </item>
+                <item>
+                  <title>La terapia génica cura la anemia falciforme en un paciente - Genotipia</title>
+                  <link>https://news.google.com/rss/articles/item-gen</link>
+                  <pubDate>Sun, 20 Dec 2026 02:50:02 GMT</pubDate>
+                  <source url="https://genotipia.example">Genotipia</source>
+                </item>
+                <item>
+                  <title>La terapia génica cura la anemia falciforme en un paciente - OtraFuente</title>
+                  <link>https://news.google.com/rss/articles/item-gen-dup</link>
+                  <pubDate>Sun, 19 Dec 2026 02:50:02 GMT</pubDate>
+                  <source url="https://otra.example">OtraFuente</source>
+                </item>
+                <item>
+                  <title>Enlace inseguro que debe ignorarse - Blog</title>
+                  <link>http://insecure.example/news</link>
+                  <pubDate>Mon, 21 Dec 2026 10:00:00 GMT</pubDate>
+                  <source url="http://insecure.example">Blog</source>
+                </item>
+                <item>
+                  <title>Conmemoran el día mundial de la anemia falciforme - Diario</title>
+                  <link>https://news.google.com/rss/articles/item-general</link>
+                  <pubDate>Fri, 19 Jun 2026 07:00:00 GMT</pubDate>
+                  <source url="https://diario.example">Diario</source>
+                </item>
+              </channel>
+            </rss>
+        """.trimIndent()
+
+        val items = Phase3ClinicalEvaluator.parseGoogleNewsRssXml(sampleRss, maxItems = 10)
+        // 5 entradas: 1 duplicada y 1 sin HTTPS => 3 válidas
+        assertEquals(3, items.size)
+        // Orden cronológico descendente
+        assertEquals("2026-12-20", items[0].publishedDateIso)
+        assertEquals("2026-12-15", items[1].publishedDateIso)
+        assertEquals("2026-06-19", items[2].publishedDateIso)
+        // Limpieza de sufijo " - Fuente"
+        assertEquals("La terapia génica cura la anemia falciforme en un paciente", items[0].title)
+        assertEquals("Genotipia", items[0].source)
+        // Clasificación automática por tema
+        assertTrue(items[0].topicTag.contains("Terapia Génica"))
+        assertTrue(items[1].topicTag.contains("Medicamentos"))
+        assertTrue(items[2].topicTag.contains("Noticias Generales"))
+    }
 }

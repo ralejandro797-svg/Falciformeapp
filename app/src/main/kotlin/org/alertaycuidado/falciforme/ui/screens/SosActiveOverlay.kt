@@ -242,7 +242,10 @@ fun SosActiveOverlay(
             val emergencyPhone = country?.primaryNumber ?: "911"
             val countryName = country?.name ?: "Local"
 
-            if (profile.emergencyContactPhone.isNotBlank()) {
+            val hasEmergencyPhone = profile.emergencyContactPhone.isNotBlank()
+            val hasHematologistPhone = profile.hematologistPhone.isNotBlank()
+
+            if (hasEmergencyPhone) {
                 Button(
                     onClick = { dialPhoneNumber(context, profile.emergencyContactPhone) },
                     modifier = Modifier
@@ -266,7 +269,38 @@ fun SosActiveOverlay(
                         textAlign = TextAlign.Center
                     )
                 }
-            } else {
+            }
+
+            if (hasHematologistPhone) {
+                Button(
+                    onClick = { dialPhoneNumber(context, profile.hematologistPhone) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(54.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidGreenButton)
+                ) {
+                    val hematologistLabel = "🩺 Llamar a " +
+                        profile.hematologistName.ifBlank { "Hematólogo tratante" } +
+                        ": ${profile.hematologistPhone}"
+                    Text(
+                        text = hematologistLabel,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+
+            if (!hasEmergencyPhone || !hasHematologistPhone) {
+                val missingText = when {
+                    !hasEmergencyPhone && !hasHematologistPhone ->
+                        "Tip: Agrega el teléfono de tu familiar de emergencia y de tu hematólogo tratante en 'Mi Ficha → Ficha Basal' para llamarlos en 1 toque desde aquí."
+                    !hasEmergencyPhone ->
+                        "Tip: Agrega el teléfono de tu familiar de emergencia en 'Mi Ficha → Ficha Basal' para llamarlo en 1 toque desde aquí."
+                    else ->
+                        "Tip: Agrega el teléfono de tu hematólogo tratante en 'Mi Ficha → Ficha Basal' para llamarlo en 1 toque desde aquí."
+                }
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     color = AppColors.AmberContainer,
@@ -274,7 +308,7 @@ fun SosActiveOverlay(
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(
-                        text = "Tip: Agrega el teléfono de tu familiar de emergencia en la pestaña 'Mi Ficha' para llamarlo en 1 toque desde aquí.",
+                        text = missingText,
                         fontSize = 12.sp,
                         color = AppColors.OnAmberContainer,
                         modifier = Modifier.padding(10.dp)

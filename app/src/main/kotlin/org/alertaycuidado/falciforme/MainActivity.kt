@@ -61,6 +61,7 @@ class MainActivity : ComponentActivity() {
                     onDeleteReminder = viewModel::deleteReminder,
                     onToggleChecklist = viewModel::toggleChecklistItem,
                     onSyncNewsNow = viewModel::syncNewsNow,
+                    onSyncGeneralNewsNow = viewModel::syncGeneralNewsNow,
                     onSetHomeAltitude = viewModel::setHomeAltitudeFromCurrentSnapshot,
                     onClearHomeAltitude = viewModel::clearHomeAltitude,
                     onFetchWeatherByCoordinates = viewModel::fetchWeatherForCoordinates,

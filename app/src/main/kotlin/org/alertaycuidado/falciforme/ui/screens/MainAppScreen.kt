@@ -77,6 +77,7 @@ fun MainAppScreen(
     onDeleteReminder: (Long) -> Unit = {},
     onToggleChecklist: (String, Boolean) -> Unit,
     onSyncNewsNow: () -> Unit = {},
+    onSyncGeneralNewsNow: () -> Unit = {},
     onSetHomeAltitude: () -> Unit = {},
     onClearHomeAltitude: () -> Unit = {},
     onFetchWeatherByCoordinates: (Double, Double, String) -> Unit = { _, _, _ -> },
@@ -272,7 +273,12 @@ fun MainAppScreen(
                     lastNewsSyncLabel = uiState.lastNewsSyncLabel,
                     isNewsSyncing = uiState.isNewsSyncing,
                     newsSyncMessage = uiState.newsSyncMessage,
-                    onSyncNewsNow = onSyncNewsNow
+                    onSyncNewsNow = onSyncNewsNow,
+                    generalNews = uiState.generalNews,
+                    lastGeneralNewsSyncLabel = uiState.lastGeneralNewsSyncLabel,
+                    isGeneralNewsLoading = uiState.isGeneralNewsLoading,
+                    generalNewsStatusMessage = uiState.generalNewsStatusMessage,
+                    onSyncGeneralNewsNow = onSyncGeneralNewsNow
                 )
 
                 AppTab.PROFILE -> PatientProfileAndLabsScreen(

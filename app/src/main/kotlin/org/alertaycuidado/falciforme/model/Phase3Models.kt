@@ -24,6 +24,17 @@ data class NewsFeedCatalog(
 )
 
 @Serializable
+data class GeneralNewsItem(
+    val id: String,
+    val title: String,
+    val source: String,
+    val publishedDateIso: String,
+    val publishedEpochMillis: Long = 0L,
+    val linkUrl: String,
+    val topicTag: String = "📰 Noticias Generales"
+)
+
+@Serializable
 data class WeatherAltitudeSnapshot(
     val locationLabel: String,
     val latitude: Double,

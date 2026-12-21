@@ -38,6 +38,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import org.alertaycuidado.falciforme.model.GeneralNewsItem
 import org.alertaycuidado.falciforme.model.MedicationEntry
 import org.alertaycuidado.falciforme.model.MedicationsCatalog
 import org.alertaycuidado.falciforme.model.NewsFeedCatalog
@@ -49,6 +50,11 @@ import org.alertaycuidado.falciforme.ui.theme.AppColors
 private enum class GuideMainSection(val label: String) {
     MEDICATIONS("💊 Fármacos y Vacunas"),
     NEWS("📰 Noticias y Esperanza")
+}
+
+private enum class NewsFeedSubTab(val label: String) {
+    VERIFIED("✅ Verificadas"),
+    GENERAL("🌐 Generales")
 }
 
 private enum class MedCategoryFilter(val label: String, val code: String?) {
@@ -71,9 +77,15 @@ fun MedicalGuideAndNewsScreen(
     lastNewsSyncLabel: String = "Catálogo verificado incluido",
     isNewsSyncing: Boolean = false,
     newsSyncMessage: String? = null,
-    onSyncNewsNow: () -> Unit = {}
+    onSyncNewsNow: () -> Unit = {},
+    generalNews: List<GeneralNewsItem> = emptyList(),
+    lastGeneralNewsSyncLabel: String = "Toca actualizar con internet",
+    isGeneralNewsLoading: Boolean = false,
+    generalNewsStatusMessage: String? = null,
+    onSyncGeneralNewsNow: () -> Unit = {}
 ) {
     var mainSection by rememberSaveable { mutableStateOf(GuideMainSection.MEDICATIONS) }
+    var newsSubTab by rememberSaveable { mutableStateOf(NewsFeedSubTab.VERIFIED) }
     var selectedFilter by rememberSaveable { mutableStateOf(MedCategoryFilter.ALL) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
 
@@ -107,13 +119,46 @@ fun MedicalGuideAndNewsScreen(
         }
 
         if (mainSection == GuideMainSection.NEWS) {
-            verifiedNewsSectionItems(
-                newsCatalog = newsCatalog,
-                lastNewsSyncLabel = lastNewsSyncLabel,
-                isNewsSyncing = isNewsSyncing,
-                newsSyncMessage = newsSyncMessage,
-                onSyncNewsNow = onSyncNewsNow
-            )
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    NewsFeedSubTab.entries.forEach { tab ->
+                        FilterChip(
+                            selected = newsSubTab == tab,
+                            onClick = { newsSubTab = tab },
+                            modifier = Modifier.weight(1f),
+                            label = {
+                                Text(
+                                    text = tab.label,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                            }
+                        )
+                    }
+                }
+            }
+            if (newsSubTab == NewsFeedSubTab.VERIFIED) {
+                verifiedNewsSectionItems(
+                    newsCatalog = newsCatalog,
+                    lastNewsSyncLabel = lastNewsSyncLabel,
+                    isNewsSyncing = isNewsSyncing,
+                    newsSyncMessage = newsSyncMessage,
+                    onSyncNewsNow = onSyncNewsNow
+                )
+            } else {
+                generalNewsSectionItems(
+                    items = generalNews,
+                    lastSyncLabel = lastGeneralNewsSyncLabel,
+                    isLoading = isGeneralNewsLoading,
+                    statusMessage = generalNewsStatusMessage,
+                    onSyncNow = onSyncGeneralNewsNow
+                )
+            }
             return@LazyColumn
         }
 
