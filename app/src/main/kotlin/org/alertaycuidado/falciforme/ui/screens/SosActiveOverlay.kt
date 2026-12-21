@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.alertaycuidado.falciforme.data.local.PatientProfile
+import org.alertaycuidado.falciforme.domain.ClinicalCalculators
 import org.alertaycuidado.falciforme.model.EmergencyCountry
 import org.alertaycuidado.falciforme.model.SosConfig
 import org.alertaycuidado.falciforme.sos.SosAudioState
@@ -188,7 +189,9 @@ fun SosActiveOverlay(
                         )
                         val infoParts = buildList {
                             if (profile.nameOrInitials.isNotBlank()) add("Paciente: ${profile.nameOrInitials}")
-                            if (profile.ageYears.isNotBlank()) add("Edad: ${profile.ageYears} años")
+                            if (profile.birthDateIso.isNotBlank() || profile.ageYears.isNotBlank()) {
+                                add("Edad: ${ClinicalCalculators.resolveAgeDisplay(profile.birthDateIso, profile.ageYears)}")
+                            }
                             add("Genotipo: ${profile.genotype}")
                             if (profile.baselineHbGdl.isNotBlank()) add("Hb basal sana: ${profile.baselineHbGdl} g/dL")
                             if (profile.allergies.isNotBlank()) add("Alergias: ${profile.allergies}")

@@ -1,5 +1,7 @@
 package org.alertaycuidado.falciforme.ui.components
 
+import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -21,8 +23,10 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,12 +36,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.alertaycuidado.falciforme.domain.ClinicalCalculators
 import org.alertaycuidado.falciforme.ui.theme.AppColors
+import java.util.Calendar
+import java.util.Locale
 
 @Composable
 fun ClinicalDisclaimerBanner(
@@ -361,6 +369,114 @@ fun SubScreenBackBar(
             }
         }
     }
+}
+
+@Composable
+fun DatePickerOutlinedField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    placeholder: String = "AAAA-MM-DD",
+    isError: Boolean = false,
+    supportingText: String? = null,
+    allowFuture: Boolean = true
+) {
+    val context = LocalContext.current
+    fun openCalendar() {
+        val cal = Calendar.getInstance()
+        val norm = ClinicalCalculators.normalizeValidClinicalDate(value, allowFuture = true)
+        if (norm != null) {
+            val parts = norm.split("-").mapNotNull { it.toIntOrNull() }
+            if (parts.size == 3) {
+                cal.set(parts[0], parts[1] - 1, parts[2])
+            }
+        }
+        val dialog = DatePickerDialog(
+            context,
+            { _, year, month, dayOfMonth ->
+                val formatted = String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, dayOfMonth)
+                onValueChange(formatted)
+            },
+            cal.get(Calendar.YEAR),
+            cal.get(Calendar.MONTH),
+            cal.get(Calendar.DAY_OF_MONTH)
+        )
+        if (!allowFuture) {
+            dialog.datePicker.maxDate = System.currentTimeMillis()
+        }
+        dialog.show()
+    }
+
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label) },
+        placeholder = { Text(placeholder) },
+        isError = isError,
+        supportingText = supportingText?.let { err -> { Text(err) } },
+        trailingIcon = {
+            TextButton(onClick = { openCalendar() }) {
+                Text("📅", fontSize = 18.sp)
+            }
+        },
+        modifier = modifier,
+        singleLine = true
+    )
+}
+
+@Composable
+fun TimePickerOutlinedField(
+    hourText: String,
+    minuteText: String,
+    onTimePicked: (String, String) -> Unit,
+    label: String = "Hora (24 h)",
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val displayValue = run {
+        val h = hourText.trim().toIntOrNull()
+        val m = minuteText.trim().toIntOrNull()
+        if (h != null && m != null) {
+            String.format(Locale.US, "%02d:%02d", h.coerceIn(0, 23), m.coerceIn(0, 59))
+        } else if (hourText.isBlank() && minuteText.isBlank()) {
+            ""
+        } else {
+            "${hourText.trim()}:${minuteText.trim()}"
+        }
+    }
+
+    fun openClock() {
+        val initH = hourText.trim().toIntOrNull()?.coerceIn(0, 23) ?: Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        val initM = minuteText.trim().toIntOrNull()?.coerceIn(0, 59) ?: Calendar.getInstance().get(Calendar.MINUTE)
+        TimePickerDialog(
+            context,
+            { _, selectedHour, selectedMinute ->
+                onTimePicked(
+                    String.format(Locale.US, "%02d", selectedHour),
+                    String.format(Locale.US, "%02d", selectedMinute)
+                )
+            },
+            initH,
+            initM,
+            true
+        ).show()
+    }
+
+    OutlinedTextField(
+        value = displayValue,
+        onValueChange = {},
+        readOnly = true,
+        label = { Text(label) },
+        placeholder = { Text("Toca 🕒") },
+        trailingIcon = {
+            TextButton(onClick = { openClock() }) {
+                Text("🕒", fontSize = 18.sp)
+            }
+        },
+        modifier = modifier.clickable { openClock() },
+        singleLine = true
+    )
 }
 
 fun dialPhoneNumber(context: Context, rawPhone: String) {

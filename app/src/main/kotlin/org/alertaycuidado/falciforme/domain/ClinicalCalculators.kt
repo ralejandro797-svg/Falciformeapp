@@ -25,6 +25,15 @@ data class TransfusionRiskWindow(
     val lastDateFormatted: String
 )
 
+data class PatientAgeInfo(
+    val totalMonths: Int,
+    val years: Int,
+    val remainingMonths: Int,
+    val displayLabel: String,
+    val isUnderSixMonths: Boolean,
+    val recommendedStageId: String
+)
+
 object ClinicalCalculators {
 
     private data class Anchor(
@@ -191,6 +200,60 @@ object ClinicalCalculators {
         if (parseIsoDateUtcMillis(candidate) == null) return null
         if (!allowFuture && candidate > referenceTodayIso) return null
         return candidate
+    }
+
+    fun computeAgeFromBirthDate(
+        birthDateIso: String,
+        referenceTodayIso: String = todayIsoDate()
+    ): PatientAgeInfo? {
+        val normBirth = normalizeValidClinicalDate(birthDateIso, allowFuture = false, referenceTodayIso = referenceTodayIso)
+            ?: return null
+        val normToday = normalizeValidClinicalDate(referenceTodayIso, allowFuture = true, referenceTodayIso = referenceTodayIso)
+            ?: return null
+
+        val bParts = normBirth.split("-").mapNotNull { it.toIntOrNull() }
+        val tParts = normToday.split("-").mapNotNull { it.toIntOrNull() }
+        if (bParts.size != 3 || tParts.size != 3) return null
+
+        var months = (tParts[0] - bParts[0]) * 12 + (tParts[1] - bParts[1])
+        if (tParts[2] < bParts[2]) months -= 1
+        if (months < 0) return null
+
+        val years = months / 12
+        val remMonths = months % 12
+        val display = when {
+            months < 1 -> "Recién nacido (< 1 mes)"
+            months == 1 -> "1 mes"
+            months < 24 -> "$months meses"
+            remMonths == 0 -> "$years años"
+            else -> "$years años y $remMonths ${if (remMonths == 1) "mes" else "meses"}"
+        }
+        val stageId = when {
+            months < 3 -> "0_3_meses"
+            months < 12 -> "3_12_meses"
+            years < 6 -> "1_5_anos"
+            years < 13 -> "6_12_anos"
+            years < 18 -> "adolescencia_13_17"
+            else -> "adultez_18_mas"
+        }
+        return PatientAgeInfo(
+            totalMonths = months,
+            years = years,
+            remainingMonths = remMonths,
+            displayLabel = display,
+            isUnderSixMonths = months < 6,
+            recommendedStageId = stageId
+        )
+    }
+
+    fun resolveAgeDisplay(
+        birthDateIso: String,
+        ageYearsFallback: String,
+        referenceTodayIso: String = todayIsoDate()
+    ): String {
+        computeAgeFromBirthDate(birthDateIso, referenceTodayIso)?.let { return it.displayLabel }
+        val fallback = ageYearsFallback.trim()
+        return if (fallback.isNotBlank()) "$fallback años" else "No registrada"
     }
 
     private fun parseIsoDateUtcMillis(iso: String): Long? {

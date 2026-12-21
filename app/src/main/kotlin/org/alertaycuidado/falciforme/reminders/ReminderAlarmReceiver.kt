@@ -23,6 +23,7 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val reminderId = intent.getLongExtra(ReminderScheduler.EXTRA_REMINDER_ID, -1L)
         if (reminderId <= 0L) return
+        val isSnooze = intent.getBooleanExtra(ReminderScheduler.EXTRA_IS_SNOOZE, false)
 
         val appContext = context.applicationContext
         val pendingResult = goAsync()
@@ -41,17 +42,19 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
                     note = record.note
                 )
 
-                when (record.frequency) {
-                    ReminderFrequency.DAILY, ReminderFrequency.ANNUAL_DATE -> {
-                        // Margen de 65 s para avanzar con seguridad al siguiente ciclo.
-                        ReminderScheduler.scheduleReminder(
-                            context = appContext,
-                            record = record,
-                            nowMillis = System.currentTimeMillis() + 65_000L
-                        )
-                    }
-                    ReminderFrequency.SPECIFIC_DATE -> {
-                        repository.updateReminderEnabled(record.id, false)
+                if (!isSnooze) {
+                    when (record.frequency) {
+                        ReminderFrequency.DAILY, ReminderFrequency.ANNUAL_DATE -> {
+                            // Margen de 65 s para avanzar con seguridad al siguiente ciclo.
+                            ReminderScheduler.scheduleReminder(
+                                context = appContext,
+                                record = record,
+                                nowMillis = System.currentTimeMillis() + 65_000L
+                            )
+                        }
+                        ReminderFrequency.SPECIFIC_DATE -> {
+                            repository.updateReminderEnabled(record.id, false)
+                        }
                     }
                 }
             } finally {
@@ -95,6 +98,28 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
             }
         }
 
+        val markTakenIntent = Intent(context, ReminderActionReceiver::class.java).apply {
+            action = ReminderActionReceiver.ACTION_MARK_TAKEN
+            putExtra(ReminderScheduler.EXTRA_REMINDER_ID, reminderId)
+        }
+        val markTakenPi = PendingIntent.getBroadcast(
+            context,
+            20_000 + reminderId.toInt(),
+            markTakenIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val snoozeIntent = Intent(context, ReminderActionReceiver::class.java).apply {
+            action = ReminderActionReceiver.ACTION_SNOOZE_15M
+            putExtra(ReminderScheduler.EXTRA_REMINDER_ID, reminderId)
+        }
+        val snoozePi = PendingIntent.getBroadcast(
+            context,
+            30_000 + reminderId.toInt(),
+            snoozeIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
         val notification = NotificationCompat.Builder(context, ReminderScheduler.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification_care)
             .setContentTitle("Recordatorio: $title")
@@ -103,6 +128,8 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setContentIntent(contentPendingIntent)
+            .addAction(0, "✅ Ya la tomé", markTakenPi)
+            .addAction(0, "⏰ Posponer 15 min", snoozePi)
             .build()
 
         runCatching {

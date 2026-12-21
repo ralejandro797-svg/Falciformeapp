@@ -466,7 +466,7 @@ private fun NewsSyncControlCard(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             SectionHeader(
-                title = "Noticias, Avances y Esperanza",
+                title = "Noticias",
                 subtitle = "$lastNewsSyncLabel · Guardado localmente en tu teléfono."
             )
             Button(

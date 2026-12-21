@@ -9,16 +9,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.alertaycuidado.falciforme.data.backup.LocalBackupManager
 import org.alertaycuidado.falciforme.data.local.CareReminderRecord
 import org.alertaycuidado.falciforme.data.local.LabResultRecord
 import org.alertaycuidado.falciforme.data.local.PainEpisodeRecord
 import org.alertaycuidado.falciforme.data.local.PatientProfile
 import org.alertaycuidado.falciforme.data.local.TransfusionRecord
+import org.alertaycuidado.falciforme.data.local.VaccineControlRecord
 import org.alertaycuidado.falciforme.data.remote.Phase3ConnectivityRepository
 import org.alertaycuidado.falciforme.data.repository.AllClinicalContent
 import org.alertaycuidado.falciforme.data.repository.ClinicalContentLoader
 import org.alertaycuidado.falciforme.data.repository.PatientRecordsRepository
 import org.alertaycuidado.falciforme.domain.ClinicalCalculators
+import org.alertaycuidado.falciforme.domain.PatientAgeInfo
 import org.alertaycuidado.falciforme.domain.Phase3ClinicalEvaluator
 import org.alertaycuidado.falciforme.domain.TransfusionRiskWindow
 import org.alertaycuidado.falciforme.model.EmergencyCountry
@@ -49,6 +52,7 @@ data class MainUiState(
     val transfusions: List<TransfusionRecord> = emptyList(),
     val painEpisodes: List<PainEpisodeRecord> = emptyList(),
     val reminders: List<CareReminderRecord> = emptyList(),
+    val vaccines: List<VaccineControlRecord> = emptyList(),
     val checkedChecklistIds: Set<String> = emptySet(),
     val selectedTab: AppTab = AppTab.SOS,
     val isSosActive: Boolean = false,
@@ -79,6 +83,9 @@ data class MainUiState(
 
     val totalTransfusedUnits: Int
         get() = transfusions.sumOf { it.unitsCount }
+
+    val ageInfo: PatientAgeInfo?
+        get() = ClinicalCalculators.computeAgeFromBirthDate(profile.birthDateIso)
 }
 
 class AppViewModel(application: Application) : AndroidViewModel(application) {
@@ -110,6 +117,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 val transfusions = recordsRepository.getAllTransfusions()
                 val painEpisodes = recordsRepository.getAllPainEpisodes()
                 val reminders = recordsRepository.getAllReminders()
+                val vaccines = recordsRepository.getAllVaccines()
                 val checked = recordsRepository.getCheckedChecklistIds()
                 val newsCatalog = connectivityRepository.loadInitialNews()
                 val lastNewsSyncLabel = connectivityRepository.getLastNewsSyncLabel()
@@ -131,6 +139,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                         transfusions = transfusions,
                         painEpisodes = painEpisodes,
                         reminders = reminders,
+                        vaccines = vaccines,
                         checkedChecklistIds = checked,
                         themeMode = themeMode,
                         newsCatalog = newsCatalog,
@@ -205,6 +214,14 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun updateLabResult(record: LabResultRecord) {
+        viewModelScope.launch(Dispatchers.IO) {
+            recordsRepository.updateLab(record)
+            val refreshed = recordsRepository.getAllLabs()
+            _uiState.update { it.copy(labs = refreshed) }
+        }
+    }
+
     fun deleteLabResult(id: Long) {
         viewModelScope.launch(Dispatchers.IO) {
             recordsRepository.deleteLab(id)
@@ -221,6 +238,14 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun updateTransfusion(record: TransfusionRecord) {
+        viewModelScope.launch(Dispatchers.IO) {
+            recordsRepository.updateTransfusion(record)
+            val refreshed = recordsRepository.getAllTransfusions()
+            _uiState.update { it.copy(transfusions = refreshed) }
+        }
+    }
+
     fun deleteTransfusion(id: Long) {
         viewModelScope.launch(Dispatchers.IO) {
             recordsRepository.deleteTransfusion(id)
@@ -232,6 +257,14 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun addPainEpisode(record: PainEpisodeRecord) {
         viewModelScope.launch(Dispatchers.IO) {
             recordsRepository.insertPainEpisode(record)
+            val refreshed = recordsRepository.getAllPainEpisodes()
+            _uiState.update { it.copy(painEpisodes = refreshed) }
+        }
+    }
+
+    fun updatePainEpisode(record: PainEpisodeRecord) {
+        viewModelScope.launch(Dispatchers.IO) {
+            recordsRepository.updatePainEpisode(record)
             val refreshed = recordsRepository.getAllPainEpisodes()
             _uiState.update { it.copy(painEpisodes = refreshed) }
         }
@@ -257,6 +290,29 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun updateReminder(record: CareReminderRecord) {
+        viewModelScope.launch(Dispatchers.IO) {
+            recordsRepository.updateReminder(record)
+            if (record.isEnabled) {
+                ReminderScheduler.scheduleReminder(getApplication(), record)
+            } else {
+                ReminderScheduler.cancelReminder(getApplication(), record.id)
+            }
+            val refreshed = recordsRepository.getAllReminders()
+            _uiState.update { it.copy(reminders = refreshed) }
+        }
+    }
+
+    fun markReminderCompleted(id: Long) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val stamp = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.forLanguageTag("es-MX"))
+                .format(java.util.Date())
+            recordsRepository.markReminderCompletedNow(id, stamp)
+            val refreshed = recordsRepository.getAllReminders()
+            _uiState.update { it.copy(reminders = refreshed) }
+        }
+    }
+
     fun toggleReminderEnabled(id: Long, enabled: Boolean) {
         viewModelScope.launch(Dispatchers.IO) {
             recordsRepository.updateReminderEnabled(id, enabled)
@@ -277,6 +333,64 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             recordsRepository.deleteReminder(id)
             val refreshed = recordsRepository.getAllReminders()
             _uiState.update { it.copy(reminders = refreshed) }
+        }
+    }
+
+    fun addVaccine(record: VaccineControlRecord) {
+        viewModelScope.launch(Dispatchers.IO) {
+            recordsRepository.insertVaccine(record)
+            val refreshed = recordsRepository.getAllVaccines()
+            _uiState.update { it.copy(vaccines = refreshed) }
+        }
+    }
+
+    fun updateVaccine(record: VaccineControlRecord) {
+        viewModelScope.launch(Dispatchers.IO) {
+            recordsRepository.updateVaccine(record)
+            val refreshed = recordsRepository.getAllVaccines()
+            _uiState.update { it.copy(vaccines = refreshed) }
+        }
+    }
+
+    fun deleteVaccine(id: Long) {
+        viewModelScope.launch(Dispatchers.IO) {
+            recordsRepository.deleteVaccine(id)
+            val refreshed = recordsRepository.getAllVaccines()
+            _uiState.update { it.copy(vaccines = refreshed) }
+        }
+    }
+
+    fun buildBackupJson(): String =
+        LocalBackupManager.encodeBackupJson(recordsRepository.exportBackupPayload())
+
+    fun restoreFromBackupJson(rawJson: String): Result<String> {
+        val parsed = LocalBackupManager.decodeBackupJson(rawJson)
+        return parsed.mapCatching { payload ->
+            val oldIds = recordsRepository.getAllReminders().map { it.id }
+            oldIds.forEach { ReminderScheduler.cancelReminder(getApplication(), it) }
+            recordsRepository.restoreBackupPayload(payload)
+            ReminderScheduler.rescheduleAllEnabled(getApplication(), recordsRepository)
+
+            val profile = recordsRepository.getProfile()
+            val labs = recordsRepository.getAllLabs()
+            val transfusions = recordsRepository.getAllTransfusions()
+            val painEpisodes = recordsRepository.getAllPainEpisodes()
+            val reminders = recordsRepository.getAllReminders()
+            val vaccines = recordsRepository.getAllVaccines()
+            val checked = recordsRepository.getCheckedChecklistIds()
+
+            _uiState.update {
+                it.copy(
+                    profile = profile,
+                    labs = labs,
+                    transfusions = transfusions,
+                    painEpisodes = painEpisodes,
+                    reminders = reminders,
+                    vaccines = vaccines,
+                    checkedChecklistIds = checked
+                )
+            }
+            "Respaldo restaurado: ${labs.size} análisis, ${transfusions.size} transfusiones, ${painEpisodes.size} dolor, ${vaccines.size} vacunas/controles, ${reminders.size} recordatorios."
         }
     }
 

@@ -49,7 +49,7 @@ import org.alertaycuidado.falciforme.ui.theme.AppColors
 
 private enum class GuideMainSection(val label: String) {
     MEDICATIONS("💊 Fármacos y Vacunas"),
-    NEWS("📰 Noticias y Esperanza")
+    NEWS("📰 Noticias")
 }
 
 private enum class NewsFeedSubTab(val label: String) {

@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.alertaycuidado.falciforme.data.local.PatientProfile
 import org.alertaycuidado.falciforme.data.local.TransfusionRecord
+import org.alertaycuidado.falciforme.domain.ClinicalCalculators
 import org.alertaycuidado.falciforme.domain.TransfusionRiskWindow
 import org.alertaycuidado.falciforme.model.DoctorGuidelineItem
 import org.alertaycuidado.falciforme.ui.components.BulletListBlock
@@ -138,7 +139,7 @@ fun DoctorEmergencyOverlay(
                     ClinicalDataRow("Paciente", profile.nameOrInitials.ifBlank { "No registrado" })
                     ClinicalDataRow(
                         "Edad / Peso",
-                        "${profile.ageYears.ifBlank { "--" }} años · ${profile.weightKg.ifBlank { "--" }} kg"
+                        "${ClinicalCalculators.resolveAgeDisplay(profile.birthDateIso, profile.ageYears)} · ${profile.weightKg.ifBlank { "--" }} kg"
                     )
                     ClinicalDataRow("Genotipo", profile.genotype.ifBlank { "No especificado" })
                     Surface(

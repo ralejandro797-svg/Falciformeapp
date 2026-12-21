@@ -1,9 +1,18 @@
 package org.alertaycuidado.falciforme
 
 import kotlinx.serialization.json.Json
+import org.alertaycuidado.falciforme.data.backup.LocalBackupManager
+import org.alertaycuidado.falciforme.data.backup.LocalBackupManager.toDto
+import org.alertaycuidado.falciforme.data.backup.LocalBackupPayload
+import org.alertaycuidado.falciforme.data.local.CareReminderRecord
 import org.alertaycuidado.falciforme.data.local.LabResultRecord
+import org.alertaycuidado.falciforme.data.local.PainEpisodeRecord
 import org.alertaycuidado.falciforme.data.local.PatientProfile
+import org.alertaycuidado.falciforme.data.local.ReminderCategory
 import org.alertaycuidado.falciforme.data.local.ReminderFrequency
+import org.alertaycuidado.falciforme.data.local.TransfusionRecord
+import org.alertaycuidado.falciforme.data.local.VaccineControlRecord
+import org.alertaycuidado.falciforme.data.local.VaccineRecordCategory
 import org.alertaycuidado.falciforme.data.remote.Phase3ConnectivityRepository
 import org.alertaycuidado.falciforme.domain.ClinicalCalculators
 import org.alertaycuidado.falciforme.domain.LabChartMetric
@@ -596,5 +605,85 @@ class ClinicalCatalogAndLogicTest {
         assertTrue(items[0].topicTag.contains("Terapia Génica"))
         assertTrue(items[1].topicTag.contains("Medicamentos"))
         assertTrue(items[2].topicTag.contains("Noticias Generales"))
+    }
+
+    @Test
+    fun birthDateAgeCalculator_computesMonthsYearsInfantAndRecommendedStage() {
+        val refToday = "2026-12-21"
+
+        val newborn = ClinicalCalculators.computeAgeFromBirthDate("2026-10-10", refToday)!!
+        assertEquals(2, newborn.totalMonths)
+        assertTrue(newborn.isUnderSixMonths)
+        assertEquals("0_3_meses", newborn.recommendedStageId)
+        assertEquals("2 meses", newborn.displayLabel)
+
+        val infant9m = ClinicalCalculators.computeAgeFromBirthDate("2026-03-15", refToday)!!
+        assertEquals(9, infant9m.totalMonths)
+        assertFalse(infant9m.isUnderSixMonths)
+        assertEquals("3_12_meses", infant9m.recommendedStageId)
+
+        val child3y = ClinicalCalculators.computeAgeFromBirthDate("2023-06-01", refToday)!!
+        assertEquals(3, child3y.years)
+        assertEquals("1_5_anos", child3y.recommendedStageId)
+
+        val teen15y = ClinicalCalculators.computeAgeFromBirthDate("2011-05-01", refToday)!!
+        assertEquals(15, teen15y.years)
+        assertEquals("adolescencia_13_17", teen15y.recommendedStageId)
+
+        val adult25y = ClinicalCalculators.computeAgeFromBirthDate("2001-01-01", refToday)!!
+        assertEquals(25, adult25y.years)
+        assertEquals("adultez_18_mas", adult25y.recommendedStageId)
+
+        // Fecha futura inválida
+        assertNull(ClinicalCalculators.computeAgeFromBirthDate("2027-01-01", refToday))
+    }
+
+    @Test
+    fun localBackupManager_roundTripSerializesAllRecordsCleanly() {
+        val payload = LocalBackupPayload(
+            schemaVersion = 1,
+            exportedAtIso = "2026-12-21",
+            profile = PatientProfile(
+                nameOrInitials = "A.S.",
+                birthDateIso = "2026-03-10",
+                genotype = "HbSC",
+                baselineHbGdl = "8.6"
+            ).toDto(),
+            labs = listOf(LabResultRecord(testDate = "2026-10-01", hbGdl = "8.4").toDto()),
+            transfusions = listOf(TransfusionRecord(transfusionDate = "2026-12-01", transfusionType = "Simple", unitsCount = 1).toDto()),
+            painEpisodes = listOf(PainEpisodeRecord(episodeDate = "2026-11-20", intensity = 5, bodyZone = "Manos / Pies / Dedos").toDto()),
+            reminders = listOf(
+                CareReminderRecord(
+                    title = "Penicilina",
+                    category = ReminderCategory.DAILY_MEDICATION,
+                    frequency = ReminderFrequency.DAILY,
+                    hour = 8,
+                    minute = 0,
+                    lastCompletedAt = "2026-12-21 08:02"
+                ).toDto()
+            ),
+            vaccines = listOf(
+                VaccineControlRecord(
+                    vaccineName = "Beyfortus (nirsevimab)",
+                    category = VaccineRecordCategory.VACCINE,
+                    appliedDate = "2026-11-05",
+                    isApplied = true
+                ).toDto()
+            ),
+            checkedChecklistIds = listOf("travel_water", "travel_coat")
+        )
+
+        val encoded = LocalBackupManager.encodeBackupJson(payload)
+        val decoded = LocalBackupManager.decodeBackupJson(encoded).getOrThrow()
+        assertEquals("HbSC", decoded.profile.genotype)
+        assertEquals("2026-03-10", decoded.profile.birthDateIso)
+        assertEquals(1, decoded.labs.size)
+        assertEquals(1, decoded.transfusions.size)
+        assertEquals(1, decoded.painEpisodes.size)
+        assertEquals(1, decoded.reminders.size)
+        assertEquals("2026-12-21 08:02", decoded.reminders[0].lastCompletedAt)
+        assertEquals(1, decoded.vaccines.size)
+        assertEquals("Beyfortus (nirsevimab)", decoded.vaccines[0].vaccineName)
+        assertEquals(2, decoded.checkedChecklistIds.size)
     }
 }

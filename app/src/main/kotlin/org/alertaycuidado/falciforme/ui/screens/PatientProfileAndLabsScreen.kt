@@ -49,9 +49,12 @@ import org.alertaycuidado.falciforme.data.local.PainEpisodeRecord
 import org.alertaycuidado.falciforme.data.local.PatientProfile
 import org.alertaycuidado.falciforme.data.local.SosTriggerMode
 import org.alertaycuidado.falciforme.data.local.TransfusionRecord
+import org.alertaycuidado.falciforme.data.local.VaccineControlRecord
 import org.alertaycuidado.falciforme.domain.ClinicalCalculators
 import org.alertaycuidado.falciforme.domain.Phase4LabGuidanceEngine
 import org.alertaycuidado.falciforme.domain.TransfusionRiskWindow
+import org.alertaycuidado.falciforme.model.EmergencyCountry
+import org.alertaycuidado.falciforme.ui.components.DatePickerOutlinedField
 import org.alertaycuidado.falciforme.ui.components.SectionHeader
 import org.alertaycuidado.falciforme.ui.components.SectionMenuCard
 import org.alertaycuidado.falciforme.ui.components.SubScreenBackBar
@@ -67,7 +70,12 @@ private enum class ProfileSubTab(
     BASAL(
         icon = "🪪",
         label = "Ficha Basal",
-        description = "Datos sanos, genotipo, Hb basal, fenotipo, medicamentos y contactos SOS."
+        description = "Datos sanos, fecha de nacimiento, genotipo, Hb basal y contactos SOS."
+    ),
+    VACCINES(
+        icon = "💉",
+        label = "Vacunas y Controles",
+        description = "Carnet interactivo (Beyfortus, Neumococo, Influenza, DTC) incluido en el PDF."
     ),
     PAIN_DIARY(
         icon = "😣",
@@ -81,8 +89,8 @@ private enum class ProfileSubTab(
     ),
     PDF_EXPORT(
         icon = "📄",
-        label = "Exportar PDFs",
-        description = "Resumen clínico, carta médica de viaje/avión y guía para escuela o guardería."
+        label = "PDFs, Tarjeta y Respaldo",
+        description = "Resumen clínico, tarjeta para pantalla de bloqueo y respaldo local (.json)."
     ),
     LABS(
         icon = "🧪",
@@ -107,24 +115,38 @@ fun PatientProfileAndLabsScreen(
     transfusions: List<TransfusionRecord>,
     painEpisodes: List<PainEpisodeRecord> = emptyList(),
     reminders: List<CareReminderRecord> = emptyList(),
+    vaccines: List<VaccineControlRecord> = emptyList(),
+    selectedCountry: EmergencyCountry? = null,
     themeMode: AppThemeMode = AppThemeMode.SYSTEM,
     onSetThemeMode: (AppThemeMode) -> Unit = {},
     totalUnits: Int,
     riskWindow: TransfusionRiskWindow?,
     onSaveProfile: (PatientProfile) -> Unit,
     onAddLab: (LabResultRecord) -> Unit,
+    onUpdateLab: (LabResultRecord) -> Unit = {},
     onDeleteLab: (Long) -> Unit,
     onAddTransfusion: (TransfusionRecord) -> Unit,
+    onUpdateTransfusion: (TransfusionRecord) -> Unit = {},
     onDeleteTransfusion: (Long) -> Unit,
     onAddPainEpisode: (PainEpisodeRecord) -> Unit = {},
+    onUpdatePainEpisode: (PainEpisodeRecord) -> Unit = {},
     onDeletePainEpisode: (Long) -> Unit = {},
     onAddReminder: (CareReminderRecord) -> Unit = {},
+    onUpdateReminder: (CareReminderRecord) -> Unit = {},
+    onMarkReminderCompleted: (Long) -> Unit = {},
     onToggleReminder: (Long, Boolean) -> Unit = { _, _ -> },
     onDeleteReminder: (Long) -> Unit = {},
+    onAddVaccine: (VaccineControlRecord) -> Unit = {},
+    onUpdateVaccine: (VaccineControlRecord) -> Unit = {},
+    onDeleteVaccine: (Long) -> Unit = {},
+    onBuildBackupJson: () -> String = { "" },
+    onRestoreBackupJson: (String) -> Result<String> = { Result.failure(IllegalStateException("No disponible")) },
     onOpenDoctorScreen: () -> Unit,
     menuResetNonce: Int = 0
 ) {
     var selectedTab by rememberSaveable { mutableStateOf<ProfileSubTab?>(null) }
+    var editingLabId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var editingTransfusionId by rememberSaveable { mutableStateOf<Long?>(null) }
 
     LaunchedEffect(menuResetNonce) {
         if (menuResetNonce > 0) selectedTab = null
@@ -217,13 +239,15 @@ fun PatientProfileAndLabsScreen(
             items(ProfileSubTab.entries) { tab ->
                 val accent = when (tab) {
                     ProfileSubTab.BASAL -> AppColors.ClinicalBlue
+                    ProfileSubTab.VACCINES -> AppColors.SafeGreen
                     ProfileSubTab.PAIN_DIARY -> AppColors.AmberAlert
                     ProfileSubTab.REMINDERS -> AppColors.TealSupport
-                    ProfileSubTab.PDF_EXPORT -> AppColors.SafeGreen
+                    ProfileSubTab.PDF_EXPORT -> AppColors.ClinicalBlue
                     ProfileSubTab.LABS -> AppColors.ClinicalBlue
                     ProfileSubTab.TRANSFUSIONS -> AppColors.SosRed
                 }
                 val badge = when (tab) {
+                    ProfileSubTab.VACCINES -> vaccines.count { it.isApplied }.takeIf { it > 0 }?.let { "$it ok" }
                     ProfileSubTab.PAIN_DIARY -> painEpisodes.size.takeIf { it > 0 }?.toString()
                     ProfileSubTab.REMINDERS -> reminders.count { it.isEnabled }.takeIf { it > 0 }?.let { "$it activo(s)" }
                     ProfileSubTab.LABS -> labs.size.takeIf { it > 0 }?.toString()
@@ -270,10 +294,20 @@ fun PatientProfileAndLabsScreen(
                 }
             }
 
+            ProfileSubTab.VACCINES -> {
+                vaccinesSectionItems(
+                    vaccines = vaccines,
+                    onAddVaccine = onAddVaccine,
+                    onUpdateVaccine = onUpdateVaccine,
+                    onDeleteVaccine = onDeleteVaccine
+                )
+            }
+
             ProfileSubTab.PAIN_DIARY -> {
                 painDiarySectionItems(
                     painEpisodes = painEpisodes,
                     onAddPainEpisode = onAddPainEpisode,
+                    onUpdatePainEpisode = onUpdatePainEpisode,
                     onDeletePainEpisode = onDeletePainEpisode
                 )
             }
@@ -282,6 +316,8 @@ fun PatientProfileAndLabsScreen(
                 careRemindersSectionItems(
                     reminders = reminders,
                     onAddReminder = onAddReminder,
+                    onUpdateReminder = onUpdateReminder,
+                    onMarkReminderCompleted = onMarkReminderCompleted,
                     onToggleReminder = onToggleReminder,
                     onDeleteReminder = onDeleteReminder
                 )
@@ -290,16 +326,29 @@ fun PatientProfileAndLabsScreen(
             ProfileSubTab.PDF_EXPORT -> {
                 pdfExportSectionItems(
                     profile = profile,
+                    selectedCountry = selectedCountry,
                     labs = labs,
                     transfusions = transfusions,
                     painEpisodes = painEpisodes,
-                    riskWindow = riskWindow
+                    vaccines = vaccines,
+                    riskWindow = riskWindow,
+                    onBuildBackupJson = onBuildBackupJson,
+                    onRestoreBackupJson = onRestoreBackupJson
                 )
             }
 
             ProfileSubTab.LABS -> {
+                val editingLab = labs.firstOrNull { it.id == editingLabId }
                 item {
-                    LabEntryForm(onAddLab = onAddLab)
+                    LabEntryForm(
+                        editingRecord = editingLab,
+                        onCancelEdit = { editingLabId = null },
+                        onAddLab = onAddLab,
+                        onUpdateLab = { updated ->
+                            onUpdateLab(updated)
+                            editingLabId = null
+                        }
+                    )
                 }
                 item {
                     LabTrendsAndGuidancePanel(
@@ -324,7 +373,11 @@ fun PatientProfileAndLabsScreen(
                         LabHistoryCard(
                             lab = lab,
                             baselineHb = profile.baselineHbGdl,
-                            onDelete = { onDeleteLab(lab.id) }
+                            onEdit = { editingLabId = lab.id },
+                            onDelete = {
+                                if (editingLabId == lab.id) editingLabId = null
+                                onDeleteLab(lab.id)
+                            }
                         )
                     }
                 }
@@ -366,8 +419,17 @@ fun PatientProfileAndLabsScreen(
                         )
                     }
                 }
+                val editingTransfusion = transfusions.firstOrNull { it.id == editingTransfusionId }
                 item {
-                    TransfusionEntryForm(onAddTransfusion = onAddTransfusion)
+                    TransfusionEntryForm(
+                        editingRecord = editingTransfusion,
+                        onCancelEdit = { editingTransfusionId = null },
+                        onAddTransfusion = onAddTransfusion,
+                        onUpdateTransfusion = { updated ->
+                            onUpdateTransfusion(updated)
+                            editingTransfusionId = null
+                        }
+                    )
                 }
                 item {
                     SectionHeader(
@@ -383,7 +445,11 @@ fun PatientProfileAndLabsScreen(
                     items(transfusions, key = { it.id }) { tr ->
                         TransfusionHistoryCard(
                             record = tr,
-                            onDelete = { onDeleteTransfusion(tr.id) }
+                            onEdit = { editingTransfusionId = tr.id },
+                            onDelete = {
+                                if (editingTransfusionId == tr.id) editingTransfusionId = null
+                                onDeleteTransfusion(tr.id)
+                            }
                         )
                     }
                 }
@@ -399,6 +465,8 @@ private fun BasalProfileEditor(
     onOpenDoctorScreen: () -> Unit
 ) {
     var name by rememberSaveable(profile.nameOrInitials) { mutableStateOf(profile.nameOrInitials) }
+    var birthDate by rememberSaveable(profile.birthDateIso) { mutableStateOf(profile.birthDateIso) }
+    var birthDateError by rememberSaveable { mutableStateOf<String?>(null) }
     var age by rememberSaveable(profile.ageYears) { mutableStateOf(profile.ageYears) }
     var weight by rememberSaveable(profile.weightKg) { mutableStateOf(profile.weightKg) }
     var genotype by rememberSaveable(profile.genotype) { mutableStateOf(profile.genotype) }
@@ -443,11 +511,39 @@ private fun BasalProfileEditor(
                 singleLine = true
             )
 
+            DatePickerOutlinedField(
+                value = birthDate,
+                onValueChange = { birthDate = it; birthDateError = null; savedToast = false },
+                label = "Fecha de nacimiento (recomendado)",
+                isError = birthDateError != null,
+                supportingText = birthDateError,
+                allowFuture = false,
+                modifier = Modifier.fillMaxWidth()
+            )
+            val computedAge = ClinicalCalculators.computeAgeFromBirthDate(birthDate)
+            if (computedAge != null) {
+                Surface(
+                    color = AppColors.ClinicalBlueContainer,
+                    contentColor = AppColors.OnClinicalBlueContainer,
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "🎂 Edad automática: ${computedAge.displayLabel}" +
+                            if (computedAge.isUnderSixMonths) " · Modo lactante (< 6 m) activo en Hidratación." else "",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = AppColors.OnClinicalBlueContainer,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                    )
+                }
+            }
+
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = age,
                     onValueChange = { age = it; savedToast = false },
-                    label = { Text("Edad (años)") },
+                    label = { Text("Edad manual (opcional)") },
                     modifier = Modifier.weight(1f),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
@@ -592,11 +688,25 @@ private fun BasalProfileEditor(
 
             Button(
                 onClick = {
+                    val normalizedBirth = if (birthDate.isBlank()) {
+                        ""
+                    } else {
+                        ClinicalCalculators.normalizeValidClinicalDate(birthDate, allowFuture = false)
+                    }
+                    if (birthDate.isNotBlank() && normalizedBirth == null) {
+                        birthDateError = "Usa una fecha válida (AAAA-MM-DD o DD/MM/AAAA, no futura)."
+                        return@Button
+                    }
+                    birthDateError = null
+                    val finalBirth = normalizedBirth.orEmpty()
+                    birthDate = finalBirth
+                    val autoAgeYears = ClinicalCalculators.computeAgeFromBirthDate(finalBirth)?.years?.toString()
                     onSaveProfile(
                         profile.copy(
                             sosMode = sosMode,
                             nameOrInitials = name.trim(),
-                            ageYears = age.trim(),
+                            birthDateIso = finalBirth,
+                            ageYears = autoAgeYears ?: age.trim(),
                             weightKg = weight.trim(),
                             genotype = genotype,
                             baselineHbGdl = baseHb.trim(),
@@ -650,21 +760,28 @@ private fun BasalProfileEditor(
 }
 
 @Composable
-private fun LabEntryForm(onAddLab: (LabResultRecord) -> Unit) {
+private fun LabEntryForm(
+    editingRecord: LabResultRecord?,
+    onCancelEdit: () -> Unit,
+    onAddLab: (LabResultRecord) -> Unit,
+    onUpdateLab: (LabResultRecord) -> Unit
+) {
     var expanded by rememberSaveable { mutableStateOf(false) }
-    var testDate by rememberSaveable { mutableStateOf(ClinicalCalculators.todayIsoDate()) }
-    var dateError by rememberSaveable { mutableStateOf<String?>(null) }
-    var hb by rememberSaveable { mutableStateOf("") }
-    var hct by rememberSaveable { mutableStateOf("") }
-    var retic by rememberSaveable { mutableStateOf("") }
-    var wbc by rememberSaveable { mutableStateOf("") }
-    var anc by rememberSaveable { mutableStateOf("") }
-    var plt by rememberSaveable { mutableStateOf("") }
-    var bili by rememberSaveable { mutableStateOf("") }
-    var ferritin by rememberSaveable { mutableStateOf("") }
-    var creat by rememberSaveable { mutableStateOf("") }
-    var tcd by rememberSaveable { mutableStateOf(tcdOptions.first()) }
-    var notes by rememberSaveable { mutableStateOf("") }
+    var testDate by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.testDate ?: ClinicalCalculators.todayIsoDate()) }
+    var dateError by rememberSaveable(editingRecord?.id) { mutableStateOf<String?>(null) }
+    var hb by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.hbGdl.orEmpty()) }
+    var hct by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.hematocritPct.orEmpty()) }
+    var retic by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.reticulocytesPct.orEmpty()) }
+    var wbc by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.leukocytes.orEmpty()) }
+    var anc by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.ancNeutrophils.orEmpty()) }
+    var plt by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.platelets.orEmpty()) }
+    var bili by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.bilirubin.orEmpty()) }
+    var ferritin by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.ferritinNgMl.orEmpty()) }
+    var creat by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.creatinineMgDl.orEmpty()) }
+    var tcd by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.tcdStatus?.ifBlank { tcdOptions.first() } ?: tcdOptions.first()) }
+    var notes by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.notes.orEmpty()) }
+
+    val isExpanded = expanded || editingRecord != null
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -679,12 +796,19 @@ private fun LabEntryForm(onAddLab: (LabResultRecord) -> Unit) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { expanded = !expanded }
+                    .clickable {
+                        if (editingRecord != null) {
+                            onCancelEdit()
+                            expanded = false
+                        } else {
+                            expanded = !expanded
+                        }
+                    }
                     .padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "➕ Registrar Análisis de Laboratorio",
+                    text = if (editingRecord != null) "✏️ Editando Análisis (${editingRecord.testDate})" else "➕ Registrar Análisis de Laboratorio",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = AppColors.ClinicalBlue,
@@ -692,7 +816,7 @@ private fun LabEntryForm(onAddLab: (LabResultRecord) -> Unit) {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (expanded) "Cerrar ▲" else "Abrir ▼",
+                    text = if (isExpanded) "Cerrar ▲" else "Abrir ▼",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = AppColors.ClinicalBlue,
@@ -701,15 +825,15 @@ private fun LabEntryForm(onAddLab: (LabResultRecord) -> Unit) {
                 )
             }
 
-            if (expanded) {
-                OutlinedTextField(
+            if (isExpanded) {
+                DatePickerOutlinedField(
                     value = testDate,
                     onValueChange = { testDate = it; dateError = null },
-                    label = { Text("Fecha (AAAA-MM-DD)") },
+                    label = "Fecha (AAAA-MM-DD)",
                     isError = dateError != null,
-                    supportingText = dateError?.let { err -> { Text(err) } },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
+                    supportingText = dateError,
+                    allowFuture = false,
+                    modifier = Modifier.fillMaxWidth()
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
@@ -810,18 +934,30 @@ private fun LabEntryForm(onAddLab: (LabResultRecord) -> Unit) {
                         color = AppColors.SosRed
                     )
                 }
-                Button(
-                    onClick = {
-                        val raw = testDate.ifBlank { ClinicalCalculators.todayIsoDate() }
-                        val validDate = ClinicalCalculators.normalizeValidClinicalDate(raw, allowFuture = false)
-                        if (validDate == null) {
-                            dateError = "Usa una fecha válida (AAAA-MM-DD o DD/MM/AAAA, no futura)."
-                            return@Button
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (editingRecord != null) {
+                        OutlinedButton(
+                            onClick = { onCancelEdit(); expanded = false },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Cancelar", textAlign = TextAlign.Center)
                         }
-                        dateError = null
-                        testDate = validDate
-                        onAddLab(
-                            LabResultRecord(
+                    }
+                    Button(
+                        onClick = {
+                            val raw = testDate.ifBlank { ClinicalCalculators.todayIsoDate() }
+                            val validDate = ClinicalCalculators.normalizeValidClinicalDate(raw, allowFuture = false)
+                            if (validDate == null) {
+                                dateError = "Usa una fecha válida (AAAA-MM-DD o DD/MM/AAAA, no futura)."
+                                return@Button
+                            }
+                            dateError = null
+                            testDate = validDate
+                            val record = LabResultRecord(
+                                id = editingRecord?.id ?: 0L,
                                 testDate = validDate,
                                 hbGdl = hb.trim(),
                                 hematocritPct = hct.trim(),
@@ -833,16 +969,21 @@ private fun LabEntryForm(onAddLab: (LabResultRecord) -> Unit) {
                                 ferritinNgMl = ferritin.trim(),
                                 creatinineMgDl = creat.trim(),
                                 tcdStatus = tcd,
-                                notes = notes.trim()
+                                notes = notes.trim(),
+                                createdAt = editingRecord?.createdAt ?: System.currentTimeMillis()
                             )
+                            if (editingRecord != null) onUpdateLab(record) else onAddLab(record)
+                            hb = ""; hct = ""; retic = ""; wbc = ""; anc = ""
+                            plt = ""; bili = ""; ferritin = ""; creat = ""; notes = ""
+                            expanded = false
+                        },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = if (editingRecord != null) "Actualizar" else "Guardar Análisis",
+                            textAlign = TextAlign.Center
                         )
-                        hb = ""; hct = ""; retic = ""; wbc = ""; anc = ""
-                        plt = ""; bili = ""; ferritin = ""; creat = ""; notes = ""
-                        expanded = false
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("Guardar Análisis", textAlign = TextAlign.Center)
+                    }
                 }
             }
         }
@@ -853,6 +994,7 @@ private fun LabEntryForm(onAddLab: (LabResultRecord) -> Unit) {
 private fun LabHistoryCard(
     lab: LabResultRecord,
     baselineHb: String,
+    onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
     val currentHb = Phase4LabGuidanceEngine.parseLabNumber(lab.hbGdl)
@@ -885,6 +1027,9 @@ private fun LabHistoryCard(
                     color = AppColors.ClinicalBlue,
                     modifier = Modifier.weight(1f)
                 )
+                TextButton(onClick = onEdit) {
+                    Text("Editar", color = AppColors.ClinicalBlue, maxLines = 1, softWrap = false)
+                }
                 TextButton(onClick = onDelete) {
                     Text(
                         text = "Eliminar",
@@ -930,17 +1075,24 @@ private fun LabHistoryCard(
 }
 
 @Composable
-private fun TransfusionEntryForm(onAddTransfusion: (TransfusionRecord) -> Unit) {
+private fun TransfusionEntryForm(
+    editingRecord: TransfusionRecord?,
+    onCancelEdit: () -> Unit,
+    onAddTransfusion: (TransfusionRecord) -> Unit,
+    onUpdateTransfusion: (TransfusionRecord) -> Unit
+) {
     var expanded by rememberSaveable { mutableStateOf(false) }
-    var date by rememberSaveable { mutableStateOf(ClinicalCalculators.todayIsoDate()) }
-    var dateError by rememberSaveable { mutableStateOf<String?>(null) }
-    var type by rememberSaveable { mutableStateOf(transfusionTypes.first()) }
-    var units by rememberSaveable { mutableStateOf("1") }
-    var preHb by rememberSaveable { mutableStateOf("") }
-    var postHb by rememberSaveable { mutableStateOf("") }
-    var hospital by rememberSaveable { mutableStateOf("") }
-    var hadReaction by rememberSaveable { mutableStateOf(false) }
-    var reactionNotes by rememberSaveable { mutableStateOf("") }
+    var date by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.transfusionDate ?: ClinicalCalculators.todayIsoDate()) }
+    var dateError by rememberSaveable(editingRecord?.id) { mutableStateOf<String?>(null) }
+    var type by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.transfusionType ?: transfusionTypes.first()) }
+    var units by rememberSaveable(editingRecord?.id) { mutableStateOf((editingRecord?.unitsCount ?: 1).toString()) }
+    var preHb by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.preHbGdl.orEmpty()) }
+    var postHb by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.postHbGdl.orEmpty()) }
+    var hospital by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.hospital.orEmpty()) }
+    var hadReaction by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.hadReaction ?: false) }
+    var reactionNotes by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.reactionNotes.orEmpty()) }
+
+    val isExpanded = expanded || editingRecord != null
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -955,12 +1107,19 @@ private fun TransfusionEntryForm(onAddTransfusion: (TransfusionRecord) -> Unit) 
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { expanded = !expanded }
+                    .clickable {
+                        if (editingRecord != null) {
+                            onCancelEdit()
+                            expanded = false
+                        } else {
+                            expanded = !expanded
+                        }
+                    }
                     .padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "➕ Registrar Transfusión de Sangre",
+                    text = if (editingRecord != null) "✏️ Editando Transfusión (${editingRecord.transfusionDate})" else "➕ Registrar Transfusión de Sangre",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = AppColors.SosRed,
@@ -968,7 +1127,7 @@ private fun TransfusionEntryForm(onAddTransfusion: (TransfusionRecord) -> Unit) 
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (expanded) "Cerrar ▲" else "Abrir ▼",
+                    text = if (isExpanded) "Cerrar ▲" else "Abrir ▼",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = AppColors.SosRed,
@@ -976,15 +1135,15 @@ private fun TransfusionEntryForm(onAddTransfusion: (TransfusionRecord) -> Unit) 
                     softWrap = false
                 )
             }
-            if (expanded) {
-                OutlinedTextField(
+            if (isExpanded) {
+                DatePickerOutlinedField(
                     value = date,
                     onValueChange = { date = it; dateError = null },
-                    label = { Text("Fecha (AAAA-MM-DD)") },
+                    label = "Fecha (AAAA-MM-DD)",
                     isError = dateError != null,
-                    supportingText = dateError?.let { err -> { Text(err) } },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
+                    supportingText = dateError,
+                    allowFuture = false,
+                    modifier = Modifier.fillMaxWidth()
                 )
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(transfusionTypes) { t ->
@@ -1047,18 +1206,30 @@ private fun TransfusionEntryForm(onAddTransfusion: (TransfusionRecord) -> Unit) 
                         color = AppColors.SosRed
                     )
                 }
-                Button(
-                    onClick = {
-                        val raw = date.ifBlank { ClinicalCalculators.todayIsoDate() }
-                        val validDate = ClinicalCalculators.normalizeValidClinicalDate(raw, allowFuture = false)
-                        if (validDate == null) {
-                            dateError = "Usa una fecha válida (AAAA-MM-DD o DD/MM/AAAA, no futura)."
-                            return@Button
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (editingRecord != null) {
+                        OutlinedButton(
+                            onClick = { onCancelEdit(); expanded = false },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Cancelar", textAlign = TextAlign.Center)
                         }
-                        dateError = null
-                        date = validDate
-                        onAddTransfusion(
-                            TransfusionRecord(
+                    }
+                    Button(
+                        onClick = {
+                            val raw = date.ifBlank { ClinicalCalculators.todayIsoDate() }
+                            val validDate = ClinicalCalculators.normalizeValidClinicalDate(raw, allowFuture = false)
+                            if (validDate == null) {
+                                dateError = "Usa una fecha válida (AAAA-MM-DD o DD/MM/AAAA, no futura)."
+                                return@Button
+                            }
+                            dateError = null
+                            date = validDate
+                            val record = TransfusionRecord(
+                                id = editingRecord?.id ?: 0L,
                                 transfusionDate = validDate,
                                 transfusionType = type,
                                 unitsCount = units.toIntOrNull()?.coerceAtLeast(1) ?: 1,
@@ -1066,16 +1237,22 @@ private fun TransfusionEntryForm(onAddTransfusion: (TransfusionRecord) -> Unit) 
                                 postHbGdl = postHb.trim(),
                                 hospital = hospital.trim(),
                                 hadReaction = hadReaction,
-                                reactionNotes = reactionNotes.trim()
+                                reactionNotes = reactionNotes.trim(),
+                                createdAt = editingRecord?.createdAt ?: System.currentTimeMillis()
                             )
+                            if (editingRecord != null) onUpdateTransfusion(record) else onAddTransfusion(record)
+                            units = "1"; preHb = ""; postHb = ""; hospital = ""
+                            hadReaction = false; reactionNotes = ""; expanded = false
+                        },
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidRedButton)
+                    ) {
+                        Text(
+                            text = if (editingRecord != null) "Actualizar" else "Guardar Transfusión",
+                            color = Color.White,
+                            textAlign = TextAlign.Center
                         )
-                        units = "1"; preHb = ""; postHb = ""; hospital = ""
-                        hadReaction = false; reactionNotes = ""; expanded = false
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidRedButton)
-                ) {
-                    Text("Guardar Transfusión", color = Color.White, textAlign = TextAlign.Center)
+                    }
                 }
             }
         }
@@ -1085,6 +1262,7 @@ private fun TransfusionEntryForm(onAddTransfusion: (TransfusionRecord) -> Unit) 
 @Composable
 private fun TransfusionHistoryCard(
     record: TransfusionRecord,
+    onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
     Card(
@@ -1109,7 +1287,10 @@ private fun TransfusionHistoryCard(
                     color = AppColors.SosRed,
                     modifier = Modifier.weight(1f)
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                TextButton(onClick = onEdit) {
+                    Text("Editar", color = AppColors.ClinicalBlue, maxLines = 1, softWrap = false)
+                }
                 TextButton(onClick = onDelete) {
                     Text(
                         text = "Eliminar",

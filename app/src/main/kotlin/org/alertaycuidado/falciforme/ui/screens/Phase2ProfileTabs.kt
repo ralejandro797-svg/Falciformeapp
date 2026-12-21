@@ -29,6 +29,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -65,6 +66,7 @@ import androidx.core.content.ContextCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.alertaycuidado.falciforme.data.backup.LocalBackupManager
 import org.alertaycuidado.falciforme.data.local.CareReminderRecord
 import org.alertaycuidado.falciforme.data.local.LabResultRecord
 import org.alertaycuidado.falciforme.data.local.PainEpisodeRecord
@@ -72,11 +74,17 @@ import org.alertaycuidado.falciforme.data.local.PatientProfile
 import org.alertaycuidado.falciforme.data.local.ReminderCategory
 import org.alertaycuidado.falciforme.data.local.ReminderFrequency
 import org.alertaycuidado.falciforme.data.local.TransfusionRecord
+import org.alertaycuidado.falciforme.data.local.VaccineControlRecord
+import org.alertaycuidado.falciforme.data.local.VaccineRecordCategory
 import org.alertaycuidado.falciforme.domain.ClinicalCalculators
 import org.alertaycuidado.falciforme.domain.Phase2ClinicalTools
 import org.alertaycuidado.falciforme.domain.TransfusionRiskWindow
+import org.alertaycuidado.falciforme.model.EmergencyCountry
 import org.alertaycuidado.falciforme.pdf.ClinicalPdfGenerator
+import org.alertaycuidado.falciforme.pdf.EmergencyLockScreenCardGenerator
+import org.alertaycuidado.falciforme.ui.components.DatePickerOutlinedField
 import org.alertaycuidado.falciforme.ui.components.SectionHeader
+import org.alertaycuidado.falciforme.ui.components.TimePickerOutlinedField
 import org.alertaycuidado.falciforme.ui.theme.AppColors
 import kotlin.math.roundToInt
 
@@ -177,16 +185,318 @@ private val reminderTemplates = listOf(
     )
 )
 
+private val vaccineTemplates = listOf(
+    "Beyfortus (nirsevimab · VSR)" to VaccineRecordCategory.VACCINE,
+    "Neumococo (PCV15 / PCV20 / PPSV23)" to VaccineRecordCategory.VACCINE,
+    "Meningococo (ACWY y B)" to VaccineRecordCategory.VACCINE,
+    "Haemophilus influenzae tipo b (Hib)" to VaccineRecordCategory.VACCINE,
+    "Influenza estacional anual" to VaccineRecordCategory.VACCINE,
+    "COVID-19 refuerzo anual" to VaccineRecordCategory.VACCINE,
+    "Hepatitis B / Hepatitis A" to VaccineRecordCategory.VACCINE,
+    "Doppler Transcraneal (DTC) anual" to VaccineRecordCategory.SCREENING,
+    "Revisión de Oftalmología (retina)" to VaccineRecordCategory.SCREENING,
+    "Ecocardiograma / Función renal anual" to VaccineRecordCategory.SCREENING
+)
+
+fun LazyListScope.vaccinesSectionItems(
+    vaccines: List<VaccineControlRecord>,
+    onAddVaccine: (VaccineControlRecord) -> Unit,
+    onUpdateVaccine: (VaccineControlRecord) -> Unit,
+    onDeleteVaccine: (Long) -> Unit
+) {
+    item {
+        VaccineControlPanel(
+            vaccines = vaccines,
+            onAddVaccine = onAddVaccine,
+            onUpdateVaccine = onUpdateVaccine,
+            onDeleteVaccine = onDeleteVaccine
+        )
+    }
+}
+
+@Composable
+private fun VaccineControlPanel(
+    vaccines: List<VaccineControlRecord>,
+    onAddVaccine: (VaccineControlRecord) -> Unit,
+    onUpdateVaccine: (VaccineControlRecord) -> Unit,
+    onDeleteVaccine: (Long) -> Unit
+) {
+    var editingId by rememberSaveable { mutableStateOf<Long?>(null) }
+    val editingRecord = vaccines.firstOrNull { it.id == editingId }
+
+    var vaccineName by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.vaccineName.orEmpty()) }
+    var category by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.category ?: VaccineRecordCategory.VACCINE) }
+    var isApplied by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.isApplied ?: true) }
+    var appliedDate by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.appliedDate.orEmpty()) }
+    var nextDueDate by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.nextDueDate.orEmpty()) }
+    var notes by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.notes.orEmpty()) }
+    var errorMsg by rememberSaveable(editingRecord?.id) { mutableStateOf<String?>(null) }
+
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = BorderStroke(1.dp, AppColors.SafeGreen.copy(alpha = 0.4f))
+        ) {
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = if (editingRecord != null) "✏️ Editando Vacuna / Control" else "💉 Registrar Vacuna o Estudio",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = AppColors.SafeGreen
+                )
+                Text(
+                    text = "Plantillas rápidas (toca una para rellenar):",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(vaccineTemplates) { (tplName, tplCat) ->
+                        FilterChip(
+                            selected = vaccineName == tplName,
+                            onClick = {
+                                vaccineName = tplName
+                                category = tplCat
+                                errorMsg = null
+                            },
+                            label = { Text(tplName, maxLines = 1, softWrap = false) }
+                        )
+                    }
+                }
+                OutlinedTextField(
+                    value = vaccineName,
+                    onValueChange = { vaccineName = it; errorMsg = null },
+                    label = { Text("Nombre de vacuna o estudio") },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true
+                )
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(VaccineRecordCategory.entries) { cat ->
+                        FilterChip(
+                            selected = category == cat,
+                            onClick = { category = cat },
+                            label = { Text(cat.label, maxLines = 1, softWrap = false) }
+                        )
+                    }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = isApplied, onCheckedChange = { isApplied = it })
+                    Text(
+                        text = if (isApplied) "Aplicada / Realizada" else "Pendiente de aplicar o realizar",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+                if (isApplied) {
+                    DatePickerOutlinedField(
+                        value = appliedDate,
+                        onValueChange = { appliedDate = it; errorMsg = null },
+                        label = "Fecha aplicada / realizada",
+                        allowFuture = false,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                DatePickerOutlinedField(
+                    value = nextDueDate,
+                    onValueChange = { nextDueDate = it; errorMsg = null },
+                    label = "Próximo refuerzo / cita (opcional)",
+                    allowFuture = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                OutlinedTextField(
+                    value = notes,
+                    onValueChange = { notes = it },
+                    label = { Text("Notas (lote, clínica o resultado)") },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                errorMsg?.let { err ->
+                    Text(
+                        text = "⚠️ $err",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold,
+                        color = AppColors.SosRed
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (editingRecord != null) {
+                        OutlinedButton(
+                            onClick = { editingId = null; errorMsg = null },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Cancelar", textAlign = TextAlign.Center)
+                        }
+                    }
+                    Button(
+                        onClick = {
+                            val cleanName = vaccineName.trim()
+                            if (cleanName.isEmpty()) {
+                                errorMsg = "Escribe o selecciona el nombre de la vacuna o estudio."
+                                return@Button
+                            }
+                            val validApplied = if (isApplied && appliedDate.isNotBlank()) {
+                                ClinicalCalculators.normalizeValidClinicalDate(appliedDate, allowFuture = false)
+                                    ?: run {
+                                        errorMsg = "La fecha aplicada no es válida o es futura."
+                                        return@Button
+                                    }
+                            } else {
+                                ""
+                            }
+                            val validNext = if (nextDueDate.isNotBlank()) {
+                                ClinicalCalculators.normalizeValidClinicalDate(nextDueDate, allowFuture = true)
+                                    ?: run {
+                                        errorMsg = "La fecha de próximo refuerzo no es válida."
+                                        return@Button
+                                    }
+                            } else {
+                                ""
+                            }
+                            errorMsg = null
+                            val record = VaccineControlRecord(
+                                id = editingRecord?.id ?: 0L,
+                                vaccineName = cleanName,
+                                category = category,
+                                appliedDate = validApplied,
+                                nextDueDate = validNext,
+                                isApplied = isApplied,
+                                notes = notes.trim(),
+                                createdAt = editingRecord?.createdAt ?: System.currentTimeMillis()
+                            )
+                            if (editingRecord != null) {
+                                onUpdateVaccine(record)
+                                editingId = null
+                            } else {
+                                onAddVaccine(record)
+                            }
+                            vaccineName = ""
+                            appliedDate = ""
+                            nextDueDate = ""
+                            notes = ""
+                            isApplied = true
+                        },
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidGreenButton),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text(
+                            text = if (editingRecord != null) "Actualizar" else "Guardar en Carnet",
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+            }
+        }
+
+        SectionHeader(
+            title = "Carnet Registrado (${vaccines.size})",
+            subtitle = "Se incluye automáticamente en el PDF de Resumen Clínico para tu hematólogo."
+        )
+
+        if (vaccines.isEmpty()) {
+            EmptyPhase2Card("Aún no hay vacunas o controles guardados. Toca una plantilla arriba (ej. Beyfortus, Neumococo, Influenza o Doppler Transcraneal) para llevar tu carnet al día.")
+        } else {
+            vaccines.forEach { record ->
+                val accent = if (record.isApplied) AppColors.SafeGreen else AppColors.AmberAlert
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = BorderStroke(1.dp, accent.copy(alpha = 0.45f))
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = (if (record.isApplied) "✅ " else "⏳ ") + record.vaccineName,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = accent,
+                                modifier = Modifier.weight(1f)
+                            )
+                            TextButton(onClick = { editingId = record.id }) {
+                                Text("Editar", color = AppColors.ClinicalBlue, maxLines = 1, softWrap = false)
+                            }
+                            TextButton(
+                                onClick = {
+                                    if (editingId == record.id) editingId = null
+                                    onDeleteVaccine(record.id)
+                                }
+                            ) {
+                                Text("Eliminar", color = AppColors.SosRed, maxLines = 1, softWrap = false)
+                            }
+                        }
+                        Text(
+                            text = "${record.category.label} · ${if (record.isApplied) "Aplicada" else "Pendiente"}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        if (record.appliedDate.isNotBlank()) {
+                            Text("• Aplicada / realizada: ${record.appliedDate}", style = MaterialTheme.typography.bodySmall)
+                        }
+                        if (record.nextDueDate.isNotBlank()) {
+                            Text("• Próximo refuerzo / cita: ${record.nextDueDate}", style = MaterialTheme.typography.bodySmall)
+                        }
+                        if (record.notes.isNotBlank()) {
+                            Text("• Notas: ${record.notes}", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 fun LazyListScope.painDiarySectionItems(
     painEpisodes: List<PainEpisodeRecord>,
     onAddPainEpisode: (PainEpisodeRecord) -> Unit,
+    onUpdatePainEpisode: (PainEpisodeRecord) -> Unit = {},
     onDeletePainEpisode: (Long) -> Unit
 ) {
     item {
-        PainEpisodeEntryForm(onAddPainEpisode = onAddPainEpisode)
+        PainDiaryPanel(
+            painEpisodes = painEpisodes,
+            onAddPainEpisode = onAddPainEpisode,
+            onUpdatePainEpisode = onUpdatePainEpisode,
+            onDeletePainEpisode = onDeletePainEpisode
+        )
     }
-    item {
-        val erCount = painEpisodes.count { it.wentToEr }
+}
+
+@Composable
+private fun PainDiaryPanel(
+    painEpisodes: List<PainEpisodeRecord>,
+    onAddPainEpisode: (PainEpisodeRecord) -> Unit,
+    onUpdatePainEpisode: (PainEpisodeRecord) -> Unit,
+    onDeletePainEpisode: (Long) -> Unit
+) {
+    var editingId by rememberSaveable { mutableStateOf<Long?>(null) }
+    val editingEpisode = painEpisodes.firstOrNull { it.id == editingId }
+    val erCount = painEpisodes.count { it.wentToEr }
+
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        PainEpisodeEntryForm(
+            editingRecord = editingEpisode,
+            onCancelEdit = { editingId = null },
+            onAddPainEpisode = onAddPainEpisode,
+            onUpdatePainEpisode = { updated ->
+                onUpdatePainEpisode(updated)
+                editingId = null
+            }
+        )
         SectionHeader(
             title = "Historial de Dolor (${painEpisodes.size})",
             subtitle = if (painEpisodes.isEmpty()) {
@@ -195,34 +505,50 @@ fun LazyListScope.painDiarySectionItems(
                 "$erCount episodio(s) requirieron valoración en Urgencias."
             }
         )
-    }
-    if (painEpisodes.isEmpty()) {
-        item {
+        if (painEpisodes.isEmpty()) {
             EmptyPhase2Card("Aún no hay episodios registrados en tu bitácora. Puedes anotar intensidad con caritas (0–10), zona corporal, desencadenante y qué ayudó a aliviarlo.")
-        }
-    } else {
-        items(painEpisodes, key = { "pain_${it.id}" }) { episode ->
-            PainEpisodeHistoryCard(
-                episode = episode,
-                onDelete = { onDeletePainEpisode(episode.id) }
-            )
+        } else {
+            painEpisodes.forEach { episode ->
+                PainEpisodeHistoryCard(
+                    episode = episode,
+                    onEdit = { editingId = episode.id },
+                    onDelete = {
+                        if (editingId == episode.id) editingId = null
+                        onDeletePainEpisode(episode.id)
+                    }
+                )
+            }
         }
     }
 }
 
 @Composable
-fun PainEpisodeEntryForm(onAddPainEpisode: (PainEpisodeRecord) -> Unit) {
-    var episodeDate by rememberSaveable { mutableStateOf(ClinicalCalculators.todayIsoDate()) }
-    var dateError by rememberSaveable { mutableStateOf<String?>(null) }
-    var timeOfDay by rememberSaveable { mutableStateOf("") }
-    var intensity by rememberSaveable { mutableIntStateOf(4) }
-    var bodyZone by rememberSaveable { mutableStateOf(painBodyZones.first()) }
-    var customZone by rememberSaveable { mutableStateOf("") }
-    var durationLabel by rememberSaveable { mutableStateOf("") }
-    var trigger by rememberSaveable { mutableStateOf(painTriggers.first()) }
-    var actionsAndRelief by rememberSaveable { mutableStateOf("") }
-    var wentToEr by rememberSaveable { mutableStateOf(false) }
-    var notes by rememberSaveable { mutableStateOf("") }
+fun PainEpisodeEntryForm(
+    editingRecord: PainEpisodeRecord? = null,
+    onCancelEdit: () -> Unit = {},
+    onAddPainEpisode: (PainEpisodeRecord) -> Unit,
+    onUpdatePainEpisode: (PainEpisodeRecord) -> Unit = {}
+) {
+    var episodeDate by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.episodeDate ?: ClinicalCalculators.todayIsoDate()) }
+    var dateError by rememberSaveable(editingRecord?.id) { mutableStateOf<String?>(null) }
+    val initialTimeParts = editingRecord?.timeOfDay?.split(":").orEmpty()
+    var hourText by rememberSaveable(editingRecord?.id) { mutableStateOf(initialTimeParts.getOrNull(0).orEmpty()) }
+    var minuteText by rememberSaveable(editingRecord?.id) { mutableStateOf(initialTimeParts.getOrNull(1).orEmpty()) }
+    var intensity by rememberSaveable(editingRecord?.id) { mutableIntStateOf(editingRecord?.intensity ?: 4) }
+    val initialZoneMatchesPreset = editingRecord != null && editingRecord.bodyZone in painBodyZones
+    var bodyZone by rememberSaveable(editingRecord?.id) {
+        mutableStateOf(if (initialZoneMatchesPreset) editingRecord.bodyZone else painBodyZones.first())
+    }
+    var customZone by rememberSaveable(editingRecord?.id) {
+        mutableStateOf(if (editingRecord != null && !initialZoneMatchesPreset) editingRecord.bodyZone else "")
+    }
+    var durationLabel by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.durationLabel.orEmpty()) }
+    var trigger by rememberSaveable(editingRecord?.id) {
+        mutableStateOf(editingRecord?.probableTrigger?.ifBlank { painTriggers.first() } ?: painTriggers.first())
+    }
+    var actionsAndRelief by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.actionsAndRelief.orEmpty()) }
+    var wentToEr by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.wentToEr ?: false) }
+    var notes by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.notes.orEmpty()) }
 
     val activeZone = customZone.trim().ifBlank { bodyZone }
     val zoneWarning = Phase2ClinicalTools.highRiskPainWarningForZone(activeZone)
@@ -239,29 +565,27 @@ fun PainEpisodeEntryForm(onAddPainEpisode: (PainEpisodeRecord) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(
-                text = "😣 Registrar Episodio de Dolor",
+                text = if (editingRecord != null) "✏️ Editando Episodio (${editingRecord.episodeDate})" else "😣 Registrar Episodio de Dolor",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = AppColors.ClinicalBlue
             )
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
+                DatePickerOutlinedField(
                     value = episodeDate,
                     onValueChange = { episodeDate = it; dateError = null },
-                    label = { Text("Fecha (AAAA-MM-DD)") },
+                    label = "Fecha",
                     isError = dateError != null,
-                    supportingText = dateError?.let { err -> { Text(err) } },
-                    modifier = Modifier.weight(1f),
-                    singleLine = true
+                    allowFuture = false,
+                    modifier = Modifier.weight(1.25f)
                 )
-                OutlinedTextField(
-                    value = timeOfDay,
-                    onValueChange = { timeOfDay = it },
-                    label = { Text("Hora aprox.") },
-                    placeholder = { Text("Ej. 18:30") },
-                    modifier = Modifier.weight(1f),
-                    singleLine = true
+                TimePickerOutlinedField(
+                    hourText = hourText,
+                    minuteText = minuteText,
+                    onTimePicked = { h, m -> hourText = h; minuteText = m },
+                    label = "Hora",
+                    modifier = Modifier.weight(0.95f)
                 )
             }
 
@@ -407,45 +731,66 @@ fun PainEpisodeEntryForm(onAddPainEpisode: (PainEpisodeRecord) -> Unit) {
                 )
             }
 
-            Button(
-                onClick = {
-                    val raw = episodeDate.ifBlank { ClinicalCalculators.todayIsoDate() }
-                    val validDate = ClinicalCalculators.normalizeValidClinicalDate(raw, allowFuture = false)
-                    if (validDate == null) {
-                        dateError = "Usa una fecha válida (AAAA-MM-DD o DD/MM/AAAA, no futura)."
-                        return@Button
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (editingRecord != null) {
+                    OutlinedButton(
+                        onClick = { onCancelEdit(); dateError = null },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text("Cancelar", textAlign = TextAlign.Center)
                     }
-                    dateError = null
-                    episodeDate = validDate
-                    onAddPainEpisode(
-                        PainEpisodeRecord(
+                }
+                Button(
+                    onClick = {
+                        val raw = episodeDate.ifBlank { ClinicalCalculators.todayIsoDate() }
+                        val validDate = ClinicalCalculators.normalizeValidClinicalDate(raw, allowFuture = false)
+                        if (validDate == null) {
+                            dateError = "Usa una fecha válida (AAAA-MM-DD o DD/MM/AAAA, no futura)."
+                            return@Button
+                        }
+                        dateError = null
+                        episodeDate = validDate
+                        val formattedTime = if (hourText.isNotBlank() && minuteText.isNotBlank()) {
+                            "${hourText.padStart(2, '0')}:${minuteText.padStart(2, '0')}"
+                        } else {
+                            ""
+                        }
+                        val record = PainEpisodeRecord(
+                            id = editingRecord?.id ?: 0L,
                             episodeDate = validDate,
-                            timeOfDay = timeOfDay.trim(),
+                            timeOfDay = formattedTime,
                             intensity = intensity,
                             bodyZone = activeZone,
                             durationLabel = durationLabel.trim(),
                             probableTrigger = trigger,
                             actionsAndRelief = actionsAndRelief.trim(),
                             wentToEr = wentToEr,
-                            notes = notes.trim()
+                            notes = notes.trim(),
+                            createdAt = editingRecord?.createdAt ?: System.currentTimeMillis()
                         )
+                        if (editingRecord != null) onUpdatePainEpisode(record) else onAddPainEpisode(record)
+                        hourText = ""
+                        minuteText = ""
+                        durationLabel = ""
+                        actionsAndRelief = ""
+                        wentToEr = false
+                        notes = ""
+                    },
+                    modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text(
+                        text = if (editingRecord != null) "Actualizar" else "Guardar episodio",
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center
                     )
-                    timeOfDay = ""
-                    durationLabel = ""
-                    actionsAndRelief = ""
-                    wentToEr = false
-                    notes = ""
-                },
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton),
-                shape = RoundedCornerShape(12.dp)
-            ) {
-                Text(
-                    text = "Guardar episodio en bitácora",
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center
-                )
+                }
             }
         }
     }
@@ -454,6 +799,7 @@ fun PainEpisodeEntryForm(onAddPainEpisode: (PainEpisodeRecord) -> Unit) {
 @Composable
 private fun PainEpisodeHistoryCard(
     episode: PainEpisodeRecord,
+    onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
     val (emoji, label) = Phase2ClinicalTools.painFaceForIntensity(episode.intensity)
@@ -481,7 +827,10 @@ private fun PainEpisodeHistoryCard(
                     color = accent,
                     modifier = Modifier.weight(1f)
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                TextButton(onClick = onEdit) {
+                    Text("Editar", color = AppColors.ClinicalBlue, maxLines = 1, softWrap = false)
+                }
                 TextButton(onClick = onDelete) {
                     Text(
                         text = "Eliminar",
@@ -523,44 +872,84 @@ private fun PainEpisodeHistoryCard(
 fun LazyListScope.careRemindersSectionItems(
     reminders: List<CareReminderRecord>,
     onAddReminder: (CareReminderRecord) -> Unit,
+    onUpdateReminder: (CareReminderRecord) -> Unit = {},
+    onMarkReminderCompleted: (Long) -> Unit = {},
     onToggleReminder: (Long, Boolean) -> Unit,
     onDeleteReminder: (Long) -> Unit
 ) {
     item {
-        CareReminderEntryForm(onAddReminder = onAddReminder)
-    }
-    item {
-        SectionHeader(
-            title = "Mis Recordatorios Locales (${reminders.size})",
-            subtitle = "Alertas dentro de tu teléfono para medicación indicada y chequeos anuales. Se reprograman tras reiniciar el equipo."
+        CareRemindersPanel(
+            reminders = reminders,
+            onAddReminder = onAddReminder,
+            onUpdateReminder = onUpdateReminder,
+            onMarkReminderCompleted = onMarkReminderCompleted,
+            onToggleReminder = onToggleReminder,
+            onDeleteReminder = onDeleteReminder
         )
     }
-    if (reminders.isEmpty()) {
-        item {
+}
+
+@Composable
+private fun CareRemindersPanel(
+    reminders: List<CareReminderRecord>,
+    onAddReminder: (CareReminderRecord) -> Unit,
+    onUpdateReminder: (CareReminderRecord) -> Unit,
+    onMarkReminderCompleted: (Long) -> Unit,
+    onToggleReminder: (Long, Boolean) -> Unit,
+    onDeleteReminder: (Long) -> Unit
+) {
+    var editingId by rememberSaveable { mutableStateOf<Long?>(null) }
+    val editingReminder = reminders.firstOrNull { it.id == editingId }
+
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        CareReminderEntryForm(
+            editingRecord = editingReminder,
+            onCancelEdit = { editingId = null },
+            onAddReminder = onAddReminder,
+            onUpdateReminder = { updated ->
+                onUpdateReminder(updated)
+                editingId = null
+            }
+        )
+        SectionHeader(
+            title = "Mis Recordatorios Locales (${reminders.size})",
+            subtitle = "Alertas con botones 'Ya la tomé' y 'Posponer 15 min'. Se reprograman tras reiniciar el equipo."
+        )
+        if (reminders.isEmpty()) {
             EmptyPhase2Card("Aún no tienes recordatorios programados. Toca alguna plantilla arriba (ej. Hidroxiurea, Penicilina o Doppler Transcraneal anual) para crear uno en segundos.")
-        }
-    } else {
-        items(reminders, key = { "rem_${it.id}" }) { reminder ->
-            CareReminderCard(
-                record = reminder,
-                onToggle = { checked -> onToggleReminder(reminder.id, checked) },
-                onDelete = { onDeleteReminder(reminder.id) }
-            )
+        } else {
+            reminders.forEach { reminder ->
+                CareReminderCard(
+                    record = reminder,
+                    onMarkCompleted = { onMarkReminderCompleted(reminder.id) },
+                    onEdit = { editingId = reminder.id },
+                    onToggle = { checked -> onToggleReminder(reminder.id, checked) },
+                    onDelete = {
+                        if (editingId == reminder.id) editingId = null
+                        onDeleteReminder(reminder.id)
+                    }
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
+private fun CareReminderEntryForm(
+    editingRecord: CareReminderRecord?,
+    onCancelEdit: () -> Unit,
+    onAddReminder: (CareReminderRecord) -> Unit,
+    onUpdateReminder: (CareReminderRecord) -> Unit
+) {
     val context = LocalContext.current
-    var title by rememberSaveable { mutableStateOf("") }
-    var category by rememberSaveable { mutableStateOf(ReminderCategory.DAILY_MEDICATION) }
-    var frequency by rememberSaveable { mutableStateOf(ReminderFrequency.DAILY) }
-    var hourText by rememberSaveable { mutableStateOf("08") }
-    var minuteText by rememberSaveable { mutableStateOf("00") }
-    var targetDate by rememberSaveable { mutableStateOf(ClinicalCalculators.todayIsoDate()) }
-    var note by rememberSaveable { mutableStateOf("") }
-    var errorMsg by rememberSaveable { mutableStateOf<String?>(null) }
+    var title by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.title.orEmpty()) }
+    var category by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.category ?: ReminderCategory.DAILY_MEDICATION) }
+    var frequency by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.frequency ?: ReminderFrequency.DAILY) }
+    var hourText by rememberSaveable(editingRecord?.id) { mutableStateOf((editingRecord?.hour ?: 8).toString().padStart(2, '0')) }
+    var minuteText by rememberSaveable(editingRecord?.id) { mutableStateOf((editingRecord?.minute ?: 0).toString().padStart(2, '0')) }
+    var targetDate by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.targetDate?.ifBlank { ClinicalCalculators.todayIsoDate() } ?: ClinicalCalculators.todayIsoDate()) }
+    var note by rememberSaveable(editingRecord?.id) { mutableStateOf(editingRecord?.note.orEmpty()) }
+    var errorMsg by rememberSaveable(editingRecord?.id) { mutableStateOf<String?>(null) }
 
     var hasNotificationPermission by rememberSaveable {
         mutableStateOf(
@@ -625,18 +1014,24 @@ private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
             }
         }
         errorMsg = null
-        onAddReminder(
-            CareReminderRecord(
-                title = cleanTitle,
-                category = category,
-                frequency = frequency,
-                hour = h,
-                minute = m,
-                targetDate = dateValue,
-                note = note.trim(),
-                isEnabled = true
-            )
+        val record = CareReminderRecord(
+            id = editingRecord?.id ?: 0L,
+            title = cleanTitle,
+            category = category,
+            frequency = frequency,
+            hour = h,
+            minute = m,
+            targetDate = dateValue,
+            note = note.trim(),
+            isEnabled = editingRecord?.isEnabled ?: true,
+            lastCompletedAt = editingRecord?.lastCompletedAt.orEmpty(),
+            createdAt = editingRecord?.createdAt ?: System.currentTimeMillis()
         )
+        if (editingRecord != null) {
+            onUpdateReminder(record)
+        } else {
+            onAddReminder(record)
+        }
         title = ""
         note = ""
     }
@@ -727,7 +1122,7 @@ private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = "⏰ Nuevo Recordatorio Local",
+                    text = if (editingRecord != null) "✏️ Editando Recordatorio" else "⏰ Nuevo Recordatorio Local",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = AppColors.ClinicalBlue
@@ -789,40 +1184,25 @@ private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
                     }
                 }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = hourText,
-                        onValueChange = { hourText = it.filter { ch -> ch.isDigit() }.take(2); errorMsg = null },
-                        label = { Text("Hora (0–23)") },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        modifier = Modifier.weight(1f),
-                        singleLine = true
-                    )
-                    OutlinedTextField(
-                        value = minuteText,
-                        onValueChange = { minuteText = it.filter { ch -> ch.isDigit() }.take(2); errorMsg = null },
-                        label = { Text("Minuto (0–59)") },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        modifier = Modifier.weight(1f),
-                        singleLine = true
-                    )
-                }
+                TimePickerOutlinedField(
+                    hourText = hourText,
+                    minuteText = minuteText,
+                    onTimePicked = { h, m -> hourText = h; minuteText = m; errorMsg = null },
+                    label = "Hora del recordatorio (toca 🕒)",
+                    modifier = Modifier.fillMaxWidth()
+                )
 
                 if (frequency != ReminderFrequency.DAILY) {
-                    OutlinedTextField(
+                    DatePickerOutlinedField(
                         value = targetDate,
                         onValueChange = { targetDate = it; errorMsg = null },
-                        label = {
-                            Text(
-                                if (frequency == ReminderFrequency.ANNUAL_DATE) {
-                                    "Fecha base anual (AAAA-MM-DD)"
-                                } else {
-                                    "Fecha de la cita (AAAA-MM-DD)"
-                                }
-                            )
+                        label = if (frequency == ReminderFrequency.ANNUAL_DATE) {
+                            "Fecha base anual (AAAA-MM-DD)"
+                        } else {
+                            "Fecha de la cita (AAAA-MM-DD)"
                         },
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true
+                        allowFuture = true,
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
 
@@ -843,23 +1223,37 @@ private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
                     )
                 }
 
-                Button(
-                    onClick = {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotificationPermission) {
-                            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        }
-                        trySaveReminder()
-                    },
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton),
-                    shape = RoundedCornerShape(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(
-                        text = "Programar recordatorio local",
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center
-                    )
+                    if (editingRecord != null) {
+                        OutlinedButton(
+                            onClick = { onCancelEdit(); errorMsg = null },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Cancelar", textAlign = TextAlign.Center)
+                        }
+                    }
+                    Button(
+                        onClick = {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotificationPermission) {
+                                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            }
+                            trySaveReminder()
+                        },
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text(
+                            text = if (editingRecord != null) "Actualizar" else "Programar recordatorio",
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center
+                        )
+                    }
                 }
             }
         }
@@ -869,6 +1263,8 @@ private fun CareReminderEntryForm(onAddReminder: (CareReminderRecord) -> Unit) {
 @Composable
 private fun CareReminderCard(
     record: CareReminderRecord,
+    onMarkCompleted: () -> Unit,
+    onEdit: () -> Unit,
     onToggle: (Boolean) -> Unit,
     onDelete: () -> Unit
 ) {
@@ -913,12 +1309,27 @@ private fun CareReminderCard(
             if (record.note.isNotBlank()) {
                 Text("• ${record.note}", style = MaterialTheme.typography.bodySmall)
             }
+            if (record.lastCompletedAt.isNotBlank()) {
+                Text(
+                    text = "✓ Última toma/confirmación: ${record.lastCompletedAt}",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = AppColors.SafeGreen
+                )
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                TextButton(onClick = onMarkCompleted) {
+                    Text("✓ Tomada", color = AppColors.SafeGreen, maxLines = 1, softWrap = false)
+                }
+                TextButton(onClick = onEdit) {
+                    Text("Editar", color = AppColors.ClinicalBlue, maxLines = 1, softWrap = false)
+                }
                 TextButton(onClick = onDelete) {
-                    Text("Eliminar", color = AppColors.SosRed)
+                    Text("Eliminar", color = AppColors.SosRed, maxLines = 1, softWrap = false)
                 }
             }
         }
@@ -927,18 +1338,26 @@ private fun CareReminderCard(
 
 fun LazyListScope.pdfExportSectionItems(
     profile: PatientProfile,
+    selectedCountry: EmergencyCountry? = null,
     labs: List<LabResultRecord>,
     transfusions: List<TransfusionRecord>,
     painEpisodes: List<PainEpisodeRecord>,
-    riskWindow: TransfusionRiskWindow?
+    vaccines: List<VaccineControlRecord> = emptyList(),
+    riskWindow: TransfusionRiskWindow?,
+    onBuildBackupJson: () -> String = { "" },
+    onRestoreBackupJson: (String) -> Result<String> = { Result.failure(IllegalStateException("No disponible")) }
 ) {
     item {
         PdfExportPanel(
             profile = profile,
+            selectedCountry = selectedCountry,
             labs = labs,
             transfusions = transfusions,
             painEpisodes = painEpisodes,
-            riskWindow = riskWindow
+            vaccines = vaccines,
+            riskWindow = riskWindow,
+            onBuildBackupJson = onBuildBackupJson,
+            onRestoreBackupJson = onRestoreBackupJson
         )
     }
 }
@@ -946,10 +1365,14 @@ fun LazyListScope.pdfExportSectionItems(
 @Composable
 private fun PdfExportPanel(
     profile: PatientProfile,
+    selectedCountry: EmergencyCountry?,
     labs: List<LabResultRecord>,
     transfusions: List<TransfusionRecord>,
     painEpisodes: List<PainEpisodeRecord>,
-    riskWindow: TransfusionRiskWindow?
+    vaccines: List<VaccineControlRecord>,
+    riskWindow: TransfusionRiskWindow?,
+    onBuildBackupJson: () -> String,
+    onRestoreBackupJson: (String) -> Result<String>
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -965,6 +1388,115 @@ private fun PdfExportPanel(
 
     var isGenerating by rememberSaveable { mutableStateOf(false) }
     var statusMessage by rememberSaveable { mutableStateOf<String?>(null) }
+    var pendingRestoreJson by rememberSaveable { mutableStateOf<String?>(null) }
+
+    val exportBackupLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            isGenerating = true
+            statusMessage = "⏳ Guardando respaldo local..."
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    val jsonText = onBuildBackupJson()
+                    context.contentResolver.openOutputStream(uri)?.use { out ->
+                        LocalBackupManager.writeTextToStream(out, jsonText)
+                    } ?: error("No se pudo abrir el archivo de destino.")
+                }
+            }
+            isGenerating = false
+            statusMessage = result.fold(
+                onSuccess = { "✅ Respaldo guardado correctamente en tu dispositivo." },
+                onFailure = { "⚠️ Error al guardar respaldo: ${it.message ?: "error inesperado"}" }
+            )
+        }
+    }
+
+    val importBackupLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openInputStream(uri)?.use { input ->
+                        LocalBackupManager.readTextFromStream(input)
+                    } ?: error("No se pudo leer el archivo seleccionado.")
+                }
+            }
+            result.onSuccess { rawJson ->
+                val check = LocalBackupManager.decodeBackupJson(rawJson)
+                check.onSuccess {
+                    pendingRestoreJson = rawJson
+                }.onFailure { err ->
+                    statusMessage = "⚠️ Archivo inválido: ${err.message ?: "formato no reconocido"}"
+                }
+            }.onFailure { err ->
+                statusMessage = "⚠️ No se pudo abrir el archivo: ${err.message ?: "error inesperado"}"
+            }
+        }
+    }
+
+    pendingRestoreJson?.let { rawToRestore ->
+        AlertDialog(
+            onDismissRequest = { pendingRestoreJson = null },
+            title = { Text("¿Restaurar respaldo local?", fontWeight = FontWeight.Bold) },
+            text = {
+                Text("Esto reemplazará los datos actuales de tu Ficha Basal, análisis, transfusiones, bitácora, vacunas y recordatorios con los del archivo seleccionado.")
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        pendingRestoreJson = null
+                        scope.launch {
+                            val res = withContext(Dispatchers.IO) { onRestoreBackupJson(rawToRestore) }
+                            statusMessage = res.fold(
+                                onSuccess = { "✅ $it" },
+                                onFailure = { "⚠️ No se pudo restaurar: ${it.message ?: "error inesperado"}" }
+                            )
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton)
+                ) {
+                    Text("Sí, restaurar", color = Color.White)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingRestoreJson = null }) {
+                    Text("Cancelar")
+                }
+            }
+        )
+    }
+
+    fun exportLockScreenPng(shareDirectly: Boolean) {
+        if (isGenerating) return
+        scope.launch {
+            isGenerating = true
+            statusMessage = "⏳ Generando tarjeta PNG para pantalla de bloqueo..."
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    EmergencyLockScreenCardGenerator.generateLockScreenCardPng(
+                        context = context,
+                        profile = profile,
+                        country = selectedCountry
+                    )
+                }
+            }
+            isGenerating = false
+            result.onSuccess { file ->
+                statusMessage = "✅ Tarjeta lista: ${file.name}"
+                if (shareDirectly) {
+                    EmergencyLockScreenCardGenerator.sharePngFile(context, file, "Guardar o compartir tarjeta de emergencia")
+                } else {
+                    EmergencyLockScreenCardGenerator.openPngFile(context, file)
+                }
+            }.onFailure { err ->
+                statusMessage = "⚠️ No se pudo generar la imagen: ${err.message ?: "error inesperado"}"
+            }
+        }
+    }
 
     fun exportPdf(shareDirectly: Boolean, generator: () -> java.io.File) {
         if (isGenerating) return
@@ -1024,7 +1556,7 @@ private fun PdfExportPanel(
                     color = AppColors.ClinicalBlue
                 )
                 Text(
-                    text = "Incluye tu Ficha Basal, alerta de ventana post-transfusión (si aplica), ${transfusions.size} transfusiones, ${labs.size} análisis y ${painEpisodes.size} episodios de dolor.",
+                    text = "Incluye tu Ficha Basal, ventana post-transfusión (si aplica), ${transfusions.size} transfusiones, ${labs.size} análisis, ${painEpisodes.size} episodios de dolor y ${vaccines.size} vacunas/controles.",
                     style = MaterialTheme.typography.bodySmall
                 )
                 PdfActionButtons(
@@ -1032,14 +1564,14 @@ private fun PdfExportPanel(
                     onShare = {
                         exportPdf(shareDirectly = true) {
                             ClinicalPdfGenerator.generateClinicalSummaryPdf(
-                                context, profile, labs, transfusions, painEpisodes, riskWindow
+                                context, profile, labs, transfusions, painEpisodes, riskWindow, vaccines
                             )
                         }
                     },
                     onOpen = {
                         exportPdf(shareDirectly = false) {
                             ClinicalPdfGenerator.generateClinicalSummaryPdf(
-                                context, profile, labs, transfusions, painEpisodes, riskWindow
+                                context, profile, labs, transfusions, painEpisodes, riskWindow, vaccines
                             )
                         }
                     }
@@ -1177,6 +1709,136 @@ private fun PdfExportPanel(
                         }
                     }
                 )
+            }
+        }
+
+        // 4. Tarjeta PNG para Pantalla de Bloqueo / Gafete Escolar
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = BorderStroke(1.dp, AppColors.SosRed.copy(alpha = 0.45f))
+        ) {
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = "🖼️ 4. Tarjeta para Pantalla de Bloqueo / Gafete (PNG)",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = AppColors.SosRed
+                )
+                Text(
+                    text = "Imagen vertical de alto contraste (1080×1920) con diagnóstico, genotipo, Hb basal, alergias, 'NO APLICAR HIELO', familiar y hematólogo. Ideal como fondo de pantalla bloqueada o credencial escolar.",
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Button(
+                        onClick = { exportLockScreenPng(shareDirectly = true) },
+                        enabled = !isGenerating,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(10.dp),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidRedButton)
+                    ) {
+                        Text(
+                            text = "Guardar / Compartir",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                            maxLines = 1,
+                            softWrap = false,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                    OutlinedButton(
+                        onClick = { exportLockScreenPng(shareDirectly = false) },
+                        enabled = !isGenerating,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(10.dp),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp)
+                    ) {
+                        Text(
+                            text = "Ver",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            softWrap = false,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+            }
+        }
+
+        // 5. Respaldo y Restauración Local (.json)
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = BorderStroke(1.dp, AppColors.ClinicalBlue.copy(alpha = 0.45f))
+        ) {
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = "💾 5. Respaldo y Restauración Local (.json)",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = AppColors.ClinicalBlue
+                )
+                Text(
+                    text = "Guarda una copia privada de tu ficha, análisis, transfusiones, dolor, vacunas y recordatorios antes de cambiar o formatear tu teléfono. Ningún dato sale a servidores.",
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Button(
+                        onClick = {
+                            exportBackupLauncher.launch("Respaldo_Falciforme_${ClinicalCalculators.todayIsoDate()}.json")
+                        },
+                        enabled = !isGenerating,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(10.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.SolidBlueButton)
+                    ) {
+                        Text(
+                            text = "📤 Exportar",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                            maxLines = 1,
+                            softWrap = false,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            importBackupLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                        },
+                        enabled = !isGenerating,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(10.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp)
+                    ) {
+                        Text(
+                            text = "📥 Restaurar",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            softWrap = false,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
             }
         }
     }

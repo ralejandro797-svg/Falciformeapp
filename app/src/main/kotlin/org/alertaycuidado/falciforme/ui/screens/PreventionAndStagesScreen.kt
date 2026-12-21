@@ -100,6 +100,7 @@ fun PreventionAndStagesScreen(
     onFetchWeatherByCoordinates: (Double, Double, String) -> Unit = { _, _, _ -> },
     onSelectWeatherCity: (LatAmPresetCity) -> Unit = {},
     onSearchWeatherCity: (String) -> Unit = {},
+    recommendedStageId: String? = null,
     menuResetNonce: Int = 0
 ) {
     var selectedTab by rememberSaveable { mutableStateOf<PreventionSubTab?>(null) }
@@ -180,11 +181,13 @@ fun PreventionAndStagesScreen(
 
             PreventionSubTab.STAGES -> {
                 items(catalog.lifeStages, key = { it.id }) { stage ->
+                    val isCurrentStage = stage.id == recommendedStageId
                     ExpandableClinicalCard(
                         title = "${stage.ageRangeLabel} — ${stage.title}",
-                        badgeText = stage.ageRangeLabel,
-                        badgeColor = AppColors.ClinicalBlue,
-                        initiallyExpanded = stage.id == "stage_0_3m"
+                        badgeText = if (isCurrentStage) "⭐ TU ETAPA ACTUAL · ${stage.ageRangeLabel}" else stage.ageRangeLabel,
+                        badgeColor = if (isCurrentStage) AppColors.SafeGreen else AppColors.ClinicalBlue,
+                        initiallyExpanded = isCurrentStage || (recommendedStageId == null && stage.id == "0_3_meses"),
+                        accentBorderColor = if (isCurrentStage) AppColors.SafeGreen else null
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             stage.highlights.forEach { card ->

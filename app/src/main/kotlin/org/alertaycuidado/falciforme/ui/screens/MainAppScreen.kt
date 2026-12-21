@@ -40,6 +40,7 @@ import org.alertaycuidado.falciforme.data.local.LabResultRecord
 import org.alertaycuidado.falciforme.data.local.PainEpisodeRecord
 import org.alertaycuidado.falciforme.data.local.PatientProfile
 import org.alertaycuidado.falciforme.data.local.TransfusionRecord
+import org.alertaycuidado.falciforme.data.local.VaccineControlRecord
 import org.alertaycuidado.falciforme.model.LatAmPresetCity
 import org.alertaycuidado.falciforme.sos.SosAudioState
 import org.alertaycuidado.falciforme.ui.AppTab
@@ -67,14 +68,24 @@ fun MainAppScreen(
     onCloseDoctorScreen: () -> Unit,
     onSaveProfile: (PatientProfile) -> Unit,
     onAddLab: (LabResultRecord) -> Unit,
+    onUpdateLab: (LabResultRecord) -> Unit = {},
     onDeleteLab: (Long) -> Unit,
     onAddTransfusion: (TransfusionRecord) -> Unit,
+    onUpdateTransfusion: (TransfusionRecord) -> Unit = {},
     onDeleteTransfusion: (Long) -> Unit,
     onAddPainEpisode: (PainEpisodeRecord) -> Unit = {},
+    onUpdatePainEpisode: (PainEpisodeRecord) -> Unit = {},
     onDeletePainEpisode: (Long) -> Unit = {},
     onAddReminder: (CareReminderRecord) -> Unit = {},
+    onUpdateReminder: (CareReminderRecord) -> Unit = {},
+    onMarkReminderCompleted: (Long) -> Unit = {},
     onToggleReminder: (Long, Boolean) -> Unit = { _, _ -> },
     onDeleteReminder: (Long) -> Unit = {},
+    onAddVaccine: (VaccineControlRecord) -> Unit = {},
+    onUpdateVaccine: (VaccineControlRecord) -> Unit = {},
+    onDeleteVaccine: (Long) -> Unit = {},
+    onBuildBackupJson: () -> String = { "" },
+    onRestoreBackupJson: (String) -> Result<String> = { Result.failure(IllegalStateException("No disponible")) },
     onToggleChecklist: (String, Boolean) -> Unit,
     onSyncNewsNow: () -> Unit = {},
     onSyncGeneralNewsNow: () -> Unit = {},
@@ -258,12 +269,14 @@ fun MainAppScreen(
                     onFetchWeatherByCoordinates = onFetchWeatherByCoordinates,
                     onSelectWeatherCity = onSelectWeatherCity,
                     onSearchWeatherCity = onSearchWeatherCity,
+                    recommendedStageId = uiState.ageInfo?.recommendedStageId,
                     menuResetNonce = menuResetNonce
                 )
 
                 AppTab.NUTRITION -> NutritionAndRemediesScreen(
                     catalog = content.nutritionAndRemedies,
                     initialWeightKg = uiState.profile.weightKg,
+                    isUnderSixMonthsDefault = uiState.ageInfo?.isUnderSixMonths == true,
                     menuResetNonce = menuResetNonce
                 )
 
@@ -287,20 +300,32 @@ fun MainAppScreen(
                     transfusions = uiState.transfusions,
                     painEpisodes = uiState.painEpisodes,
                     reminders = uiState.reminders,
+                    vaccines = uiState.vaccines,
+                    selectedCountry = uiState.selectedCountry,
                     themeMode = uiState.themeMode,
                     onSetThemeMode = onSetThemeMode,
                     totalUnits = uiState.totalTransfusedUnits,
                     riskWindow = uiState.latestTransfusionRiskWindow,
                     onSaveProfile = onSaveProfile,
                     onAddLab = onAddLab,
+                    onUpdateLab = onUpdateLab,
                     onDeleteLab = onDeleteLab,
                     onAddTransfusion = onAddTransfusion,
+                    onUpdateTransfusion = onUpdateTransfusion,
                     onDeleteTransfusion = onDeleteTransfusion,
                     onAddPainEpisode = onAddPainEpisode,
+                    onUpdatePainEpisode = onUpdatePainEpisode,
                     onDeletePainEpisode = onDeletePainEpisode,
                     onAddReminder = onAddReminder,
+                    onUpdateReminder = onUpdateReminder,
+                    onMarkReminderCompleted = onMarkReminderCompleted,
                     onToggleReminder = onToggleReminder,
                     onDeleteReminder = onDeleteReminder,
+                    onAddVaccine = onAddVaccine,
+                    onUpdateVaccine = onUpdateVaccine,
+                    onDeleteVaccine = onDeleteVaccine,
+                    onBuildBackupJson = onBuildBackupJson,
+                    onRestoreBackupJson = onRestoreBackupJson,
                     onOpenDoctorScreen = onOpenDoctorScreen,
                     menuResetNonce = menuResetNonce
                 )

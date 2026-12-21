@@ -48,8 +48,8 @@ object Phase2ClinicalTools {
         sb.append("🚨 EMERGENCIA MÉDICA — ANEMIA DE CÉLULAS FALCIFORMES\n")
         if (profile.nameOrInitials.isNotBlank()) {
             sb.append("Paciente: ${profile.nameOrInitials.trim()}")
-            if (profile.ageYears.isNotBlank()) {
-                sb.append(" (${profile.ageYears.trim()} años)")
+            if (profile.birthDateIso.isNotBlank() || profile.ageYears.isNotBlank()) {
+                sb.append(" (${ClinicalCalculators.resolveAgeDisplay(profile.birthDateIso, profile.ageYears)})")
             }
             sb.append("\n")
         }

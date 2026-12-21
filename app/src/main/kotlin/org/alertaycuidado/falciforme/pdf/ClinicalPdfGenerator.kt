@@ -15,6 +15,7 @@ import org.alertaycuidado.falciforme.data.local.LabResultRecord
 import org.alertaycuidado.falciforme.data.local.PainEpisodeRecord
 import org.alertaycuidado.falciforme.data.local.PatientProfile
 import org.alertaycuidado.falciforme.data.local.TransfusionRecord
+import org.alertaycuidado.falciforme.data.local.VaccineControlRecord
 import org.alertaycuidado.falciforme.domain.ClinicalCalculators
 import org.alertaycuidado.falciforme.domain.Phase2ClinicalTools
 import org.alertaycuidado.falciforme.domain.Phase4LabGuidanceEngine
@@ -41,7 +42,8 @@ object ClinicalPdfGenerator {
         labs: List<LabResultRecord>,
         transfusions: List<TransfusionRecord>,
         painEpisodes: List<PainEpisodeRecord>,
-        riskWindow: TransfusionRiskWindow?
+        riskWindow: TransfusionRiskWindow?,
+        vaccines: List<VaccineControlRecord> = emptyList()
     ): File {
         val doc = PdfDocument()
         val cursor = PdfPageCursor(
@@ -50,10 +52,11 @@ object ClinicalPdfGenerator {
             generatedDate = ClinicalCalculators.todayIsoDate()
         )
         try {
+            val ageText = ClinicalCalculators.resolveAgeDisplay(profile.birthDateIso, profile.ageYears)
             cursor.drawHighlightBox(
                 title = "FICHA BASAL DEL PACIENTE (ESTADO SANO)",
                 lines = listOf(
-                    "Paciente: ${profile.nameOrInitials.ifBlank { "No registrado" }}   |   Edad: ${profile.ageYears.ifBlank { "--" }} años   |   Peso: ${profile.weightKg.ifBlank { "--" }} kg",
+                    "Paciente: ${profile.nameOrInitials.ifBlank { "No registrado" }}   |   Edad: $ageText   |   Peso: ${profile.weightKg.ifBlank { "--" }} kg",
                     "Genotipo: ${profile.genotype.ifBlank { "HbSS" }}   |   Hemoglobina basal sana: ${profile.baselineHbGdl.ifBlank { "--" }} g/dL (${profile.baselineHbDate.ifBlank { "sin fecha" }})",
                     "Grupo sanguíneo / fenotipo: ${profile.bloodTypeAndPhenotype.ifBlank { "No registrado" }}",
                     "Aloanticuerpos conocidos: ${profile.alloantibodies.ifBlank { "Ninguno reportado" }}",
@@ -159,6 +162,21 @@ object ClinicalPdfGenerator {
                 }
             }
 
+            cursor.drawSectionHeading("CARNET DE VACUNAS, INMUNIZACIONES Y CONTROLES (${vaccines.size} registros)")
+            if (vaccines.isEmpty()) {
+                cursor.drawBodyParagraph("Sin vacunas o controles registrados en el carnet de la aplicación.")
+            } else {
+                vaccines.forEach { v ->
+                    val status = if (v.isApplied) "APLICADA" else "PENDIENTE"
+                    val dates = buildList {
+                        if (v.appliedDate.isNotBlank()) add("Aplicada: ${v.appliedDate}")
+                        if (v.nextDueDate.isNotBlank()) add("Próxima: ${v.nextDueDate}")
+                    }.joinToString(" · ")
+                    val notesSuffix = if (v.notes.isNotBlank()) " · Nota: ${v.notes}" else ""
+                    cursor.drawBullet("[$status] ${v.vaccineName} (${v.category.label})${if (dates.isNotBlank()) " | $dates" else ""}$notesSuffix")
+                }
+            }
+
             cursor.finishCurrentPage()
             return writeDocumentToCache(context, doc, "Resumen_Clinico_Falciforme_${ClinicalCalculators.todayIsoDate()}.pdf")
         } finally {
@@ -192,7 +210,7 @@ object ClinicalPdfGenerator {
             )
 
             cursor.drawSectionHeading("1. DATOS DEL PACIENTE Y DEL VIAJE")
-            cursor.drawBullet("Paciente: ${profile.nameOrInitials.ifBlank { "____________________________" }}   |   Edad: ${profile.ageYears.ifBlank { "____" }} años")
+            cursor.drawBullet("Paciente: ${profile.nameOrInitials.ifBlank { "____________________________" }}   |   Edad: ${ClinicalCalculators.resolveAgeDisplay(profile.birthDateIso, profile.ageYears)}")
             cursor.drawBullet("Diagnóstico: Enfermedad de Células Falciformes (Genotipo: ${profile.genotype.ifBlank { "HbSS" }})")
             cursor.drawBullet("Hemoglobina basal en estado sano: ${profile.baselineHbGdl.ifBlank { "______" }} g/dL   |   Alergias: ${profile.allergies.ifBlank { "Ninguna conocida" }}")
             cursor.drawBullet("Destino y altitud estimada: ${destinationAndAltitude.ifBlank { "____________________________________" }}")
@@ -242,7 +260,7 @@ object ClinicalPdfGenerator {
             cursor.drawHighlightBox(
                 title = "IDENTIFICACIÓN DEL ESTUDIANTE Y CONTACTO INMEDIATO",
                 lines = listOf(
-                    "Estudiante: ${profile.nameOrInitials.ifBlank { "_______________________" }}   |   Edad: ${profile.ageYears.ifBlank { "--" }} años",
+                    "Estudiante: ${profile.nameOrInitials.ifBlank { "_______________________" }}   |   Edad: ${ClinicalCalculators.resolveAgeDisplay(profile.birthDateIso, profile.ageYears)}",
                     "Escuela / Guardería: ${schoolName.ifBlank { "____________________________________" }}",
                     "Grado / Grupo / Docente: ${gradeOrTeacher.ifBlank { "________________________________" }}",
                     "Condición médica: Anemia de Células Falciformes (${profile.genotype.ifBlank { "HbSS" }}) · NO ES CONTAGIOSA.",

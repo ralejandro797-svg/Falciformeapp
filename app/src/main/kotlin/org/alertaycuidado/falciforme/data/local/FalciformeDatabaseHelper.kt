@@ -14,6 +14,7 @@ data class PatientProfile(
     val countryCode: String = "MX",
     val sosMode: SosTriggerMode = SosTriggerMode.HOLD_2S,
     val nameOrInitials: String = "",
+    val birthDateIso: String = "",
     val ageYears: String = "",
     val weightKg: String = "",
     val genotype: String = "HbSS",
@@ -97,6 +98,23 @@ data class CareReminderRecord(
     val targetDate: String = "",
     val note: String = "",
     val isEnabled: Boolean = true,
+    val lastCompletedAt: String = "",
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+enum class VaccineRecordCategory(val storageKey: String, val label: String) {
+    VACCINE("VACUNA", "Vacuna / Inmunización"),
+    SCREENING("ESTUDIO", "Estudio / Control")
+}
+
+data class VaccineControlRecord(
+    val id: Long = 0L,
+    val vaccineName: String,
+    val category: VaccineRecordCategory = VaccineRecordCategory.VACCINE,
+    val appliedDate: String = "",
+    val nextDueDate: String = "",
+    val isApplied: Boolean = true,
+    val notes: String = "",
     val createdAt: Long = System.currentTimeMillis()
 )
 
@@ -119,6 +137,7 @@ class FalciformeDatabaseHelper private constructor(context: Context) : SQLiteOpe
                 country_code TEXT NOT NULL DEFAULT 'MX',
                 sos_mode TEXT NOT NULL DEFAULT 'HOLD_2S',
                 name_or_initials TEXT NOT NULL DEFAULT '',
+                birth_date TEXT NOT NULL DEFAULT '',
                 age_years TEXT NOT NULL DEFAULT '',
                 weight_kg TEXT NOT NULL DEFAULT '',
                 genotype TEXT NOT NULL DEFAULT 'HbSS',
@@ -216,6 +235,21 @@ class FalciformeDatabaseHelper private constructor(context: Context) : SQLiteOpe
                 target_date TEXT NOT NULL DEFAULT '',
                 note TEXT NOT NULL DEFAULT '',
                 is_enabled INTEGER NOT NULL DEFAULT 1,
+                last_completed_at TEXT NOT NULL DEFAULT '',
+                created_at INTEGER NOT NULL
+            )
+            """.trimIndent()
+        )
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS vaccine_records (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                vaccine_name TEXT NOT NULL,
+                category TEXT NOT NULL DEFAULT 'VACUNA',
+                applied_date TEXT NOT NULL DEFAULT '',
+                next_due_date TEXT NOT NULL DEFAULT '',
+                is_applied INTEGER NOT NULL DEFAULT 1,
+                notes TEXT NOT NULL DEFAULT '',
                 created_at INTEGER NOT NULL
             )
             """.trimIndent()
@@ -232,11 +266,31 @@ class FalciformeDatabaseHelper private constructor(context: Context) : SQLiteOpe
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         onCreate(db)
+        addColumnIfMissing(db, "patient_profile", "birth_date", "TEXT NOT NULL DEFAULT ''")
+        addColumnIfMissing(db, "care_reminders", "last_completed_at", "TEXT NOT NULL DEFAULT ''")
+    }
+
+    private fun addColumnIfMissing(
+        db: SQLiteDatabase,
+        table: String,
+        column: String,
+        definition: String
+    ) {
+        val existingColumns = mutableSetOf<String>()
+        db.rawQuery("PRAGMA table_info($table)", null).use { c ->
+            val nameIdx = c.getColumnIndex("name")
+            while (c.moveToNext()) {
+                if (nameIdx >= 0) existingColumns.add(c.getString(nameIdx))
+            }
+        }
+        if (column !in existingColumns) {
+            db.execSQL("ALTER TABLE $table ADD COLUMN $column $definition")
+        }
     }
 
     companion object {
         private const val DATABASE_NAME = "alerta_cuidado_falciforme.db"
-        private const val DATABASE_VERSION = 3
+        private const val DATABASE_VERSION = 4
 
         @Volatile
         private var instance: FalciformeDatabaseHelper? = null

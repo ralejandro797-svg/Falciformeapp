@@ -84,13 +84,14 @@ private enum class RemedyFilter(val label: String, val key: String?) {
 fun NutritionAndRemediesScreen(
     catalog: NutritionAndRemediesCatalog,
     initialWeightKg: String,
+    isUnderSixMonthsDefault: Boolean = false,
     menuResetNonce: Int = 0
 ) {
     var selectedTab by rememberSaveable { mutableStateOf<NutritionSubTab?>(null) }
     var remedyFilter by rememberSaveable { mutableStateOf(RemedyFilter.ALL) }
     var remedyQuery by rememberSaveable { mutableStateOf("") }
-    var weightInput by rememberSaveable { mutableStateOf(initialWeightKg.ifBlank { "20" }) }
-    var isUnderSixMonths by rememberSaveable { mutableStateOf(false) }
+    var weightInput by rememberSaveable(initialWeightKg) { mutableStateOf(initialWeightKg.ifBlank { "20" }) }
+    var isUnderSixMonths by rememberSaveable(isUnderSixMonthsDefault) { mutableStateOf(isUnderSixMonthsDefault) }
 
     LaunchedEffect(menuResetNonce) {
         if (menuResetNonce > 0) selectedTab = null
