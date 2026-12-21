@@ -57,7 +57,7 @@ fun MainAppScreen(
     onSosHaptic: () -> Unit,
     onActivateSos: () -> Unit,
     onSilenceSosSound: () -> Unit,
-    onRepeatSosVoice: () -> Unit,
+    onReactivateSosAlarm: () -> Unit,
     onCloseSos: () -> Unit,
     onOpenDoctorScreen: () -> Unit,
     onCloseDoctorScreen: () -> Unit,
@@ -123,7 +123,7 @@ fun MainAppScreen(
             country = uiState.selectedCountry,
             audioState = sosAudioState,
             onSilenceSound = onSilenceSosSound,
-            onRepeatVoice = onRepeatSosVoice,
+            onReactivateAlarm = onReactivateSosAlarm,
             onOpenDoctorScreen = onOpenDoctorScreen,
             onCloseSos = onCloseSos
         )

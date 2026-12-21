@@ -3,15 +3,14 @@ package org.alertaycuidado.falciforme.sos
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
+import android.media.AudioFormat
 import android.media.AudioManager
+import android.media.AudioTrack
 import android.media.ToneGenerator
 import android.os.Build
-import android.os.Bundle
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
-import android.speech.tts.TextToSpeech
-import android.speech.tts.UtteranceProgressListener
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -21,19 +20,19 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import java.util.Locale
+import kotlin.math.PI
+import kotlin.math.sin
+import kotlin.math.tanh
 
 data class SosAudioState(
     val isSilenced: Boolean = false,
-    val isPlayingAlarmOrVoice: Boolean = false,
-    val statusLabel: String = "Listo",
-    /** Aviso visible cuando el teléfono no puede leer el mensaje en voz alta en español. */
-    val voiceWarning: String? = null
+    val isPlayingAlarm: Boolean = false
 )
 
 /**
- * Controla la alerta SOS: tono de atención, mensaje de voz en español, vibración continua,
- * volumen de alarma al máximo (restaurado al terminar) y prioridad de audio sobre otras apps.
+ * Controla la alerta SOS: sirena sonora fuerte inmediata de alta penetración acústica
+ * (2,300–3,400 Hz en bucle continuo), vibración continua, volumen de alarma al máximo
+ * (restaurado al terminar) y prioridad de audio sobre otras apps. Sin síntesis de voz.
  */
 class SosAlertController(context: Context) {
 
@@ -43,17 +42,14 @@ class SosAlertController(context: Context) {
 
     private val alarmAudioAttributes: AudioAttributes = AudioAttributes.Builder()
         .setUsage(AudioAttributes.USAGE_ALARM)
-        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
         .build()
 
-    private var tts: TextToSpeech? = null
-    private var ttsReady: Boolean = false
-    private var spanishVoiceAvailable: Boolean = true
-    private var pendingScript: String? = null
-    private var activeSequenceJob: Job? = null
+    private val sirenPcm: ShortArray by lazy { buildLoudSirenPcm() }
+
+    private var audioTrack: AudioTrack? = null
     private var toneGenerator: ToneGenerator? = null
-    private var repeatCountRemaining: Int = 0
-    private var currentScript: String = ""
+    private var fallbackAlarmJob: Job? = null
 
     private var savedAlarmVolume: Int? = null
     private var focusRequest: AudioFocusRequest? = null
@@ -86,71 +82,41 @@ class SosAlertController(context: Context) {
         }
     }
 
-    fun startSosSequence(voiceScript: String) {
-        activeSequenceJob?.cancel()
+    fun startSosAlarm() {
+        fallbackAlarmJob?.cancel()
+        fallbackAlarmJob = null
         stopAudioOnly()
-        currentScript = voiceScript
-        repeatCountRemaining = 3
+
         _audioState.value = SosAudioState(
             isSilenced = false,
-            isPlayingAlarmOrVoice = true,
-            statusLabel = "Emitiendo alerta sonora de atención...",
-            voiceWarning = currentVoiceWarning()
+            isPlayingAlarm = true
         )
         acquireLoudAudio()
         startContinuousVibration()
-        ensureTtsInitialized()
 
-        activeSequenceJob = scope.launch {
-            playInitialAttentionAlarm()
-            if (!_audioState.value.isSilenced) {
-                _audioState.value = _audioState.value.copy(
-                    statusLabel = "Reproduciendo mensaje de auxilio por voz..."
-                )
-                speakScriptWithLoop(voiceScript)
-            }
+        if (!startLoudSirenLoop()) {
+            startFallbackToneLoop()
         }
     }
 
-    fun repeatVoiceOnce() {
-        if (currentScript.isBlank()) return
-        activeSequenceJob?.cancel()
-        stopAudioOnly()
-        repeatCountRemaining = 1
-        _audioState.value = SosAudioState(
-            isSilenced = false,
-            isPlayingAlarmOrVoice = true,
-            statusLabel = "Repitiendo mensaje de voz para auxilio...",
-            voiceWarning = currentVoiceWarning()
-        )
-        acquireLoudAudio()
-        ensureTtsInitialized()
-        speakScriptWithLoop(currentScript)
-    }
-
     fun silenceSound() {
-        activeSequenceJob?.cancel()
-        repeatCountRemaining = 0
+        fallbackAlarmJob?.cancel()
+        fallbackAlarmJob = null
         stopAudioOnly()
         stopVibration()
         releaseLoudAudio()
         _audioState.value = SosAudioState(
             isSilenced = true,
-            isPlayingAlarmOrVoice = false,
-            statusLabel = "Sonido silenciado · Tarjeta visible para ayuda",
-            voiceWarning = currentVoiceWarning()
+            isPlayingAlarm = false
         )
     }
 
     fun stopAndRelease() {
-        activeSequenceJob?.cancel()
-        repeatCountRemaining = 0
+        fallbackAlarmJob?.cancel()
+        fallbackAlarmJob = null
         stopAudioOnly()
         stopVibration()
         releaseLoudAudio()
-        runCatching { tts?.shutdown() }
-        tts = null
-        ttsReady = false
         _audioState.value = SosAudioState()
     }
 
@@ -223,155 +189,128 @@ class SosAlertController(context: Context) {
         runCatching { vibrator?.cancel() }
     }
 
-    // ---------- Tono y voz ----------
+    // ---------- Sirena sonora fuerte inmediata (AudioTrack PCM + respaldo ToneGenerator) ----------
 
-    private suspend fun playInitialAttentionAlarm() {
-        val tg = runCatching { ToneGenerator(AudioManager.STREAM_ALARM, 100) }.getOrNull()
-            ?: runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, 100) }.getOrNull()
-        toneGenerator = tg
-        if (tg == null) {
-            delay(600L)
-            return
-        }
-        try {
-            repeat(6) {
-                if (_audioState.value.isSilenced) return
-                tg.startTone(ToneGenerator.TONE_CDMA_EMERGENCY_RINGBACK, 450)
-                delay(750L)
+    private fun startLoudSirenLoop(): Boolean {
+        val pcm = runCatching { sirenPcm }.getOrNull() ?: return false
+        var track: AudioTrack? = null
+        return runCatching {
+            val format = AudioFormat.Builder()
+                .setSampleRate(SAMPLE_RATE_HZ)
+                .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                .build()
+            val built = AudioTrack.Builder()
+                .setAudioAttributes(alarmAudioAttributes)
+                .setAudioFormat(format)
+                .setBufferSizeInBytes(pcm.size * 2)
+                .setTransferMode(AudioTrack.MODE_STATIC)
+                .build()
+            track = built
+            if (built.state != AudioTrack.STATE_INITIALIZED) {
+                runCatching { built.release() }
+                return@runCatching false
             }
-        } finally {
-            runCatching {
-                tg.stopTone()
-                tg.release()
+            val written = built.write(pcm, 0, pcm.size)
+            if (written <= 0) {
+                runCatching { built.release() }
+                return@runCatching false
             }
-            if (toneGenerator === tg) toneGenerator = null
-        }
-    }
-
-    private fun currentVoiceWarning(): String? = when {
-        !spanishVoiceAvailable && ttsReady ->
-            "Este teléfono no tiene voz en español instalada, así que el mensaje hablado puede no escucharse bien. " +
-                "Para instalarla: Ajustes > Sistema > Idioma > Salida de texto a voz > Instalar datos de voz > Español."
-        !spanishVoiceAvailable ->
-            "Este teléfono no tiene un motor de voz disponible. La alarma y la tarjeta en pantalla siguen funcionando. " +
-                "Para activar la voz instala \"Servicios de voz de Google\" desde Play Store."
-        else -> null
-    }
-
-    private fun publishVoiceWarning() {
-        _audioState.value = _audioState.value.copy(voiceWarning = currentVoiceWarning())
-    }
-
-    private fun ensureTtsInitialized() {
-        if (tts != null) return
-        tts = TextToSpeech(appContext) { status ->
-            if (status != TextToSpeech.SUCCESS) {
-                spanishVoiceAvailable = false
-                ttsReady = false
-                runCatching { tts?.shutdown() }
-                tts = null
-                pendingScript = null
-                _audioState.value = _audioState.value.copy(
-                    isPlayingAlarmOrVoice = false,
-                    statusLabel = "Sin voz disponible · Muestra esta pantalla a quien te ayude",
-                    voiceWarning = currentVoiceWarning()
-                )
-                return@TextToSpeech
-            }
-            val engine = tts ?: return@TextToSpeech
-            runCatching { engine.setAudioAttributes(alarmAudioAttributes) }
-            val locales = listOf(
-                Locale.forLanguageTag("es-MX"),
-                Locale.forLanguageTag("es-419"),
-                Locale.forLanguageTag("es-US"),
-                Locale.forLanguageTag("es-ES"),
-                Locale.forLanguageTag("es")
-            )
-            var found = false
-            for (loc in locales) {
-                val res = runCatching { engine.setLanguage(loc) }.getOrDefault(TextToSpeech.LANG_NOT_SUPPORTED)
-                if (res != TextToSpeech.LANG_MISSING_DATA && res != TextToSpeech.LANG_NOT_SUPPORTED) {
-                    found = true
-                    break
-                }
-            }
-            spanishVoiceAvailable = found
-            engine.setSpeechRate(0.92f)
-            engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-                override fun onStart(utteranceId: String?) {}
-
-                @Deprecated("Deprecated in Java")
-                override fun onError(utteranceId: String?) {
-                    onUtteranceFinished()
-                }
-
-                override fun onError(utteranceId: String?, errorCode: Int) {
-                    onUtteranceFinished()
-                }
-
-                override fun onDone(utteranceId: String?) {
-                    onUtteranceFinished()
-                }
-            })
-            ttsReady = true
-            publishVoiceWarning()
-            val pending = pendingScript
-            if (pending != null && !_audioState.value.isSilenced) {
-                pendingScript = null
-                speakNow(pending)
-            }
+            built.setLoopPoints(0, pcm.size, -1)
+            built.setVolume(AudioTrack.getMaxVolume())
+            built.play()
+            audioTrack = built
+            true
+        }.getOrElse {
+            runCatching { track?.release() }
+            false
         }
     }
 
-    private fun onUtteranceFinished() {
-        scope.launch {
-            if (!_audioState.value.isSilenced && repeatCountRemaining > 1) {
-                repeatCountRemaining -= 1
-                delay(4000L)
-                if (!_audioState.value.isSilenced) {
-                    speakNow(currentScript)
+    private fun startFallbackToneLoop() {
+        fallbackAlarmJob = scope.launch {
+            val tg = runCatching { ToneGenerator(AudioManager.STREAM_ALARM, ToneGenerator.MAX_VOLUME) }.getOrNull()
+                ?: runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, ToneGenerator.MAX_VOLUME) }.getOrNull()
+            toneGenerator = tg
+            if (tg == null) return@launch
+            try {
+                while (!_audioState.value.isSilenced) {
+                    tg.startTone(ToneGenerator.TONE_CDMA_EMERGENCY_RINGBACK, 450)
+                    delay(600L)
                 }
-            } else if (!_audioState.value.isSilenced) {
-                _audioState.value = _audioState.value.copy(
-                    isPlayingAlarmOrVoice = false,
-                    statusLabel = "Mensaje completado · Toca 'Repetir voz' si llega ayuda nueva"
-                )
+            } finally {
+                runCatching {
+                    tg.stopTone()
+                    tg.release()
+                }
+                if (toneGenerator === tg) toneGenerator = null
             }
-        }
-    }
-
-    private fun speakScriptWithLoop(script: String) {
-        if (ttsReady && tts != null) {
-            speakNow(script)
-        } else if (spanishVoiceAvailable || tts != null) {
-            pendingScript = script
-        } else {
-            // Sin motor de voz: la alarma y la tarjeta visual siguen activas.
-            _audioState.value = _audioState.value.copy(
-                isPlayingAlarmOrVoice = false,
-                statusLabel = "Sin voz disponible · Muestra esta pantalla a quien te ayude"
-            )
-        }
-    }
-
-    private fun speakNow(script: String) {
-        if (_audioState.value.isSilenced) return
-        runCatching {
-            val params = Bundle().apply {
-                putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, AudioManager.STREAM_ALARM)
-                putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1.0f)
-            }
-            tts?.speak(script, TextToSpeech.QUEUE_FLUSH, params, "sos_voice_${System.currentTimeMillis()}")
         }
     }
 
     private fun stopAudioOnly() {
-        pendingScript = null
-        runCatching {
-            toneGenerator?.stopTone()
-            toneGenerator?.release()
+        audioTrack?.let { track ->
+            runCatching { track.pause() }
+            runCatching { track.flush() }
+            runCatching { track.stop() }
+            runCatching { track.release() }
+        }
+        audioTrack = null
+        toneGenerator?.let { tg ->
+            runCatching {
+                tg.stopTone()
+                tg.release()
+            }
         }
         toneGenerator = null
-        runCatching { tts?.stop() }
+    }
+
+    private fun buildLoudSirenPcm(): ShortArray {
+        val totalSamples = SAMPLE_RATE_HZ
+        val fadeSamples = (0.004 * SAMPLE_RATE_HZ).toInt()
+        val endSoundSample = (0.88 * SAMPLE_RATE_HZ).toInt()
+        val buffer = ShortArray(totalSamples)
+        var phase = 0.0
+
+        for (i in 0 until totalSamples) {
+            val t = i.toDouble() / SAMPLE_RATE_HZ.toDouble()
+            if (i >= endSoundSample) {
+                buffer[i] = 0
+                continue
+            }
+
+            val freq = when {
+                t < 0.35 -> {
+                    val frac = t / 0.35
+                    2300.0 + (3400.0 - 2300.0) * frac
+                }
+                t < 0.70 -> {
+                    val frac = (t - 0.35) / 0.35
+                    3400.0 - (3400.0 - 2300.0) * frac
+                }
+                else -> {
+                    val frac = (t - 0.70) / 0.18
+                    2300.0 + (3400.0 - 2300.0) * frac
+                }
+            }
+
+            val envelope = when {
+                i < fadeSamples -> i.toDouble() / fadeSamples.toDouble()
+                i > endSoundSample - fadeSamples -> (endSoundSample - i).toDouble() / fadeSamples.toDouble()
+                else -> 1.0
+            }.coerceIn(0.0, 1.0)
+
+            phase += 2.0 * PI * freq / SAMPLE_RATE_HZ.toDouble()
+            val raw = sin(phase) + 0.35 * sin(3.0 * phase) + 0.15 * sin(5.0 * phase)
+            val shaped = tanh(raw * 1.45) * envelope * 32_000.0
+            buffer[i] = shaped.toInt()
+                .coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
+                .toShort()
+        }
+        return buffer
+    }
+
+    companion object {
+        private const val SAMPLE_RATE_HZ = 44_100
     }
 }

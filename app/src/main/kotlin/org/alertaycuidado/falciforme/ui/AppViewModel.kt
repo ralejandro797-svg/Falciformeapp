@@ -420,22 +420,16 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun activateSos() {
-        val state = _uiState.value
-        val country = state.selectedCountry
-        val spokenNumber = country?.spokenNumber ?: "nueve uno uno"
-        val template = state.content?.emergency?.sosConfig?.voiceScriptTemplate
-            ?: "Emergencia médica. Tengo anemia de células falciformes. No es una enfermedad contagiosa. Necesito ayuda urgente. Por favor lea mi pantalla, abrígueme y llame al {SPOKEN_NUMBER}. Nunca me ponga hielo."
-        val script = template.replace("{SPOKEN_NUMBER}", spokenNumber)
         _uiState.update { it.copy(isSosActive = true) }
-        sosController.startSosSequence(script)
+        sosController.startSosAlarm()
     }
 
     fun silenceSosSound() {
         sosController.silenceSound()
     }
 
-    fun repeatSosVoice() {
-        sosController.repeatVoiceOnce()
+    fun reactivateSosAlarm() {
+        sosController.startSosAlarm()
     }
 
     fun closeSos() {

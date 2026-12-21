@@ -247,7 +247,7 @@ private fun SosControlCard(
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Emite alarma para atraer atención, reproduce mensaje de voz en español y muestra la Tarjeta de Auxilio.",
+                text = "Emite una alarma sonora fuerte para atraer atención de inmediato y muestra la Tarjeta de Auxilio.",
                 style = MaterialTheme.typography.bodySmall,
                 color = AppColors.OnSosRedContainer,
                 textAlign = TextAlign.Center

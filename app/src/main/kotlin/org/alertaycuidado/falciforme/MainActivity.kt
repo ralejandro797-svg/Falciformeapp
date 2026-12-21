@@ -45,7 +45,7 @@ class MainActivity : ComponentActivity() {
                     onSosHaptic = viewModel::triggerSosConfirmationHaptic,
                     onActivateSos = viewModel::activateSos,
                     onSilenceSosSound = viewModel::silenceSosSound,
-                    onRepeatSosVoice = viewModel::repeatSosVoice,
+                    onReactivateSosAlarm = viewModel::reactivateSosAlarm,
                     onCloseSos = viewModel::closeSos,
                     onOpenDoctorScreen = viewModel::openDoctorScreen,
                     onCloseDoctorScreen = viewModel::closeDoctorScreen,

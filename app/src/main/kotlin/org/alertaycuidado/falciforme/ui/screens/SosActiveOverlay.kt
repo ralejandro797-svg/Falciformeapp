@@ -38,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.alertaycuidado.falciforme.data.local.PatientProfile
@@ -56,7 +57,7 @@ fun SosActiveOverlay(
     country: EmergencyCountry?,
     audioState: SosAudioState,
     onSilenceSound: () -> Unit,
-    onRepeatVoice: () -> Unit,
+    onReactivateAlarm: () -> Unit,
     onOpenDoctorScreen: () -> Unit,
     onCloseSos: () -> Unit
 ) {
@@ -141,7 +142,7 @@ fun SosActiveOverlay(
                 .padding(16.dp)
         ) {
             Button(
-                onClick = if (audioState.isSilenced) onRepeatVoice else onSilenceSound,
+                onClick = if (audioState.isSilenced) onReactivateAlarm else onSilenceSound,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(60.dp),
@@ -153,52 +154,15 @@ fun SosActiveOverlay(
             ) {
                 Text(
                     text = if (audioState.isSilenced) {
-                        "🔊 Sonido silenciado · Tocar para repetir voz"
+                        "🔊 Sonido silenciado · Tocar para activar alarma"
                     } else {
                         "🔇 YA ME ESTÁN AYUDANDO (SILENCIAR SONIDO)"
                     },
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 15.sp
+                    fontSize = 15.sp,
+                    textAlign = TextAlign.Center
                 )
             }
-
-            Spacer(modifier = Modifier.height(10.dp))
-            Text(
-                text = audioState.statusLabel,
-                color = Color(0xFFFFEBEE),
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium
-            )
-            audioState.voiceWarning?.let { warning ->
-                Spacer(modifier = Modifier.height(8.dp))
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    color = AppColors.AmberContainer,
-                    contentColor = AppColors.OnAmberContainer,
-                    shape = RoundedCornerShape(10.dp)
-                ) {
-                    Text(
-                        text = "⚠️ $warning",
-                        fontSize = 13.sp,
-                        color = AppColors.OnAmberContainer,
-                        modifier = Modifier.padding(10.dp)
-                    )
-                }
-            }
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "EMERGENCIA MÉDICA: TENGO ANEMIA DE CÉLULAS FALCIFORMES (NO ES CONTAGIOSO)",
-                color = Color.White,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.ExtraBold,
-                lineHeight = 25.sp
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "Mis glóbulos rojos obstruyen la circulación y causan dolor extremo o riesgo vital. Cada minuto cuenta.",
-                color = Color(0xFFFFCDD2),
-                fontSize = 13.sp
-            )
         }
 
         Column(
@@ -295,7 +259,12 @@ fun SosActiveOverlay(
                         }
                         append(": ${profile.emergencyContactPhone}")
                     }
-                    Text(text = contactLabel, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(
+                        text = contactLabel,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        textAlign = TextAlign.Center
+                    )
                 }
             } else {
                 Surface(
@@ -330,7 +299,8 @@ fun SosActiveOverlay(
                     Text(
                         text = "🚑 Llamar $emergencyPhone ($countryName)",
                         fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        color = Color.White,
+                        textAlign = TextAlign.Center
                     )
                 }
             }
@@ -346,7 +316,8 @@ fun SosActiveOverlay(
                 Text(
                     text = "🩺 Abrir Pantalla para el Médico de Urgencias",
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = Color.White,
+                    textAlign = TextAlign.Center
                 )
             }
 
@@ -360,7 +331,8 @@ fun SosActiveOverlay(
                 Text(
                     text = "Cerrar Tarjeta SOS y volver a la app",
                     color = MaterialTheme.colorScheme.onBackground,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center
                 )
             }
             Spacer(modifier = Modifier.height(16.dp))

@@ -140,11 +140,10 @@ fun SosOverlayPreview() {
             country = sampleCountry,
             audioState = SosAudioState(
                 isSilenced = false,
-                isPlayingAlarmOrVoice = true,
-                statusLabel = "Reproduciendo mensaje de auxilio por voz..."
+                isPlayingAlarm = true
             ),
             onSilenceSound = {},
-            onRepeatVoice = {},
+            onReactivateAlarm = {},
             onOpenDoctorScreen = {},
             onCloseSos = {}
         )
