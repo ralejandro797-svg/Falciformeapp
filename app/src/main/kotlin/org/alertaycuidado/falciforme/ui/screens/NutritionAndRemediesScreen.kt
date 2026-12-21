@@ -1,5 +1,6 @@
 package org.alertaycuidado.falciforme.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -24,6 +24,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -33,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.alertaycuidado.falciforme.domain.ClinicalCalculators
 import org.alertaycuidado.falciforme.model.NutritionAndRemediesCatalog
@@ -40,13 +42,35 @@ import org.alertaycuidado.falciforme.model.RemedyEntry
 import org.alertaycuidado.falciforme.ui.components.BulletListBlock
 import org.alertaycuidado.falciforme.ui.components.ExpandableClinicalCard
 import org.alertaycuidado.falciforme.ui.components.SectionHeader
+import org.alertaycuidado.falciforme.ui.components.SectionMenuCard
+import org.alertaycuidado.falciforme.ui.components.SubScreenBackBar
 import org.alertaycuidado.falciforme.ui.theme.AppColors
 
-private enum class NutritionSubTab(val label: String) {
-    HYDRATION("💧 Calculadora Agua"),
-    REMEDIES("🚦 Semáforo Remedios (30)"),
-    NUTRIENTS("🥗 Nutrientes y Alimentos"),
-    SAFETY_AND_MENUS("🍳 Higiene y Menús LatAm")
+private enum class NutritionSubTab(
+    val icon: String,
+    val label: String,
+    val description: String
+) {
+    HYDRATION(
+        icon = "💧",
+        label = "Calculadora de Hidratación",
+        description = "Calcula agua diaria recomendada por peso y aprende qué bebidas hidratan o deshidratan."
+    ),
+    REMEDIES(
+        icon = "🚦",
+        label = "Semáforo de Remedios",
+        description = "30 remedios caseros y costumbres populares evaluados en Verde, Amarillo y Rojo."
+    ),
+    NUTRIENTS(
+        icon = "🥗",
+        label = "Nutrientes y Alimentos",
+        description = "Metabolismo especial, vitaminas clave y dietas de apoyo según cada complicación."
+    ),
+    SAFETY_AND_MENUS(
+        icon = "🍳",
+        label = "Higiene y Menús LatAm",
+        description = "Prevención contra Salmonella e ideas de comidas prácticas para el día a día."
+    )
 }
 
 private enum class RemedyFilter(val label: String, val key: String?) {
@@ -59,13 +83,53 @@ private enum class RemedyFilter(val label: String, val key: String?) {
 @Composable
 fun NutritionAndRemediesScreen(
     catalog: NutritionAndRemediesCatalog,
-    initialWeightKg: String
+    initialWeightKg: String,
+    menuResetNonce: Int = 0
 ) {
-    var selectedTab by rememberSaveable { mutableStateOf(NutritionSubTab.HYDRATION) }
+    var selectedTab by rememberSaveable { mutableStateOf<NutritionSubTab?>(null) }
     var remedyFilter by rememberSaveable { mutableStateOf(RemedyFilter.ALL) }
     var remedyQuery by rememberSaveable { mutableStateOf("") }
     var weightInput by rememberSaveable { mutableStateOf(initialWeightKg.ifBlank { "20" }) }
     var isUnderSixMonths by rememberSaveable { mutableStateOf(false) }
+
+    LaunchedEffect(menuResetNonce) {
+        if (menuResetNonce > 0) selectedTab = null
+    }
+
+    val activeTab = selectedTab
+    if (activeTab == null) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            item {
+                SectionHeader(
+                    title = "Nutrición, Hidratación y Remedios",
+                    subtitle = "Elige la herramienta o guía que deseas consultar:"
+                )
+            }
+            items(NutritionSubTab.entries) { tab ->
+                val accent = when (tab) {
+                    NutritionSubTab.HYDRATION -> AppColors.ClinicalBlue
+                    NutritionSubTab.REMEDIES -> AppColors.AmberAlert
+                    NutritionSubTab.NUTRIENTS -> AppColors.SafeGreen
+                    NutritionSubTab.SAFETY_AND_MENUS -> AppColors.TealSupport
+                }
+                SectionMenuCard(
+                    icon = tab.icon,
+                    title = tab.label,
+                    description = tab.description,
+                    accentColor = accent,
+                    badgeText = if (tab == NutritionSubTab.REMEDIES) "${catalog.remediesTrafficLight.size}" else null,
+                    onClick = { selectedTab = tab }
+                )
+            }
+        }
+        return
+    }
+
+    BackHandler { selectedTab = null }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -73,23 +137,15 @@ fun NutritionAndRemediesScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            SectionHeader(
-                title = "Nutrición, Hidratación y Remedios",
-                subtitle = "Metabolismo especial, prevención contra Salmonella y semáforo cultural LatAm."
+            SubScreenBackBar(
+                menuTitle = "Nutrición",
+                currentScreenTitle = "${activeTab.icon} ${activeTab.label}",
+                accentColor = AppColors.ClinicalBlue,
+                onBackToMenu = { selectedTab = null }
             )
-            Spacer(modifier = Modifier.height(8.dp))
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(NutritionSubTab.entries) { tab ->
-                    FilterChip(
-                        selected = selectedTab == tab,
-                        onClick = { selectedTab = tab },
-                        label = { Text(tab.label) }
-                    )
-                }
-            }
         }
 
-        when (selectedTab) {
+        when (activeTab) {
             NutritionSubTab.HYDRATION -> {
                 item {
                     HydrationCalculatorCard(
@@ -150,13 +206,48 @@ fun NutritionAndRemediesScreen(
                         label = { Text("Buscar remedio (ej. jamaica, hierro, hielo, árnica, caldos)") }
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(RemedyFilter.entries) { filter ->
-                            FilterChip(
-                                selected = remedyFilter == filter,
-                                onClick = { remedyFilter = filter },
-                                label = { Text(filter.label) }
-                            )
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            listOf(RemedyFilter.ALL, RemedyFilter.GREEN).forEach { filter ->
+                                FilterChip(
+                                    selected = remedyFilter == filter,
+                                    onClick = { remedyFilter = filter },
+                                    modifier = Modifier.weight(1f),
+                                    label = {
+                                        Text(
+                                            text = filter.label,
+                                            maxLines = 1,
+                                            softWrap = false,
+                                            textAlign = TextAlign.Center,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                )
+                            }
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            listOf(RemedyFilter.YELLOW, RemedyFilter.RED).forEach { filter ->
+                                FilterChip(
+                                    selected = remedyFilter == filter,
+                                    onClick = { remedyFilter = filter },
+                                    modifier = Modifier.weight(1f),
+                                    label = {
+                                        Text(
+                                            text = filter.label,
+                                            maxLines = 1,
+                                            softWrap = false,
+                                            textAlign = TextAlign.Center,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                )
+                            }
                         }
                     }
                 }

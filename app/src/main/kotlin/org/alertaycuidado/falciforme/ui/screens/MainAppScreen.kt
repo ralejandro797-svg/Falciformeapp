@@ -23,6 +23,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -130,6 +134,8 @@ fun MainAppScreen(
         return
     }
 
+    var menuResetNonce by remember { mutableIntStateOf(0) }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -206,7 +212,13 @@ fun MainAppScreen(
                 AppTab.entries.forEach { tab ->
                     NavigationBarItem(
                         selected = uiState.selectedTab == tab,
-                        onClick = { onSelectTab(tab) },
+                        onClick = {
+                            if (uiState.selectedTab == tab) {
+                                menuResetNonce++
+                            } else {
+                                onSelectTab(tab)
+                            }
+                        },
                         icon = { Text(tab.iconText, fontSize = 18.sp) },
                         label = { Text(tab.label, maxLines = 1, fontSize = 11.sp) }
                     )
@@ -244,12 +256,14 @@ fun MainAppScreen(
                     onClearHomeAltitude = onClearHomeAltitude,
                     onFetchWeatherByCoordinates = onFetchWeatherByCoordinates,
                     onSelectWeatherCity = onSelectWeatherCity,
-                    onSearchWeatherCity = onSearchWeatherCity
+                    onSearchWeatherCity = onSearchWeatherCity,
+                    menuResetNonce = menuResetNonce
                 )
 
                 AppTab.NUTRITION -> NutritionAndRemediesScreen(
                     catalog = content.nutritionAndRemedies,
-                    initialWeightKg = uiState.profile.weightKg
+                    initialWeightKg = uiState.profile.weightKg,
+                    menuResetNonce = menuResetNonce
                 )
 
                 AppTab.MEDICAL_GUIDE -> MedicalGuideAndNewsScreen(
@@ -281,7 +295,8 @@ fun MainAppScreen(
                     onAddReminder = onAddReminder,
                     onToggleReminder = onToggleReminder,
                     onDeleteReminder = onDeleteReminder,
-                    onOpenDoctorScreen = onOpenDoctorScreen
+                    onOpenDoctorScreen = onOpenDoctorScreen,
+                    menuResetNonce = menuResetNonce
                 )
             }
         }

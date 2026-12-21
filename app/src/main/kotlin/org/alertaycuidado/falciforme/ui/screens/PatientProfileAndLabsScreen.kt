@@ -1,5 +1,6 @@
 package org.alertaycuidado.falciforme.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +31,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -51,17 +53,47 @@ import org.alertaycuidado.falciforme.domain.ClinicalCalculators
 import org.alertaycuidado.falciforme.domain.Phase4LabGuidanceEngine
 import org.alertaycuidado.falciforme.domain.TransfusionRiskWindow
 import org.alertaycuidado.falciforme.ui.components.SectionHeader
+import org.alertaycuidado.falciforme.ui.components.SectionMenuCard
+import org.alertaycuidado.falciforme.ui.components.SubScreenBackBar
 import org.alertaycuidado.falciforme.ui.theme.AppColors
 import org.alertaycuidado.falciforme.ui.theme.AppThemeMode
 import java.util.Locale
 
-private enum class ProfileSubTab(val label: String) {
-    BASAL("🪪 Ficha Basal"),
-    PAIN_DIARY("😣 Dolor"),
-    REMINDERS("⏰ Recordatorios"),
-    PDF_EXPORT("📄 PDFs"),
-    LABS("🧪 Análisis"),
-    TRANSFUSIONS("🩸 Transfusiones")
+private enum class ProfileSubTab(
+    val icon: String,
+    val label: String,
+    val description: String
+) {
+    BASAL(
+        icon = "🪪",
+        label = "Ficha Basal",
+        description = "Datos sanos, genotipo, Hb basal, fenotipo, medicamentos y contactos SOS."
+    ),
+    PAIN_DIARY(
+        icon = "😣",
+        label = "Bitácora de Dolor",
+        description = "Registra intensidad (0–10), zona corporal, desencadenantes y alertas de riesgo."
+    ),
+    REMINDERS(
+        icon = "⏰",
+        label = "Recordatorios Locales",
+        description = "Alertas en tu teléfono para medicación diaria, vacunas y citas anuales."
+    ),
+    PDF_EXPORT(
+        icon = "📄",
+        label = "Exportar PDFs",
+        description = "Resumen clínico, carta médica de viaje/avión y guía para escuela o guardería."
+    ),
+    LABS(
+        icon = "🧪",
+        label = "Análisis y Gráficas",
+        description = "Historial de laboratorio, tendencias y orientación educativa para consulta."
+    ),
+    TRANSFUSIONS(
+        icon = "🩸",
+        label = "Transfusiones",
+        description = "Registro de unidades recibidas, reacciones y vigilancia de 21 días."
+    )
 }
 
 private val genotypeOptions = listOf("HbSS", "HbSβ⁰", "HbSC", "HbSβ⁺", "Otro")
@@ -89,9 +121,129 @@ fun PatientProfileAndLabsScreen(
     onAddReminder: (CareReminderRecord) -> Unit = {},
     onToggleReminder: (Long, Boolean) -> Unit = { _, _ -> },
     onDeleteReminder: (Long) -> Unit = {},
-    onOpenDoctorScreen: () -> Unit
+    onOpenDoctorScreen: () -> Unit,
+    menuResetNonce: Int = 0
 ) {
-    var selectedTab by rememberSaveable { mutableStateOf(ProfileSubTab.BASAL) }
+    var selectedTab by rememberSaveable { mutableStateOf<ProfileSubTab?>(null) }
+
+    LaunchedEffect(menuResetNonce) {
+        if (menuResetNonce > 0) selectedTab = null
+    }
+
+    val activeTab = selectedTab
+    if (activeTab == null) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            item {
+                Surface(
+                    color = AppColors.SafeGreenContainer,
+                    contentColor = AppColors.OnSafeGreenContainer,
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, AppColors.SafeGreen.copy(alpha = 0.35f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "🔒 Privacidad 100% Local: Tu ficha clínica, análisis, transfusiones y bitácora se guardan únicamente en este teléfono y jamás salen a internet. Las consultas opcionales de Noticias oficiales o Clima/Altitud nunca envían datos médicos ni personales.",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Medium,
+                        color = AppColors.OnSafeGreenContainer,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+            }
+
+            item {
+                LazyRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    item {
+                        Text(
+                            text = "Tema:",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
+                    items(AppThemeMode.entries) { mode ->
+                        FilterChip(
+                            selected = themeMode == mode,
+                            onClick = { onSetThemeMode(mode) },
+                            label = {
+                                Text(
+                                    text = mode.label,
+                                    maxLines = 1,
+                                    softWrap = false
+                                )
+                            }
+                        )
+                    }
+                }
+            }
+
+            if (riskWindow?.isWithin21Days == true) {
+                item {
+                    Surface(
+                        color = AppColors.SosRedContainer,
+                        contentColor = AppColors.OnSosRedContainer,
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.5.dp, AppColors.SosRed),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = "⚠️ Ventana post-transfusión activa (${riskWindow.daysSinceTransfusion} días desde ${riskWindow.lastDateFormatted}).",
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.Bold,
+                            color = AppColors.OnSosRedContainer,
+                            modifier = Modifier.padding(12.dp)
+                        )
+                    }
+                }
+            }
+
+            item {
+                Spacer(modifier = Modifier.height(2.dp))
+                SectionHeader(
+                    title = "Mi Ficha Clínica",
+                    subtitle = "Elige el apartado que deseas consultar o llenar:"
+                )
+            }
+
+            items(ProfileSubTab.entries) { tab ->
+                val accent = when (tab) {
+                    ProfileSubTab.BASAL -> AppColors.ClinicalBlue
+                    ProfileSubTab.PAIN_DIARY -> AppColors.AmberAlert
+                    ProfileSubTab.REMINDERS -> AppColors.TealSupport
+                    ProfileSubTab.PDF_EXPORT -> AppColors.SafeGreen
+                    ProfileSubTab.LABS -> AppColors.ClinicalBlue
+                    ProfileSubTab.TRANSFUSIONS -> AppColors.SosRed
+                }
+                val badge = when (tab) {
+                    ProfileSubTab.PAIN_DIARY -> painEpisodes.size.takeIf { it > 0 }?.toString()
+                    ProfileSubTab.REMINDERS -> reminders.count { it.isEnabled }.takeIf { it > 0 }?.let { "$it activo(s)" }
+                    ProfileSubTab.LABS -> labs.size.takeIf { it > 0 }?.toString()
+                    ProfileSubTab.TRANSFUSIONS -> transfusions.size.takeIf { it > 0 }?.toString()
+                    else -> null
+                }
+                SectionMenuCard(
+                    icon = tab.icon,
+                    title = tab.label,
+                    description = tab.description,
+                    accentColor = accent,
+                    badgeText = badge,
+                    onClick = { selectedTab = tab }
+                )
+            }
+        }
+        return
+    }
+
+    BackHandler { selectedTab = null }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -99,76 +251,15 @@ fun PatientProfileAndLabsScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Surface(
-                color = AppColors.SafeGreenContainer,
-                contentColor = AppColors.OnSafeGreenContainer,
-                shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, AppColors.SafeGreen.copy(alpha = 0.35f)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    text = "🔒 Privacidad 100% Local: Tu ficha clínica, análisis, transfusiones y bitácora se guardan únicamente en este teléfono y jamás salen a internet. Las consultas opcionales de Noticias oficiales o Clima/Altitud nunca envían datos médicos ni personales.",
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.Medium,
-                    color = AppColors.OnSafeGreenContainer,
-                    modifier = Modifier.padding(12.dp)
-                )
-            }
+            SubScreenBackBar(
+                menuTitle = "Mi Ficha",
+                currentScreenTitle = "${activeTab.icon} ${activeTab.label}",
+                accentColor = if (activeTab == ProfileSubTab.TRANSFUSIONS) AppColors.SosRed else AppColors.ClinicalBlue,
+                onBackToMenu = { selectedTab = null }
+            )
         }
 
-        item {
-            LazyRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                item {
-                    Text(
-                        text = "Tema:",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        softWrap = false
-                    )
-                }
-                items(AppThemeMode.entries) { mode ->
-                    FilterChip(
-                        selected = themeMode == mode,
-                        onClick = { onSetThemeMode(mode) },
-                        label = {
-                            Text(
-                                text = mode.label,
-                                maxLines = 1,
-                                softWrap = false
-                            )
-                        }
-                    )
-                }
-            }
-        }
-
-        item {
-            LazyRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                items(ProfileSubTab.entries) { tab ->
-                    FilterChip(
-                        selected = selectedTab == tab,
-                        onClick = { selectedTab = tab },
-                        label = {
-                            Text(
-                                text = tab.label,
-                                maxLines = 1,
-                                softWrap = false
-                            )
-                        }
-                    )
-                }
-            }
-        }
-
-        when (selectedTab) {
+        when (activeTab) {
             ProfileSubTab.BASAL -> {
                 item {
                     BasalProfileEditor(

@@ -115,13 +115,49 @@ fun SosAndEmergencyScreen(
                 subtitle = "Regla de oro: un solo signo en Rojo es suficiente para ir de inmediato a Urgencias."
             )
             Spacer(modifier = Modifier.height(8.dp))
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(EmergencySubSection.entries) { item ->
-                    FilterChip(
-                        selected = subSection == item,
-                        onClick = { subSection = item },
-                        label = { Text(item.label) }
-                    )
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    listOf(EmergencySubSection.RED, EmergencySubSection.YELLOW).forEach { item ->
+                        FilterChip(
+                            selected = subSection == item,
+                            onClick = { subSection = item },
+                            modifier = Modifier.weight(1f),
+                            label = {
+                                Text(
+                                    text = item.label,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                            }
+                        )
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    listOf(EmergencySubSection.THROMBOSIS, EmergencySubSection.SPLEEN).forEach { item ->
+                        FilterChip(
+                            selected = subSection == item,
+                            onClick = { subSection = item },
+                            modifier = Modifier.weight(1f),
+                            label = {
+                                Text(
+                                    text = item.label,
+                                    fontSize = 12.sp,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                            }
+                        )
+                    }
                 }
             }
         }

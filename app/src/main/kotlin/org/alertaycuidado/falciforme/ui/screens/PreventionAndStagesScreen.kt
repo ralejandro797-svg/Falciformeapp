@@ -1,5 +1,6 @@
 package org.alertaycuidado.falciforme.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,17 +13,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -38,16 +38,50 @@ import org.alertaycuidado.falciforme.model.WeatherAltitudeSnapshot
 import org.alertaycuidado.falciforme.ui.components.BulletListBlock
 import org.alertaycuidado.falciforme.ui.components.ExpandableClinicalCard
 import org.alertaycuidado.falciforme.ui.components.SectionHeader
+import org.alertaycuidado.falciforme.ui.components.SectionMenuCard
+import org.alertaycuidado.falciforme.ui.components.SubScreenBackBar
 import org.alertaycuidado.falciforme.ui.theme.AppColors
 
-private enum class PreventionSubTab(val label: String) {
-    LIVE_RADAR("🌦️ Radar Clima/Altitud"),
-    STAGES("Etapas (0–3m a 18+)"),
-    GENOTYPES("Genotipos y Tamiz"),
-    CLIMATE("Clima, Calor y Albercas"),
-    ALTITUDE("Altitud LatAm (>1,500m)"),
-    TRAVEL("Avión y Checklist"),
-    PUNNETT_SURGERY_SCHOOL("Herencia, Cirugía y Escuela")
+private enum class PreventionSubTab(
+    val icon: String,
+    val label: String,
+    val description: String
+) {
+    LIVE_RADAR(
+        icon = "🌦️",
+        label = "Radar de Clima y Altitud",
+        description = "Consulta altitud (> 1,500 m), frío, calor extremo y alertas de tu ubicación o ciudad."
+    ),
+    STAGES(
+        icon = "👶",
+        label = "Etapas de Vida (0–3m a 18+)",
+        description = "Cuidados, vacunas y chequeos clave según la edad desde los primeros meses."
+    ),
+    GENOTYPES(
+        icon = "🧬",
+        label = "Genotipos y Tamiz Neonatal",
+        description = "Diferencias entre HbSS, HbSC, HbSβ⁰, HbSβ⁺ y el diagnóstico temprano."
+    ),
+    CLIMATE(
+        icon = "☀️",
+        label = "Clima, Calor y Albercas",
+        description = "Cómo protegerse del frío, viento, deshidratación por calor y agua fría."
+    ),
+    ALTITUDE(
+        icon = "🏔️",
+        label = "Altitud en LatAm (> 1,500 m)",
+        description = "Riesgos y precauciones al visitar o subir a ciudades de altura."
+    ),
+    TRAVEL(
+        icon = "✈️",
+        label = "Avión y Checklist de Viaje",
+        description = "Preparación de cabina, botiquín de mano y prevención de coágulos en viajes."
+    ),
+    PUNNETT_SURGERY_SCHOOL(
+        icon = "🏫",
+        label = "Herencia, Cirugía y Escuela",
+        description = "Cómo se hereda, cuidados antes de cirugías y pautas para escuela o guardería."
+    )
 }
 
 @Composable
@@ -65,9 +99,51 @@ fun PreventionAndStagesScreen(
     onClearHomeAltitude: () -> Unit = {},
     onFetchWeatherByCoordinates: (Double, Double, String) -> Unit = { _, _, _ -> },
     onSelectWeatherCity: (LatAmPresetCity) -> Unit = {},
-    onSearchWeatherCity: (String) -> Unit = {}
+    onSearchWeatherCity: (String) -> Unit = {},
+    menuResetNonce: Int = 0
 ) {
-    var selectedTab by rememberSaveable { mutableStateOf(PreventionSubTab.STAGES) }
+    var selectedTab by rememberSaveable { mutableStateOf<PreventionSubTab?>(null) }
+
+    LaunchedEffect(menuResetNonce) {
+        if (menuResetNonce > 0) selectedTab = null
+    }
+
+    val activeTab = selectedTab
+    if (activeTab == null) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            item {
+                SectionHeader(
+                    title = "Escudo Preventivo Cotidiano",
+                    subtitle = "Elige un tema para consultar las guías de cuidado para todas las edades:"
+                )
+            }
+            items(PreventionSubTab.entries) { tab ->
+                val accent = when (tab) {
+                    PreventionSubTab.LIVE_RADAR -> AppColors.ClinicalBlue
+                    PreventionSubTab.STAGES -> AppColors.SafeGreen
+                    PreventionSubTab.GENOTYPES -> AppColors.TealSupport
+                    PreventionSubTab.CLIMATE -> AppColors.AmberAlert
+                    PreventionSubTab.ALTITUDE -> AppColors.SosRed
+                    PreventionSubTab.TRAVEL -> AppColors.ClinicalBlue
+                    PreventionSubTab.PUNNETT_SURGERY_SCHOOL -> AppColors.TealSupport
+                }
+                SectionMenuCard(
+                    icon = tab.icon,
+                    title = tab.label,
+                    description = tab.description,
+                    accentColor = accent,
+                    onClick = { selectedTab = tab }
+                )
+            }
+        }
+        return
+    }
+
+    BackHandler { selectedTab = null }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -75,23 +151,15 @@ fun PreventionAndStagesScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            SectionHeader(
-                title = "Escudo Preventivo Cotidiano",
-                subtitle = "Contenido abierto para todas las edades: padres, pacientes, escuela y viajes."
+            SubScreenBackBar(
+                menuTitle = "Escudo",
+                currentScreenTitle = "${activeTab.icon} ${activeTab.label}",
+                accentColor = AppColors.ClinicalBlue,
+                onBackToMenu = { selectedTab = null }
             )
-            Spacer(modifier = Modifier.height(8.dp))
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(PreventionSubTab.entries) { tab ->
-                    FilterChip(
-                        selected = selectedTab == tab,
-                        onClick = { selectedTab = tab },
-                        label = { Text(tab.label) }
-                    )
-                }
-            }
         }
 
-        when (selectedTab) {
+        when (activeTab) {
             PreventionSubTab.LIVE_RADAR -> {
                 item {
                     LiveWeatherAltitudeRadarPanel(
